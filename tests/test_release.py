@@ -132,7 +132,9 @@ def test_release_configuration_publishes_a_prerelease():
     assert config["packages"]["."]["prerelease"]
     assert config["packages"]["."]["force-tag-creation"]
     assert "extra-files" not in config["packages"]["."]
-    assert WORKFLOW["jobs"]["release"]["if"] == "github.event_name == 'push'"
+    assert WORKFLOW["jobs"]["release"]["if"] == (
+        "github.event_name == 'push' && github.ref == 'refs/heads/master'"
+    )
 
 
 def test_version_files_agree_and_support_prerelease_publication():
@@ -152,11 +154,10 @@ def test_release_and_recovery_only_attach_verified_archives():
     jobs = WORKFLOW["jobs"]
     package = jobs["package"]
     assert "always()" in package["if"]
-    assert "github.event_name == 'workflow_dispatch'" in package["if"]
     assert "needs.recover.result == 'success'" in package["if"]
-    assert jobs["recover"]["if"] == (
-        "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master'"
-    )
+    assert "github.ref == 'refs/heads/recovery-v0.9.3'" in jobs["recover"]["if"]
+    assert "github.event_name == 'workflow_dispatch'" in jobs["recover"]["if"]
+    assert "github.ref == 'refs/heads/master'" in jobs["release"]["if"]
     assert package["needs"] == ["release", "recover"]
     assert jobs["recover"]["steps"][0]["with"]["ref"] == "${{ github.sha }}"
     assert package["steps"][0]["with"]["ref"] == (

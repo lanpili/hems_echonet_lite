@@ -2,7 +2,7 @@ name: Release
 
 on:
   push:
-    branches: [master]
+    branches: [master, recovery-v0.9.3]
   workflow_dispatch:
     inputs:
       release_tag:
@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   release:
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
@@ -59,10 +59,13 @@ jobs:
           target-branch: master
 
   recover:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master'
+    if: |
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master')
+      || (github.event_name == 'push' && github.ref == 'refs/heads/recovery-v0.9.3')
     runs-on: ubuntu-latest
     outputs:
       sha: ${{ steps.revision.outputs.sha }}
+      tag: ${{ steps.revision.outputs.tag }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -76,11 +79,13 @@ jobs:
           RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
           set -euo pipefail
+          RELEASE_TAG="${RELEASE_TAG:-v$(cat version.txt)}"
           [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           release="$(gh release view "$RELEASE_TAG" --json isDraft,isPrerelease,tagName)"
           [[ "$(jq -r .tagName <<<"$release")" == "$RELEASE_TAG" ]]
           [[ "$(jq -r .isDraft <<<"$release")" == false ]]
           [[ "$(jq -r .isPrerelease <<<"$release")" == true ]]
+          echo "tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
           echo "sha=$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")" >> "$GITHUB_OUTPUT"
 
   package:
@@ -89,7 +94,7 @@ jobs:
       always() &&
       (
         (github.event_name == 'push' && needs.release.result == 'success' && needs.release.outputs.release_created == 'true')
-        || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' && needs.recover.result == 'success')
+        || needs.recover.result == 'success'
       )
     runs-on: ubuntu-latest
     permissions:
@@ -103,7 +108,7 @@ jobs:
       - name: Verify published pre-release and tag revision
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ inputs.release_tag || needs.release.outputs.tag }}
+          RELEASE_TAG: ${{ needs.recover.outputs.tag || needs.release.outputs.tag }}
         run: |
           set -euo pipefail
           [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
@@ -123,7 +128,7 @@ jobs:
       - uses: home-assistant/actions/hassfest@master
       - name: Build integration ZIP
         env:
-          RELEASE_TAG: ${{ inputs.release_tag || needs.release.outputs.tag }}
+          RELEASE_TAG: ${{ needs.recover.outputs.tag || needs.release.outputs.tag }}
         run: |
           set -euo pipefail
           RELEASE_SHA="$(git rev-parse HEAD)"
@@ -133,7 +138,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          RELEASE_TAG: ${{ inputs.release_tag || needs.release.outputs.tag }}
+          RELEASE_TAG: ${{ needs.recover.outputs.tag || needs.release.outputs.tag }}
         run: |
           set -euo pipefail
           release="$(gh release view "$RELEASE_TAG" --json assets,isDraft,isPrerelease,tagName)"
