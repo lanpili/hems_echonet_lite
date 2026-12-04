@@ -856,6 +856,9 @@
       },
       "class_03b9_epc_b3": {
         "name": "All stop setting"
+      },
+      "reconnect": {
+        "name": "Reconnect"
       }
     },
     "climate": {
@@ -4462,6 +4465,12 @@
     "invalid_property_value": {
       "message": "The value cannot be represented by the device: {error}"
     },
+    "no_address": {
+      "message": "The last known address is unavailable."
+    },
+    "reconnect_failed": {
+      "message": "The device did not recover. See the integration diagnostics."
+    },
     "runtime_start_failed": {
       "message": "Failed to start runtime client: {error}"
     },
@@ -4486,6 +4495,31 @@
     "runtime_inactive": {
       "description": "No frames have been received from ECHONET Lite devices for more than {minutes} minutes. This may indicate that devices are offline or there is a network issue. Check that your ECHONET Lite devices are powered on and connected to the network.",
       "title": "ECHONET Lite devices not responding"
+    }
+  },
+  "options": {
+    "abort": {
+      "runtime_unavailable": "The integration is not running."
+    },
+    "error": {
+      "already_configured": "This device is already registered.",
+      "discovery_in_progress": "Another manual discovery is in progress.",
+      "invalid_ipv4": "Enter a valid unicast IPv4 address.",
+      "no_identification": "The device did not return its identification number.",
+      "no_instances": "The device did not return an object list.",
+      "no_response": "The device did not respond.",
+      "request_not_sent": "The unicast request could not be sent.",
+      "runtime_unavailable": "The integration is not running.",
+      "setup_incomplete": "No new device objects finished initialization."
+    },
+    "step": {
+      "init": {
+        "data": {
+          "ip_address": "Device IPv4 address"
+        },
+        "description": "Enter the IPv4 address of an ECHONET Lite device.",
+        "title": "Add a device by IP"
+      }
     }
   }
 }

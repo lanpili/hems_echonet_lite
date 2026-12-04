@@ -1,13 +1,18 @@
 """Runtime lifecycle management for the HEMS Echonet Lite integration."""
 
 import asyncio
-from collections.abc import Callable
 import contextlib
-from dataclasses import dataclass
-from datetime import datetime, timedelta
 import logging
 import time
+from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import datetime, timedelta
 
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.exceptions import ConfigEntryNotReady
+from homeassistant.helpers import issue_registry as ir
+from homeassistant.helpers.event import async_track_time_interval
 from pyhems import (
     DeviceManagerEvent,
     HemsClient,
@@ -17,14 +22,9 @@ from pyhems import (
     RuntimeEvent,
 )
 
-from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant, callback
-from homeassistant.exceptions import ConfigEntryNotReady
-from homeassistant.helpers import issue_registry as ir
-from homeassistant.helpers.event import async_track_time_interval
-
 from .const import DOMAIN, ISSUE_RUNTIME_CLIENT_ERROR, ISSUE_RUNTIME_INACTIVE
 from .coordinator import EchonetLiteCoordinator
+from .recovery import DeviceRecovery
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -192,6 +192,7 @@ class RuntimeController:
         property_poller: PropertyPoller,
         issue_monitor: RuntimeIssueMonitor,
         health: RuntimeHealth,
+        recovery: DeviceRecovery,
     ) -> None:
         """Initialise the controller with all runtime dependencies."""
         self._hass = hass
@@ -201,6 +202,7 @@ class RuntimeController:
         self.property_poller = property_poller
         self.issue_monitor = issue_monitor
         self.health = health
+        self.recovery = recovery
         self._restart_lock = asyncio.Lock()
         # Serializes diagnostics downloads that read from devices.
         self.diagnostics_lock = asyncio.Lock()
@@ -212,12 +214,15 @@ class RuntimeController:
 
     async def async_start(self) -> None:
         """Subscribe, start the client and spawn background tasks."""
+        self.coordinator.async_set_updated_data({})
         await self.coordinator.device_manager.async_start()
+        await self.recovery.async_start()
         unsubscribe = self.client.subscribe(self._handle_runtime_event)
         try:
             await self.client.start()
         except OSError as err:
             unsubscribe()
+            await self.recovery.async_stop()
             await self.coordinator.device_manager.async_stop()
             raise ConfigEntryNotReady(
                 translation_domain=DOMAIN,
@@ -227,15 +232,13 @@ class RuntimeController:
 
         self.unsubscribe_runtime = unsubscribe
 
-        # Initialize with empty state; nodes are discovered through runtime events
-        self.coordinator.async_set_updated_data({})
-
         # ``RuntimeIssueMonitor.start`` seeds the inactivity baseline with
         # the current monotonic time so that a cold start with zero frames
         # still trips the threshold.
         self.issue_monitor.start()
 
         self.property_poller.start()
+        self.recovery.start_saved_probes()
 
     async def async_stop(self) -> None:
         """Undo everything started by :meth:`async_start`.
@@ -248,6 +251,7 @@ class RuntimeController:
         self.unsubscribe_runtime()
         self.issue_monitor.stop()
         self.property_poller.stop()
+        await self.recovery.async_stop()
         for task in tuple(self._error_tasks):
             task.cancel()
             with contextlib.suppress(asyncio.CancelledError):

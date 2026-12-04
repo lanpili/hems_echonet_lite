@@ -1,17 +1,16 @@
 """Diagnostics support for the HEMS Echonet Lite integration."""
 
 import asyncio
+import logging
 from collections import defaultdict
 from collections.abc import Mapping
-import logging
 from typing import Any
-
-from pyhems import DeviceManager, HemsClient, NodeState, decode_collection_page
 
 from homeassistant.components.diagnostics import REDACTED, async_redact_data
 from homeassistant.const import CONF_UNIQUE_ID
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import AnyDeviceEntry
+from pyhems import DeviceManager, HemsClient, NodeState, decode_collection_page
 
 from .const import (
     COLLECTION_SENSOR_PROJECTIONS,
@@ -198,6 +197,7 @@ def _add_poller_stats(
 ) -> None:
     """Attach adaptive poller runtime stats for one device."""
     stats = entry.runtime_data.property_poller.get_device_stats(device_key)
+    node_dict["connection"] = entry.runtime_data.recovery.diagnostics(device_key)
     node_dict["poller"] = {
         "normal_interval": round(stats.normal_interval, 3),
         "fast_interval": round(stats.fast_interval, 3),
@@ -277,7 +277,12 @@ async def async_get_device_diagnostics(
     node = coordinator.data.get(device_key)
     if node is None:
         return async_redact_data(
-            {"device_key": device_key, "node_known": False}, TO_REDACT
+            {
+                "device_key": device_key,
+                "node_known": False,
+                "connection": controller.recovery.diagnostics(device_key),
+            },
+            TO_REDACT,
         )
 
     async with controller.diagnostics_lock:

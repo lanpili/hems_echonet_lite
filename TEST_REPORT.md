@@ -1,0 +1,38 @@
+# Test report
+
+## Environment and commands
+
+- HEMS Echonet Lite v0.9.4 recovery preview based on upstream `2811be6`.
+- Real Home Assistant Core 2026.12.0 and pyhems 0.9.2 in an isolated Python 3.14.10 environment.
+- `uv run --locked --extra dev pytest` runs the integration and release tests. Simulations exercise the HA entry, platform, entity registry and service calls. The cold-start test uses real loopback UDP sockets and a temporary HA storage directory with two independent Core instances.
+- pyhems v0.9.2 upstream regression suite completed with 569 passing tests.
+
+## Scenario coverage
+
+| Scenario | Evidence |
+| --- | --- |
+| Automatic discovery | Simulated startup multicast and recurring discovery, with real pyhems frame encoding and decoding |
+| Add IPv4 manually | Options flow validates IPv4 and completes directed discovery, including a node that only accepts one profile EPC per request |
+| Duplicate registration | Same node returns an already registered error. Device counts and entity registrations remain stable |
+| Multiple devices | Air conditioner, water heater and lighting fixtures. A second device remains available during another node's poll failure |
+| Network outage and recovery | Outage reported by a real poll cycle. Automatic unicast resumes reads and entity availability after return |
+| Power cycle and long standby | Simulated node disappears and wakes with changed values. Real appliance schedules and firmware behavior remain pending |
+| DHCP address change | Recurring multicast finds the new address, retires the old route and refreshes through the new IP. A reused old address fails the identity check |
+| Unicast-only appliance | Manual discovery and cold startup work with a simulated node that ignores multicast |
+| HA restart and integration reload | Real loopback UDP with fresh Core objects and disk storage. Also tested ConfigEntries reload and registry identity preservation |
+| Manual reconnect | A registered diagnostic button remains callable during outage and re-learns a smaller GET batch capacity |
+| Retry backoff | Controllable monotonic clock covers 15-second initial retry and 600-second cap. Extra multicast probe rate is limited |
+| Registry retention | Entity ID, Unique ID, Device ID, name, area and disabled status checked after a simulated address change |
+| Control regression | HA climate power, mode, target temperature, fan and swing writes and water heater power write tested. Existing platform code and property mappings retained. Exhaustive device and vendor-specific control coverage remains pending |
+| v0.9.3 existing configuration | Existing v1.1 config entries work without conversion. Legacy v1.0 options migration is exercised. Full upgrade and rollback on an actual installation remain on the hardware list |
+
+## Real-device checklist
+
+- Repeat the reported failure in an isolated HA instance with the affected air conditioner. Collect device model, firmware, IP, ECHONET Lite responses and diagnostics from before failure through recovery.
+- Disconnect and reconnect the device network, power-cycle the device, and repeat after overnight standby. Track the first failed EPC, current address and first successful reply.
+- Repeat with a DHCP lease change, HA restart, integration reload and manual reconnect. Include a second live device and check that its controls and polling continue.
+- Compare registries and run an existing automation before and after recovery. Check disabled entities, custom names, areas, and unique and entity IDs.
+- Run every control supported by the real device matrix, including vendor-specific EPCs and units with restricted batch sizes or partial acknowledgments.
+- On an isolated copy of a real v0.9.3 configuration, install the preview through HACS and roll back using the v0.9.3 archive. Verify that the same automations and device IDs survive.
+
+The checklist cases above have not been executed on physical equipment.

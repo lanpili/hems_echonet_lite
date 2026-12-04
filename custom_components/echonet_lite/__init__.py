@@ -3,11 +3,10 @@
 import logging
 from typing import Final
 
-from pyhems import DeviceManager, HemsClient, PropertyPoller
-
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import config_validation as cv, device_registry as dr
+from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import device_registry as dr
 
 from .catalog import CLASS_EPCS, FAST_POLL_EPCS, VENDOR_EPCS, monitored_epcs_for
 from .const import (
@@ -20,6 +19,8 @@ from .const import (
     RUNTIME_MONITOR_MAX_SILENCE,
 )
 from .coordinator import EchonetLiteCoordinator
+from .discovery import DiscoveryClient, DiscoveryDeviceManager, RecoveryPoller
+from .recovery import DeviceRecovery
 from .runtime import (
     EchonetLiteConfigEntry,
     RuntimeController,
@@ -94,9 +95,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: EchonetLiteConfigEntry) 
         },
     )
 
-    client = HemsClient(interface=interface)
+    client = DiscoveryClient(interface=interface)
 
-    device_manager = DeviceManager(
+    device_manager = DiscoveryDeviceManager(
         client=client,
         monitored_epcs=monitored_epcs_for,
         fast_epcs=FAST_POLL_EPCS,
@@ -123,12 +124,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: EchonetLiteConfigEntry) 
         device_manager.subscribe(issue_monitor.async_handle_device_manager_event)
     )
 
-    property_poller = PropertyPoller(
+    property_poller = RecoveryPoller(
         device_manager,
         poll_interval=DEFAULT_POLL_INTERVAL,
         fast_poll_interval=DEFAULT_FAST_POLL_INTERVAL,
     )
 
+    recovery = DeviceRecovery(hass, entry, client, device_manager, property_poller)
     controller = RuntimeController(
         hass,
         entry,
@@ -137,13 +139,18 @@ async def async_setup_entry(hass: HomeAssistant, entry: EchonetLiteConfigEntry) 
         property_poller=property_poller,
         issue_monitor=issue_monitor,
         health=runtime_health,
+        recovery=recovery,
     )
 
     await controller.async_start()
 
     entry.runtime_data = controller
 
-    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    try:
+        await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    except Exception:
+        await controller.async_stop()
+        raise
 
 
 async def async_remove_config_entry_device(
@@ -180,3 +187,14 @@ async def async_unload_entry(
     runtime = entry.runtime_data
     if runtime:
         await runtime.async_stop()
+
+
+async def async_remove_entry(
+    hass: HomeAssistant, entry: EchonetLiteConfigEntry
+) -> None:
+    """Remove this entry's connection cache."""
+    from homeassistant.helpers.storage import Store
+
+    from .recovery import STORE_VERSION
+
+    await Store(hass, STORE_VERSION, f"{DOMAIN}.{entry.entry_id}.nodes").async_remove()

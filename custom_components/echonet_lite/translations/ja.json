@@ -658,6 +658,9 @@
       },
       "class_03b9_epc_b3": {
         "name": "一括停止設定"
+      },
+      "reconnect": {
+        "name": "再接続"
       }
     },
     "climate": {
@@ -4271,6 +4274,12 @@
     "invalid_property_value": {
       "message": "デバイスで表現できない値です: {error}"
     },
+    "no_address": {
+      "message": "最後に確認したアドレスがありません。"
+    },
+    "reconnect_failed": {
+      "message": "機器を復旧できませんでした。統合の診断情報を確認してください。"
+    },
     "runtime_start_failed": {
       "message": "ランタイムクライアントの起動に失敗しました: {error}"
     },
@@ -4295,6 +4304,31 @@
     "runtime_inactive": {
       "description": "ECHONET Liteデバイスから{minutes}分以上フレームを受信していません。デバイスがオフラインであるか、ネットワークに問題がある可能性があります。ECHONET Liteデバイスの電源が入っており、ネットワークに接続されていることを確認してください。",
       "title": "ECHONET Liteデバイスが応答していません"
+    }
+  },
+  "options": {
+    "abort": {
+      "runtime_unavailable": "統合は動作していません。"
+    },
+    "error": {
+      "already_configured": "この機器はすでに登録されています。",
+      "discovery_in_progress": "別の手動探索を実行中です。",
+      "invalid_ipv4": "有効なユニキャスト IPv4 アドレスを入力してください。",
+      "no_identification": "機器が識別番号を返しませんでした。",
+      "no_instances": "機器がオブジェクト一覧を返しませんでした。",
+      "no_response": "機器が応答しませんでした。",
+      "request_not_sent": "ユニキャスト要求を送信できませんでした。",
+      "runtime_unavailable": "統合は動作していません。",
+      "setup_incomplete": "新しい機器オブジェクトの初期化が完了しませんでした。"
+    },
+    "step": {
+      "init": {
+        "data": {
+          "ip_address": "機器の IPv4 アドレス"
+        },
+        "description": "ECHONET Lite 機器の IPv4 アドレスを入力してください。",
+        "title": "IP アドレスで機器を追加"
+      }
     }
   }
 }

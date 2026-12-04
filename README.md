@@ -1,5 +1,24 @@
 # HEMS Echonet Lite Integration for Home Assistant
 
+## Recovery preview for Home Assistant 2026.12.0
+
+This branch is based on upstream v0.9.3. It adds verified IPv4 discovery, persists the last known address, and recovers each node independently. The integration domain is still `echonet_lite`. **Only one edition can be installed and run on an HA instance at a time.** Use an isolated HA 2026.12.0 test instance.
+
+1. Back up the test instance and retain the official v0.9.3 HACS archive. Keep the existing config entry when upgrading an isolated copy of a v0.9.3 installation.
+2. Add this repository under **HACS → Custom repositories**, select **Integration**, enable prereleases, and download the recovery version. For a local ZIP installation, extract `echonet_lite.zip` into `/config/custom_components/echonet_lite/`. Replace that directory's files as a unit if it already exists. Keep the test instance stopped while replacing files manually.
+3. Start or restart the test instance. Open **Settings → Devices & services → HEMS Echonet Lite → Configure** to add an IPv4 address. On a device page, use the **Reconnect** diagnostic button when needed. Automatic discovery remains enabled.
+4. To roll back, stop the test instance, replace the integration files with official v0.9.3, and restart. The existing entry and registry remain compatible. For full restoration use the pre-upgrade backup.
+
+### 简体中文
+
+在独立的 Home Assistant Core 2026.12.0 测试实例安装。已有 v0.9.3 的测试实例应先备份并保留原集成配置。两个版本都使用 `echonet_lite`，同一个 HA 实例只能安装并运行其中一个。
+
+在 HACS 的自定义仓库中添加本仓库，类别选择「集成」，启用预发行版并下载。也可停止测试实例，把本地 `echonet_lite.zip` 完整解压到 `/config/custom_components/echonet_lite/`，再启动实例。已有配置保留原条目。打开「设置 → 设备与服务 → HEMS Echonet Lite → 配置」输入 IPv4。设备页面的「重新连接」按钮在控制实体不可用时仍可使用。
+
+回滚时停止测试实例，恢复官方 v0.9.3 的完整集成目录并启动。需要恢复到升级前的全部状态时，使用升级前备份。
+
+The recovery branch retains upstream commit history. To sync, fetch new tags and branches from the official repository and review changes to the pinned pyhems interfaces before merging. See [Architecture](ARCHITECTURE.md) · [Test report](TEST_REPORT.md) · [Progress](PROGRESS.md)
+
 [![HACS](https://img.shields.io/badge/hacs-default-blue)](https://hacs.xyz/)
 [![Quality Scale](https://img.shields.io/github/manifest-json/quality_scale/sayurin/hems_echonet_lite?filename=custom_components/echonet_lite/manifest.json&label=quality+scale&color=mediumpurple)](https://www.home-assistant.io/docs/quality_scale/)
 [![License](https://img.shields.io/github/license/sayurin/hems_echonet_lite)](https://github.com/sayurin/hems_echonet_lite/blob/master/LICENSE)

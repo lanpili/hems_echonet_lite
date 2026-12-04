@@ -1,23 +1,26 @@
 """Config flow for the HEMS Echonet Lite integration."""
 
-from collections.abc import Mapping
 import logging
+from collections.abc import Mapping
+from ipaddress import IPv4Address
 from typing import Any, override
-
-from probatio import Optional, Schema
-from pyhems import check_interface
 
 from homeassistant import config_entries
 from homeassistant.components import network
-from homeassistant.core import HomeAssistant
+from homeassistant.config_entries import ConfigEntryState
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.selector import (
     SelectOptionDict,
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
 )
+from probatio import Optional, Required, Schema
+from pyhems import check_interface
 
 from .const import CONF_INTERFACE, DEFAULT_INTERFACE, DOMAIN
+from .discovery import DiscoveryError
+from .runtime import EchonetLiteConfigEntry
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -30,6 +33,14 @@ class EchonetLiteConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
     VERSION = 1
     MINOR_VERSION = 1
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(
+        config_entry: EchonetLiteConfigEntry,
+    ) -> config_entries.OptionsFlow:
+        """Expose manual discovery from the configured integration."""
+        return EchonetLiteOptionsFlow()
 
     @override
     async def async_step_user(
@@ -115,6 +126,43 @@ class EchonetLiteConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         except OSError:
             return "cannot_connect"
         return None
+
+
+class EchonetLiteOptionsFlow(config_entries.OptionsFlow):
+    """Discover a device by IPv4 address through the active config entry."""
+
+    async def async_step_init(
+        self, user_input: Mapping[str, Any] | None = None
+    ) -> config_entries.ConfigFlowResult:
+        entry = self.config_entry
+        if entry.state is not ConfigEntryState.LOADED:
+            return self.async_abort(reason="runtime_unavailable")
+
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            try:
+                address = IPv4Address(user_input["ip_address"].strip())
+                if (
+                    address.is_multicast
+                    or address.is_unspecified
+                    or address.is_reserved
+                ):
+                    raise ValueError
+            except ValueError:
+                errors["ip_address"] = "invalid_ipv4"
+            else:
+                try:
+                    await entry.runtime_data.recovery.async_add(str(address))
+                except DiscoveryError as err:
+                    errors["base"] = err.reason
+                else:
+                    return self.async_create_entry(title="", data=dict(entry.options))
+
+        return self.async_show_form(
+            step_id="init",
+            data_schema=Schema({Required("ip_address"): str}),
+            errors=errors,
+        )
 
 
 async def _async_get_interface_options(hass: HomeAssistant) -> list[SelectOptionDict]:
