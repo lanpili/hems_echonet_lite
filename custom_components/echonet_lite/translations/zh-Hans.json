@@ -1,0 +1,42 @@
+{
+  "entity": {
+    "button": {
+      "reconnect": {
+        "name": "重新连接"
+      }
+    }
+  },
+  "exceptions": {
+    "no_address": {
+      "message": "没有可用的上次已知地址。"
+    },
+    "reconnect_failed": {
+      "message": "设备未能恢复。请查看集成诊断信息。"
+    }
+  },
+  "options": {
+    "abort": {
+      "runtime_unavailable": "集成尚未运行。"
+    },
+    "error": {
+      "already_configured": "此设备已注册。",
+      "discovery_in_progress": "另一项手动发现正在进行。",
+      "invalid_ipv4": "请输入有效的单播 IPv4 地址。",
+      "no_identification": "设备未返回识别编号。",
+      "no_instances": "设备未返回对象列表。",
+      "no_response": "设备未响应。",
+      "request_not_sent": "无法发送单播请求。",
+      "runtime_unavailable": "集成尚未运行。",
+      "setup_incomplete": "没有新设备对象完成初始化。"
+    },
+    "step": {
+      "init": {
+        "data": {
+          "ip_address": "设备 IPv4 地址"
+        },
+        "description": "输入 ECHONET Lite 设备的 IPv4 地址。",
+        "title": "通过 IP 添加设备"
+      }
+    }
+  }
+}

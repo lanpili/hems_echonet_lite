@@ -1,0 +1,225 @@
+{
+  "config": {
+    "abort": {
+      "cannot_connect": "マルチキャストリスナーを開始できませんでした。ホストネットワークでUDPマルチキャスト通信（224.0.23.0:3610）が許可されていることを確認してください。",
+      "reconfigure_successful": "ネットワークインターフェースが正常に更新されました",
+      "single_instance_allowed": "すでに設定されています。設定できるのは1つだけです。",
+      "unknown": "設定の検証中に予期しないエラーが発生しました"
+    },
+    "error": {
+      "cannot_connect": "[%key:component::echonet_lite::config::abort::cannot_connect%]",
+      "unknown": "[%key:component::echonet_lite::config::abort::unknown%]"
+    },
+    "step": {
+      "reconfigure": {
+        "data": {
+          "interface": "ネットワークインターフェース"
+        },
+        "data_description": {
+          "interface": "ECHONET Lite通信に使用するネットワークインターフェースを選択してください。自動を選択すると、Home Assistantが自動的に適切なインターフェースを検出します。"
+        },
+        "description": "ECHONET Lite通信のネットワークインターフェースを変更します。",
+        "title": "ECHONET Liteの再設定"
+      },
+      "user": {
+        "data": {
+          "interface": "[%key:component::echonet_lite::config::step::reconfigure::data::interface%]"
+        },
+        "data_description": {
+          "interface": "[%key:component::echonet_lite::config::step::reconfigure::data_description::interface%]"
+        },
+        "description": "Home Assistantは自動的にECHONET Liteマルチキャストチャネル（224.0.23.0:3610）にバインドし、デバイスの検出を開始します。",
+        "title": "ECHONET Liteのセットアップ"
+      }
+    }
+  },
+  "device": {
+    "unknown_class": {
+      "name": "ECHONET Liteデバイス {class_code}"
+    }
+  },
+  "entity": {
+    "button": {
+      "reconnect": {
+        "name": "再接続"
+      }
+    },
+    "climate": {
+      "climate": {
+        "state_attributes": {
+          "fan_mode": {
+            "state": {
+              "auto": "自動",
+              "level_1": "レベル1",
+              "level_2": "レベル2",
+              "level_3": "レベル3",
+              "level_4": "レベル4",
+              "level_5": "レベル5",
+              "level_6": "レベル6",
+              "level_7": "レベル7",
+              "level_8": "レベル8"
+            }
+          }
+        }
+      }
+    },
+    "fan": {
+      "air_cleaner": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "自動",
+              "manual": "手動"
+            }
+          }
+        }
+      },
+      "fan": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "自動",
+              "manual": "手動"
+            }
+          }
+        }
+      }
+    },
+    "light": {
+      "general_lighting": {
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "auto": "自動",
+              "color": "カラー灯",
+              "night": "常夜灯",
+              "normal": "主照明"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "installation_location_code": {
+        "name": "設置場所"
+      },
+      "installation_location_number": {
+        "name": "設置場所番号",
+        "state": {
+          "0": "未設定",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7"
+        }
+      }
+    },
+    "sensor": {
+      "cumulative_energy": {
+        "name": "チャンネル {channel} 積算電力量"
+      },
+      "cumulative_energy_forward": {
+        "name": "チャンネル {channel} 積算電力量 (正方向)"
+      },
+      "cumulative_energy_reverse": {
+        "name": "チャンネル {channel} 積算電力量 (逆方向)"
+      },
+      "duplex_instantaneous_power": {
+        "name": "チャンネル {channel} 瞬時電力"
+      },
+      "simplex_instantaneous_power": {
+        "name": "チャンネル {channel} 瞬時電力"
+      }
+    },
+    "water_heater": {
+      "electric_water_heater": {
+        "state": {
+          "auto": "自動沸き上げ",
+          "manual_heating": "手動沸き上げ",
+          "manual_no_heating": "手動沸き上げ停止",
+          "off": "OFF"
+        },
+        "state_attributes": {
+          "operation_mode": {
+            "state": {
+              "auto": "[%key:component::echonet_lite::entity::water_heater::electric_water_heater::state::auto%]",
+              "manual_heating": "[%key:component::echonet_lite::entity::water_heater::electric_water_heater::state::manual_heating%]",
+              "manual_no_heating": "[%key:component::echonet_lite::entity::water_heater::electric_water_heater::state::manual_no_heating%]",
+              "off": "[%key:component::echonet_lite::entity::water_heater::electric_water_heater::state::off%]"
+            }
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "epc_not_writable": {
+      "message": "EPC {epc_list} はデバイスによって書き込みできません。"
+    },
+    "installation_location_number_unset": {
+      "message": "設置場所番号を設定できません: 設置場所コードがまだ設定されていません。先に設置場所を選択してください。"
+    },
+    "invalid_property_value": {
+      "message": "デバイスで表現できない値です: {error}"
+    },
+    "no_address": {
+      "message": "最後に確認したアドレスがありません。"
+    },
+    "reconnect_failed": {
+      "message": "機器を復旧できませんでした。統合の診断情報を確認してください。"
+    },
+    "runtime_start_failed": {
+      "message": "ランタイムクライアントの起動に失敗しました: {error}"
+    },
+    "set_failed": {
+      "message": "対象デバイスは要求された値を受け付けませんでした。拒否されたEPC: {rejected_epcs}、応答がなかったEPC: {unanswered_epcs}。"
+    },
+    "target_node_unknown": {
+      "message": "対象ノードのアドレスが不明です。"
+    },
+    "target_temperature_required": {
+      "message": "目標温度の値が必要です。"
+    },
+    "unsupported_value": {
+      "message": "サポートされていない値: {value}"
+    }
+  },
+  "issues": {
+    "runtime_client_error": {
+      "description": "ECHONET Liteインテグレーションでエラーが発生しました: {error}。ネットワークの問題やデバイスの切断が原因の可能性があります。ネットワーク設定を確認し、ECHONET Liteデバイスの電源が入っていることを確認してください。",
+      "title": "ECHONET Liteランタイムエラー"
+    },
+    "runtime_inactive": {
+      "description": "ECHONET Liteデバイスから{minutes}分以上フレームを受信していません。デバイスがオフラインであるか、ネットワークに問題がある可能性があります。ECHONET Liteデバイスの電源が入っており、ネットワークに接続されていることを確認してください。",
+      "title": "ECHONET Liteデバイスが応答していません"
+    }
+  },
+  "options": {
+    "abort": {
+      "runtime_unavailable": "統合は動作していません。"
+    },
+    "error": {
+      "already_configured": "この機器はすでに登録されています。",
+      "discovery_in_progress": "別の手動探索を実行中です。",
+      "invalid_ipv4": "有効なユニキャスト IPv4 アドレスを入力してください。",
+      "no_identification": "機器が識別番号を返しませんでした。",
+      "no_instances": "機器がオブジェクト一覧を返しませんでした。",
+      "no_response": "機器が応答しませんでした。",
+      "request_not_sent": "ユニキャスト要求を送信できませんでした。",
+      "runtime_unavailable": "統合は動作していません。",
+      "setup_incomplete": "新しい機器オブジェクトの初期化が完了しませんでした。"
+    },
+    "step": {
+      "init": {
+        "data": {
+          "ip_address": "機器の IPv4 アドレス"
+        },
+        "description": "ECHONET Lite 機器の IPv4 アドレスを入力してください。",
+        "title": "IP アドレスで機器を追加"
+      }
+    }
+  }
+}
