@@ -4,6 +4,17 @@ from dataclasses import dataclass
 from datetime import date, datetime
 from typing import override
 
+from homeassistant.components.sensor import (
+    SensorDeviceClass,
+    SensorEntity,
+    SensorEntityDescription,
+    SensorStateClass,
+)
+from homeassistant.const import DEGREE, EntityCategory, Platform
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.device_registry import DeviceInfo
+from homeassistant.helpers.entity import Entity
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from pyhems import (
     CollectionPage,
     EntityDefinition,
@@ -17,17 +28,6 @@ from pyhems import (
     get_collection_binding,
 )
 
-from homeassistant.components.sensor import (
-    SensorDeviceClass,
-    SensorEntity,
-    SensorEntityDescription,
-    SensorStateClass,
-)
-from homeassistant.const import DEGREE, Platform
-from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity import Entity
-from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
-
 from .const import COLLECTION_SENSOR_PROJECTIONS, infer_device_classes, infer_ha_unit
 from .coordinator import EchonetLiteCoordinator
 from .entity import (
@@ -36,6 +36,7 @@ from .entity import (
     EchonetLiteEntityDescription,
     build_platform_descriptions,
     setup_common_platform,
+    setup_connection_diagnostics,
     setup_echonet_lite_device_platform,
 )
 from .prop import DatetimeProp, DurationProp, EnumProp, NumericProp, TemporalProp
@@ -159,6 +160,52 @@ async def async_setup_entry(
         platform_domain=Platform.SENSOR.value,
         entity_factory=_build_collection_sensors,
     )
+
+    setup_connection_diagnostics(
+        entry,
+        async_add_entities,
+        lambda key, info: [
+            IPSensor(entry, key, info, bound=False),
+            IPSensor(entry, key, info, bound=True),
+        ],
+    )
+
+
+class IPSensor(SensorEntity):
+    """Expose the verified and bound addresses in device diagnostics."""
+
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_has_entity_name = True
+
+    def __init__(
+        self,
+        entry: EchonetLiteConfigEntry,
+        device_key: str,
+        device_info: DeviceInfo,
+        *,
+        bound: bool,
+    ) -> None:
+        self._recovery = entry.runtime_data.recovery
+        self._device_key = device_key
+        self._bound = bound
+        self._attr_device_info = device_info
+        self._attr_translation_key = "bound_ip" if bound else "device_ip"
+        self._attr_unique_id = f"{device_key}-{self._attr_translation_key}"
+
+    @override
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        self.async_on_remove(
+            self._recovery.async_subscribe_addresses(
+                self._device_key, self.async_write_ha_state
+            )
+        )
+
+    @property
+    @override
+    def native_value(self) -> str | None:
+        current, bound = self._recovery.addresses(self._device_key)
+        return bound if self._bound else current
 
 
 class EchonetLiteSensor(

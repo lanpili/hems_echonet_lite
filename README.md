@@ -5,15 +5,18 @@
 This branch is based on upstream v0.9.3. It adds verified IPv4 discovery, persists the last known address, and recovers each node independently. The integration domain is still `echonet_lite`. **Only one edition can be installed and run on an HA instance at a time.** Use an isolated HA 2026.12.0 test instance.
 
 1. Back up the test instance and retain the official v0.9.3 HACS archive. Keep the existing config entry when upgrading an isolated copy of a v0.9.3 installation.
-2. In Marketplace or HACS, add `https://github.com/lanpili/hems_echonet_lite` as a custom repository in the **Integration** category. The default install uses the `main` archive. The dialog may show a commit hash, while Home Assistant loads integration version `0.9.4`. You can also select the `v0.9.4` prerelease explicitly. For a manual install, stop the test instance and extract the release ZIP into `/config/custom_components/echonet_lite/`. Replace any existing integration files as a unit. [Recovery prerelease](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.4)
+2. In Marketplace or HACS, add `https://github.com/lanpili/hems_echonet_lite` as a custom repository in the **Integration** category. The default install uses the `main` archive. The dialog may show a commit hash, while Home Assistant loads integration version `0.9.5`. You can also select the `v0.9.5` prerelease explicitly. For a manual install, stop the test instance and extract the release ZIP into `/config/custom_components/echonet_lite/`. Replace any existing integration files as a unit. [Recovery prerelease](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.5)
 3. Start or restart the test instance. Open **Settings → Devices & services → HEMS Echonet Lite → Configure** to add an IPv4 address. On a device page, use the **Reconnect** diagnostic button when needed. Automatic discovery remains enabled.
-4. To roll back, stop the test instance, replace the integration files with official v0.9.3, and restart. The existing entry and registry remain compatible. For full restoration use the pre-upgrade backup.
+4. On a device page, **Device IP** shows the most recently verified address. Use **Bind current IP** to save it as a fallback or **Clear IP binding** to remove it. Automatic discovery still tracks address changes. This setting applies to ECHONET Lite recovery in Home Assistant.
+5. To roll back, stop the test instance, replace the integration files with official v0.9.3, and restart. The existing entry and registry remain compatible. For full restoration use the pre-upgrade backup.
 
 ### 简体中文
 
 在独立的 Home Assistant Core 2026.12.0 测试实例安装。已有 v0.9.3 的测试实例应先备份并保留原集成配置。两个版本都使用 `echonet_lite`，同一个 HA 实例只能安装并运行其中一个。
 
-在 Marketplace 或 HACS 的「自定义仓库」中添加 `https://github.com/lanpili/hems_echonet_lite`，类别选择「集成」。点击「安装」即可从 `main` 安装。界面可能显示提交号，集成版本为 `0.9.4`。也可以手动选择 `v0.9.4` 预发行版。手动安装时，停止测试实例，把 Release ZIP 完整解压到 `/config/custom_components/echonet_lite/`，再启动实例。已有配置保留原条目。打开「设置 → 设备与服务 → HEMS Echonet Lite → 配置」输入 IPv4。设备页面的「重新连接」按钮在控制实体不可用时仍可使用。 [下载预发行安装包](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.4)
+在 Marketplace 或 HACS 的「自定义仓库」中添加 `https://github.com/lanpili/hems_echonet_lite`，类别选择「集成」。点击「安装」即可从 `main` 安装。界面可能显示提交号，集成版本为 `0.9.5`。也可以手动选择 `v0.9.5` 预发行版。手动安装时，停止测试实例，把 Release ZIP 完整解压到 `/config/custom_components/echonet_lite/`，再启动实例。已有配置保留原条目。打开「设置 → 设备与服务 → HEMS Echonet Lite → 配置」输入 IPv4。设备页面的「重新连接」按钮在控制实体不可用时仍可使用。 [下载预发行安装包](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.5)
+
+设备的「诊断」区显示最近确认的「设备 IP」和「已绑定 IP」。按「绑定当前 IP」保存恢复备用地址，按「解除 IP 绑定」清除。自动发现仍会跟踪换址。绑定仅在本集成中生效。
 
 回滚时停止测试实例，恢复官方 v0.9.3 的完整集成目录并启动。需要恢复到升级前的全部状态时，使用升级前备份。
 
@@ -223,7 +226,7 @@ The integration uses both polling and event-driven updates:
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=lanpili&repository=hems_echonet_lite&category=integration)
 
 1. Open the repository with the button above, or add `https://github.com/lanpili/hems_echonet_lite` under **HACS → Custom repositories** in the **Integration** category.
-2. Install the default branch or select the `v0.9.4` prerelease.
+2. Install the default branch or select the `v0.9.5` prerelease.
 3. Restart the test Home Assistant instance.
 
 ### Manual

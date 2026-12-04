@@ -10,3 +10,5 @@
 - Keep `main` as the default branch. Merge the tested recovery branch into `main` for HACS registration. Keep the verified v0.9.4 tag and asset in place.
 
 - Keep ZIP release metadata on the tagged release and its packaging branch. On `main`, use source-archive installation and set the integration manifest to its tested version so Marketplace can install directly without enabling prereleases.
+
+- Store the manually bound IP as a recovery fallback. A newly discovered, verified address remains the current route. The binding belongs to the ECHONET Lite node and does not alter DHCP.

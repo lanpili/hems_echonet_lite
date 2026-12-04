@@ -22,6 +22,9 @@ INTEGRATION = "custom_components/echonet_lite"
 @pytest.mark.asyncio
 async def test_marketplace_default_branch_install(hass, tmp_path):
     """An untagged default branch uses the repository archive."""
+    metadata = json.loads((ROOT / "hacs.json").read_text())
+    if metadata.get("zip_release"):
+        pytest.skip("The packaging branch installs from a release ZIP.")
     archive = BytesIO()
     with ZipFile(archive, "w") as source:
         for file in (ROOT / INTEGRATION).rglob("*"):
@@ -39,9 +42,7 @@ async def test_marketplace_default_branch_install(hass, tmp_path):
     repository.data.last_commit = "a" * 40
     repository.content.path.local = repository.localpath
     repository.content.path.remote = INTEGRATION
-    repository.repository_manifest = RepositoryManifest.from_dict(
-        json.loads((ROOT / "hacs.json").read_text())
-    )
+    repository.repository_manifest = RepositoryManifest.from_dict(metadata)
     repository.ref = repository._branch_for_newest_commit(repository.data.last_commit)
 
     await repository._async_download_version("main")

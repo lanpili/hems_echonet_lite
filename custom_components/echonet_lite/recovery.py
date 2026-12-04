@@ -10,6 +10,10 @@ from typing import TYPE_CHECKING, Any, Literal, TypeVar
 
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers.dispatcher import (
+    async_dispatcher_connect,
+    async_dispatcher_send,
+)
 from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.helpers.storage import Store
 from pyhems import (
@@ -31,6 +35,7 @@ from .discovery import (
     DiscoveryClient,
     DiscoveryDeviceManager,
     DiscoveryError,
+    NodeProfile,
     RecoveryPoller,
 )
 
@@ -57,6 +62,7 @@ class NodeRecord:
     previous_ip: str | None = None
     address_changed_at: str | None = None
     last_recovered: str | None = None
+    bound_ip: str | None = None
 
 
 @dataclass(slots=True)
@@ -151,6 +157,7 @@ class DeviceRecovery:
         if record is None:
             self.records[node_id] = NodeRecord(address, now, method)
             self._save()
+            self._notify_addresses(node_id)
             return False
 
         moved = record.ip != address
@@ -163,6 +170,8 @@ class DeviceRecovery:
             record.address_changed_at = now
         record.last_success = now
         self._save()
+        if moved:
+            self._notify_addresses(node_id)
         return moved
 
     @callback
@@ -291,6 +300,66 @@ class DeviceRecovery:
             raise
         _LOGGER.debug("Manual ECHONET Lite discovery at %s succeeded", address)
 
+    def _address_signal(self, node_id: str) -> str:
+        return f"{DOMAIN}_address_{self.entry.entry_id}_{node_id}"
+
+    @callback
+    def _notify_addresses(self, node_id: str) -> None:
+        async_dispatcher_send(self.hass, self._address_signal(node_id))
+
+    @callback
+    def async_subscribe_addresses(
+        self, device_key: str, on_change: Callable[[], None]
+    ) -> Callable[[], None]:
+        """Notify an entity when the physical node's address or binding changes."""
+        node_id = device_key.rsplit("-", 1)[0]
+        return async_dispatcher_connect(
+            self.hass, self._address_signal(node_id), on_change
+        )
+
+    def addresses(self, device_key: str) -> tuple[str | None, str | None]:
+        """Return the last verified address and the saved recovery address."""
+        node_id = device_key.rsplit("-", 1)[0]
+        record = self.records.get(node_id)
+        return (record.ip, record.bound_ip) if record else (None, None)
+
+    async def async_set_ip_binding(self, device_key: str, *, bound: bool) -> None:
+        """Save or remove the last verified address as a recovery fallback."""
+        node_id = device_key.rsplit("-", 1)[0]
+        if not self._active or (record := self.records.get(node_id)) is None:
+            raise DiscoveryError("no_address")
+        address = record.ip if bound else None
+        if address != record.bound_ip:
+            record.bound_ip = address
+            self._notify_addresses(node_id)
+            await self.store.async_save(self._snapshot())
+
+    async def _async_read_known_profile(self, node_id: str) -> NodeProfile:
+        """Try the live or last seen route before the saved fallback."""
+        record = self.records[node_id]
+        current = self.client.address(node_id)
+        failure = DiscoveryError("no_address")
+        for address in dict.fromkeys((current, record.ip, record.bound_ip)):
+            if address is None:
+                continue
+            try:
+                profile = await self.client.async_read_profile(address)
+            except DiscoveryError as err:
+                failure = err
+                continue
+
+            live = self.client.address(node_id)
+            if live is not None and live not in (current, address):
+                raise DiscoveryError("address_changed")
+            if profile.node_id == node_id:
+                return profile
+            if self.client.invalidate_route(node_id, address):
+                for key, node in self.manager.data.items():
+                    if node.node_id == node_id:
+                        self.manager.record_poll_failure(key)
+            failure = DiscoveryError("identity_mismatch")
+        raise failure
+
     async def async_reconnect(self, device_key: str) -> None:
         """Run or join a verified refresh from the device diagnostic button."""
         node_id = device_key.rsplit("-", 1)[0]
@@ -309,16 +378,8 @@ class DeviceRecovery:
         retry.attempts += 1
         refreshed: set[str] = set()
         try:
-            profile = await self.client.async_read_profile(address)
-            if profile.node_id != node_id:
-                if self.client.invalidate_route(node_id, address):
-                    for key, node in self.manager.data.items():
-                        if node.node_id == node_id:
-                            self.manager.record_poll_failure(key)
-                raise DiscoveryError("identity_mismatch")
-            current_address = self.client.address(node_id)
-            if current_address and current_address != address:
-                raise DiscoveryError("address_changed")
+            profile = await self._async_read_known_profile(node_id)
+            address = profile.address
             existing_keys = {
                 key
                 for key, node in self.manager.data.items()

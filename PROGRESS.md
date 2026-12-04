@@ -11,3 +11,5 @@
 - Physical equipment and exhaustive vendor control checks remain listed in TEST_REPORT.md.
 
 - Fixed the Marketplace default install. It used the `main` ref but requested a release-only ZIP that exists under `v0.9.4`. The default branch now installs from its source archive, and the tagged ZIP remains available.
+
+- Added IP diagnostics and bind and clear buttons for automatically and manually discovered devices. Validated persistence, address changes and verified fallback with simulated devices on Home Assistant Core 2026.12.0.

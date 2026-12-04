@@ -5,9 +5,8 @@ from typing import override
 
 from homeassistant.components.button import ButtonEntity, ButtonEntityDescription
 from homeassistant.const import EntityCategory, Platform
-from homeassistant.core import HomeAssistant, callback
+from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
-from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from pyhems import EntityDefinition
@@ -17,9 +16,9 @@ from .discovery import DiscoveryError
 from .entity import (
     EchonetLiteDescribedEntity,
     EchonetLiteEntityDescription,
-    _get_or_build_device_info,
     build_platform_descriptions,
     setup_common_platform,
+    setup_connection_diagnostics,
 )
 from .prop import EnumProp
 from .runtime import EchonetLiteConfigEntry
@@ -80,30 +79,15 @@ async def async_setup_entry(
         _DESCRIPTIONS,
         EchonetLiteButton,
     )
-    coordinator = entry.runtime_data.coordinator
-    added: set[str] = set()
-
-    @callback
-    def add_reconnect_buttons() -> None:
-        devices = {
-            key: _get_or_build_device_info(coordinator, node)
-            for key, node in coordinator.data.items()
-        }
-        for device in dr.async_entries_for_config_entry(
-            dr.async_get(_hass), entry.entry_id
-        ):
-            for domain, key in device.identifiers:
-                if domain == DOMAIN:
-                    devices.setdefault(key, DeviceInfo(identifiers={(DOMAIN, key)}))
-        new = [
-            ReconnectButton(entry, key, devices[key]) for key in devices.keys() - added
-        ]
-        added.update(devices)
-        if new:
-            async_add_entities(new)
-
-    entry.async_on_unload(coordinator.async_add_listener(add_reconnect_buttons))
-    add_reconnect_buttons()
+    setup_connection_diagnostics(
+        entry,
+        async_add_entities,
+        lambda key, info: [
+            ReconnectButton(entry, key, info),
+            BindIPButton(entry, key, info, bound=True),
+            BindIPButton(entry, key, info, bound=False),
+        ],
+    )
 
 
 class EchonetLiteButton(
@@ -141,6 +125,40 @@ class ReconnectButton(ButtonEntity):
     async def async_press(self) -> None:
         try:
             await self._recovery.async_reconnect(self._device_key)
+        except DiscoveryError as err:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key=err.reason,
+            ) from err
+
+
+class BindIPButton(ButtonEntity):
+    """Change the recovery address recorded for this physical node."""
+
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_has_entity_name = True
+
+    def __init__(
+        self,
+        entry: EchonetLiteConfigEntry,
+        device_key: str,
+        device_info: DeviceInfo,
+        *,
+        bound: bool,
+    ) -> None:
+        self._recovery = entry.runtime_data.recovery
+        self._device_key = device_key
+        self._bound = bound
+        self._attr_device_info = device_info
+        self._attr_translation_key = "bind_ip" if bound else "unbind_ip"
+        self._attr_unique_id = f"{device_key}-{self._attr_translation_key}"
+
+    @override
+    async def async_press(self) -> None:
+        try:
+            await self._recovery.async_set_ip_binding(
+                self._device_key, bound=self._bound
+            )
         except DiscoveryError as err:
             raise HomeAssistantError(
                 translation_domain=DOMAIN,

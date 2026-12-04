@@ -9,3 +9,5 @@ The recovery branch extends v0.9.3 using the shipped dependency `pyhems==0.9.2`.
 - Match moves by the identification number, retain the existing HA registrations and clear obsolete runtime routes.
 - Provide English, Japanese and Simplified Chinese text for recovery controls and errors.
 - Distribute a HACS-compatible prerelease and document isolated installation and rollback.
+
+- Show the last verified and bound addresses on the device page. Allow saving or clearing a fallback without changing automatic discovery.

@@ -809,6 +809,9 @@
       }
     },
     "button": {
+      "bind_ip": {
+        "name": "Bind current IP"
+      },
       "class_0002_epc_bf": {
         "name": "Invasion occurrence status resetting"
       },
@@ -859,6 +862,9 @@
       },
       "reconnect": {
         "name": "Reconnect"
+      },
+      "unbind_ip": {
+        "name": "Clear IP binding"
       }
     },
     "climate": {
@@ -2432,6 +2438,9 @@
       }
     },
     "sensor": {
+      "bound_ip": {
+        "name": "Bound IP"
+      },
       "class_0000_epc_84": {
         "name": "Measured instantaneous power consumption"
       },
@@ -3834,6 +3843,9 @@
       },
       "cumulative_energy_reverse": {
         "name": "Channel {channel} cumulative energy (reverse)"
+      },
+      "device_ip": {
+        "name": "Device IP"
       },
       "duplex_instantaneous_power": {
         "name": "[%key:component::echonet_lite::common::channel_channel_instantaneous_power%]"

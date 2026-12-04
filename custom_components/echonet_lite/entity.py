@@ -1,20 +1,20 @@
 """Base entity classes for the HEMS Echonet Lite integration."""
 
+import logging
 from collections.abc import Callable
 from dataclasses import dataclass
-import logging
 from typing import Self, override
-
-from pyhems import EntityDefinition, NodeState, Property
 
 from homeassistant.const import EVENT_CORE_CONFIG_UPDATE, Platform
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity import Entity, EntityDescription
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from pyhems import EntityDefinition, NodeState, Property
 
 from .catalog import CATALOG
 from .const import DOMAIN, get_entity_category
@@ -73,6 +73,40 @@ def _get_or_build_device_info(
     )
     cache[node.device_key] = device_info
     return device_info
+
+
+def setup_connection_diagnostics(
+    entry: EchonetLiteConfigEntry,
+    async_add_entities: AddConfigEntryEntitiesCallback,
+    entity_factory: Callable[[str, DeviceInfo], list[Entity]],
+) -> None:
+    """Provide diagnostics also for devices known only to the HA registry."""
+    coordinator = entry.runtime_data.coordinator
+    added: set[str] = set()
+
+    @callback
+    def add_diagnostics() -> None:
+        devices = {
+            key: _get_or_build_device_info(coordinator, node)
+            for key, node in coordinator.data.items()
+        }
+        for device in dr.async_entries_for_config_entry(
+            dr.async_get(coordinator.hass), entry.entry_id
+        ):
+            for domain, key in device.identifiers:
+                if domain == DOMAIN:
+                    devices.setdefault(key, DeviceInfo(identifiers={(DOMAIN, key)}))
+        new = [
+            entity
+            for key in devices.keys() - added
+            for entity in entity_factory(key, devices[key])
+        ]
+        added.update(devices)
+        if new:
+            async_add_entities(new)
+
+    entry.async_on_unload(coordinator.async_add_listener(add_diagnostics))
+    add_diagnostics()
 
 
 class EchonetLiteEntity(CoordinatorEntity[EchonetLiteCoordinator]):

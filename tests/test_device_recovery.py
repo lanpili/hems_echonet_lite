@@ -507,3 +507,73 @@ async def test_udp_cold_start_uses_disk_cache(hass_config_dir, socket_enabled):
         finally:
             transport.close()
             await asyncio.sleep(0)
+
+
+@pytest.mark.asyncio
+async def test_bind_automatically_discovered_ip_and_recover(hass, lan, hass_storage):
+    """Show both addresses and retain a verified fallback across reloads."""
+    original_ip, moved_ip = "192.0.2.61", "192.0.2.62"
+    ac = device(original_ip, 10)
+    lan.devices.append(ac)
+    key = ac.key(AC)
+    entry = await start(hass)
+    try:
+        runtime = entry.runtime_data
+        await until(lambda: key in runtime.coordinator.data)
+        await hass.async_block_till_done()
+        current = entity(hass, "sensor", f"{key}-device_ip")
+        bound = entity(hass, "sensor", f"{key}-bound_ip")
+        bind = entity(hass, "button", f"{key}-bind_ip")
+        unbind = entity(hass, "button", f"{key}-unbind_ip")
+        assert current and bound and bind and unbind
+        assert hass.states.get(current).state == original_ip
+        assert hass.states.get(bound).state == "unknown"
+
+        await hass.services.async_call(
+            "button", "press", {"entity_id": bind}, blocking=True
+        )
+        await until(lambda: hass.states.get(bound).state == original_ip)
+        storage_key = runtime.recovery.store.key
+        assert hass_storage[storage_key]["data"][ac.node_id]["bound_ip"] == original_ip
+
+        ac.ip = moved_ip
+        runtime.client.probe_nodes()
+        await until(lambda: hass.states.get(current).state == moved_ip)
+        await until(lambda: ac.node_id not in runtime.recovery._tasks)
+        assert hass.states.get(bound).state == original_ip
+
+        assert await hass.config_entries.async_reload(entry.entry_id)
+        runtime = entry.runtime_data
+        await until(lambda: key in runtime.coordinator.data)
+        await until(lambda: ac.node_id not in runtime.recovery._tasks)
+        assert runtime.client.address(ac.node_id) == moved_ip
+        assert hass.states.get(bound).state == original_ip
+        assert er.async_get(hass).async_get(current) is not None
+
+        # A different device takes the last seen address. The bound IP may
+        # recover the original device only after its identification is checked.
+        ac.ip = original_ip
+        ac.multicast = False
+        replacement = device(moved_ip, 11, multicast=False)
+        lan.devices.append(replacement)
+        lan.sent.clear()
+        reconnect = entity(hass, "button", f"{key}-reconnect")
+        await hass.services.async_call(
+            "button", "press", {"entity_id": reconnect}, blocking=True
+        )
+        await until(lambda: hass.states.get(current).state == original_ip)
+        profile_requests = [
+            address
+            for address, frame in lan.sent
+            if frame.deoj == NODE_PROFILE_INSTANCE and frame.esv == ESV.GET
+        ]
+        assert profile_requests[:2] == [moved_ip, original_ip]
+        assert replacement.key(AC) not in runtime.coordinator.data
+
+        await hass.services.async_call(
+            "button", "press", {"entity_id": unbind}, blocking=True
+        )
+        await until(lambda: hass.states.get(bound).state == "unknown")
+        assert hass_storage[storage_key]["data"][ac.node_id]["bound_ip"] is None
+    finally:
+        await finish(hass, entry)

@@ -12,6 +12,8 @@
 
 - Reproduced the Marketplace error locally with the pre-fix metadata and the Home Assistant Core 2026.12.0 downloader. Verified that the corrected default-branch metadata installs and validates the integration from a repository archive. This test uses the real Marketplace download and extraction logic with a controlled HTTP response.
 
+- v0.9.5 passed 27 tests on HA Core 2026.12.0 before packaging. The binding regression covers automatic discovery, UI entities, persistence across reload, automatic address updates, fallback when the previous address is reused by another appliance, and clearing the binding.
+
 ## Scenario coverage
 
 | Scenario | Evidence |

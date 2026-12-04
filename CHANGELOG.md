@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.5 recovery preview
+
+- Show the verified address and saved fallback address for each device.
+- Bind or clear the current IP from the device page. Verify device identity before using a bound address to recover communication.
+
 ## 0.9.4 Marketplace installation
 
 - Use a source archive for the default branch so Marketplace can install the preview without looking for a ZIP attached to a release named `main`.

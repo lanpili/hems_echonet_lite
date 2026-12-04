@@ -40,8 +40,14 @@
   },
   "entity": {
     "button": {
+      "bind_ip": {
+        "name": "現在の IP アドレスを登録"
+      },
       "reconnect": {
         "name": "再接続"
+      },
+      "unbind_ip": {
+        "name": "IP アドレスの登録を解除"
       }
     },
     "climate": {
@@ -118,6 +124,9 @@
       }
     },
     "sensor": {
+      "bound_ip": {
+        "name": "登録済み IP アドレス"
+      },
       "cumulative_energy": {
         "name": "チャンネル {channel} 積算電力量"
       },
@@ -126,6 +135,9 @@
       },
       "cumulative_energy_reverse": {
         "name": "チャンネル {channel} 積算電力量 (逆方向)"
+      },
+      "device_ip": {
+        "name": "機器の IP アドレス"
       },
       "duplex_instantaneous_power": {
         "name": "チャンネル {channel} 瞬時電力"

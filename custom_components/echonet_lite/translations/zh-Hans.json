@@ -1,8 +1,22 @@
 {
   "entity": {
     "button": {
+      "bind_ip": {
+        "name": "绑定当前 IP"
+      },
       "reconnect": {
         "name": "重新连接"
+      },
+      "unbind_ip": {
+        "name": "解除 IP 绑定"
+      }
+    },
+    "sensor": {
+      "bound_ip": {
+        "name": "已绑定 IP"
+      },
+      "device_ip": {
+        "name": "设备 IP"
       }
     }
   },
