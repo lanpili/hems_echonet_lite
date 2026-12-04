@@ -10,6 +10,8 @@
 
 - After integrating the recovery branch into `main`, reran the 25-test HA Core 2026.12.0 suite. Confirmed that the HACS metadata, integration files and license match the release source. A live installation from the HACS interface remains untested.
 
+- Reproduced the Marketplace error locally with the pre-fix metadata and the Home Assistant Core 2026.12.0 downloader. Verified that the corrected default-branch metadata installs and validates the integration from a repository archive. This test uses the real Marketplace download and extraction logic with a controlled HTTP response.
+
 ## Scenario coverage
 
 | Scenario | Evidence |

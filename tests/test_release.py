@@ -25,8 +25,10 @@ def release_repo(tmp_path):
     integration = tmp_path / "custom_components" / "echonet_lite"
     integration.mkdir(parents=True)
     (integration / "__init__.py").write_text('"""Integration."""\n')
-    (integration / "manifest.json").write_bytes(
-        (ROOT / "custom_components/echonet_lite/manifest.json").read_bytes()
+    source = (ROOT / "custom_components/echonet_lite/manifest.json").read_text()
+    source_version = json.loads(source)["version"]
+    (integration / "manifest.json").write_text(
+        source.replace(f'"version": "{source_version}"', '"version": "0.0.0"')
     )
     (tmp_path / "version.txt").write_text("0.1.5\n")
     (tmp_path / ".release-please-manifest.json").write_text(json.dumps({".": "0.1.5"}))
@@ -143,7 +145,8 @@ def test_version_files_agree_and_support_prerelease_publication():
         (ROOT / "custom_components/echonet_lite/manifest.json").read_text()
     )
     release_manifest = json.loads((ROOT / ".release-please-manifest.json").read_text())
-    assert manifest["version"] == "0.0.0"
+    metadata = json.loads((ROOT / "hacs.json").read_text())
+    assert manifest["version"] == ("0.0.0" if metadata.get("zip_release") else version)
     assert version == release_manifest["."]
     assert version.startswith("0.")
 

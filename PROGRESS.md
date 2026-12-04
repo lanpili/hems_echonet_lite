@@ -9,3 +9,5 @@
 - Published v0.9.4 as a GitHub prerelease on `lanpili/hems_echonet_lite`. The GitHub Actions package job ran HA tests, hassfest and the upstream packaging script. The uploaded ZIP matches the locally tested ZIP byte for byte. [Release](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.4) · [Build](https://github.com/lanpili/hems_echonet_lite/actions/runs/47350270187)
 - GitHub identifies the repository as standalone. The recovery branch retains the official ancestry and the `upstream` remote supports continued synchronization. The owner kept `main` as the default branch and authorized merging the tested recovery branch into it. HACS metadata, the integration and repository documentation are present on `main`.
 - Physical equipment and exhaustive vendor control checks remain listed in TEST_REPORT.md.
+
+- Fixed the Marketplace default install. It used the `main` ref but requested a release-only ZIP that exists under `v0.9.4`. The default branch now installs from its source archive, and the tagged ZIP remains available.

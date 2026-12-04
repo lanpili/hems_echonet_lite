@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.4 Marketplace installation
+
+- Use a source archive for the default branch so Marketplace can install the preview without looking for a ZIP attached to a release named `main`.
+
 ## 0.9.4 recovery preview
 
 - Add verified IPv4 device discovery alongside standard multicast discovery.
