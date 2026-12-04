@@ -5,6 +5,7 @@
 - Confirmed upstream v0.9.3 and the released pyhems 0.9.2 dependency.
 - Reproduced the loss of route knowledge in a fresh upstream runtime and confirmed that rediscovery does not immediately refresh unavailable objects.
 - Implemented manual IPv4 discovery, persisted node routes, per-node recovery, address movement, reconnect buttons and translated UI text.
-- Ran the integration suite under HA Core 2026.12.0, including a cold-start UDP loopback test with disk storage, and ran the 569-test pyhems regression suite.
-- Prepared v0.9.4 for HACS packaging. The connected GitHub account has write access to `lanpili/hems_echonet_lite`. GitHub identifies the repository as standalone. The recovery branch retains the official ancestry and the `upstream` remote supports ongoing synchronization.
+- Passed 25 integration and packaging tests under HA Core 2026.12.0. The six device tests also passed from an extracted release ZIP. Passed the 569-test pyhems regression suite.
+- Published v0.9.4 as a GitHub prerelease on `lanpili/hems_echonet_lite`. The GitHub Actions package job ran HA tests, hassfest and the upstream packaging script. The uploaded ZIP matches the locally tested ZIP byte for byte. [Release](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.4) · [Build](https://github.com/lanpili/hems_echonet_lite/actions/runs/47350270187)
+- GitHub identifies the repository as standalone. The recovery branch retains the official ancestry and the `upstream` remote supports continued synchronization. The owner chose to keep `main` as the default branch. Use the release ZIP for installation with the current repository layout.
 - Physical equipment and exhaustive vendor control checks remain listed in TEST_REPORT.md.

@@ -5,7 +5,7 @@
 This branch is based on upstream v0.9.3. It adds verified IPv4 discovery, persists the last known address, and recovers each node independently. The integration domain is still `echonet_lite`. **Only one edition can be installed and run on an HA instance at a time.** Use an isolated HA 2026.12.0 test instance.
 
 1. Back up the test instance and retain the official v0.9.3 HACS archive. Keep the existing config entry when upgrading an isolated copy of a v0.9.3 installation.
-2. Add this repository under **HACS → Custom repositories**, select **Integration**, enable prereleases, and download the recovery version. For a local ZIP installation, extract `echonet_lite.zip` into `/config/custom_components/echonet_lite/`. Replace that directory's files as a unit if it already exists. Keep the test instance stopped while replacing files manually.
+2. Stop the test instance. Download `echonet_lite.zip` from the prerelease and extract it into `/config/custom_components/echonet_lite/`. Replace that directory's files as a unit if it already exists. This follows the HACS ZIP release format. While `main` remains the default and the integration lives on the recovery branch, use this manual ZIP installation. [Recovery prerelease](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.4)
 3. Start or restart the test instance. Open **Settings → Devices & services → HEMS Echonet Lite → Configure** to add an IPv4 address. On a device page, use the **Reconnect** diagnostic button when needed. Automatic discovery remains enabled.
 4. To roll back, stop the test instance, replace the integration files with official v0.9.3, and restart. The existing entry and registry remain compatible. For full restoration use the pre-upgrade backup.
 
@@ -13,7 +13,7 @@ This branch is based on upstream v0.9.3. It adds verified IPv4 discovery, persis
 
 在独立的 Home Assistant Core 2026.12.0 测试实例安装。已有 v0.9.3 的测试实例应先备份并保留原集成配置。两个版本都使用 `echonet_lite`，同一个 HA 实例只能安装并运行其中一个。
 
-在 HACS 的自定义仓库中添加本仓库，类别选择「集成」，启用预发行版并下载。也可停止测试实例，把本地 `echonet_lite.zip` 完整解压到 `/config/custom_components/echonet_lite/`，再启动实例。已有配置保留原条目。打开「设置 → 设备与服务 → HEMS Echonet Lite → 配置」输入 IPv4。设备页面的「重新连接」按钮在控制实体不可用时仍可使用。
+仓库默认分支保留为 `main`，本版通过 Release ZIP 手动安装。停止测试实例，将 `echonet_lite.zip` 完整解压到 `/config/custom_components/echonet_lite/`，再启动实例。已有配置保留原条目。打开「设置 → 设备与服务 → HEMS Echonet Lite → 配置」输入 IPv4。设备页面的「重新连接」按钮在控制实体不可用时仍可使用。 [下载预发行安装包](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.4)
 
 回滚时停止测试实例，恢复官方 v0.9.3 的完整集成目录并启动。需要恢复到升级前的全部状态时，使用升级前备份。
 

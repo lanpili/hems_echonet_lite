@@ -5,7 +5,8 @@
 - HEMS Echonet Lite v0.9.4 recovery preview based on upstream `2811be6`.
 - Real Home Assistant Core 2026.12.0 and pyhems 0.9.2 in an isolated Python 3.14.10 environment.
 - `uv run --locked --extra dev pytest` runs the integration and release tests. Simulations exercise the HA entry, platform, entity registry and service calls. The cold-start test uses real loopback UDP sockets and a temporary HA storage directory with two independent Core instances.
-- pyhems v0.9.2 upstream regression suite completed with 569 passing tests.
+- The integration and release suite passed 25 tests. The six device tests passed again against the extracted ZIP. The pyhems v0.9.2 upstream regression suite passed 569 tests.
+- GitHub Actions passed the release build, tests and hassfest. The downloaded release asset matched the tested ZIP. [Build](https://github.com/lanpili/hems_echonet_lite/actions/runs/47350270187)
 
 ## Scenario coverage
 

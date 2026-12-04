@@ -5,4 +5,6 @@
 - Keep upstream v0.9.3 (`2811be6`) as the feature branch base. Its release included #145, removing the post-Set refresh argument, and the manifest update in #150 pins pyhems 0.9.2. The earlier #85 refined discovery and #96 switched availability tracking to object polling.
 - Keep the published pyhems package pinned. The integration's small adapter uses version-specific interfaces for direct discovery and the adaptive scheduler. Recheck these interfaces and run the simulated wire tests before changing the pin.
 - Keep the existing config entry schema and identifiers. Store connection metadata separately and require EPC 0x83 verification before restoring a route by cached address.
-- Use v0.9.4 as the recovery preview tag on the Fork. This keeps the upstream numeric tag and HACS packaging conventions.
+- Use v0.9.4 as the recovery preview tag on the recovery branch. This keeps the upstream numeric tag and HACS packaging conventions.
+
+- Keep the owner's `main` as the default branch. Publish on `recovery-v0.9.3` and provide the HACS-format ZIP for manual installation.
