@@ -13,3 +13,4 @@
 - Fixed the Marketplace default install. It used the `main` ref but requested a release-only ZIP that exists under `v0.9.4`. The default branch now installs from its source archive, and the tagged ZIP remains available.
 
 - Added IP diagnostics and bind and clear buttons for automatically and manually discovered devices. Validated persistence, address changes and verified fallback with simulated devices on Home Assistant Core 2026.12.0.
+- Published v0.9.5 on the default branch and validated the public archive with the HA Marketplace downloader. Published the test tag separately for packaging. [Release](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.5) · [Package build](https://github.com/lanpili/hems_echonet_lite/actions/runs/47355012400)
