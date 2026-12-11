@@ -18,3 +18,4 @@
 ## 2026-12-11
 
 - Completed the Simplified Chinese locale against the English device and entity catalogue, configuration flows and diagnostic strings. Added translation-key and placeholder checks plus a simulated Home Assistant discovery test for Chinese registry labels.
+- Published v0.9.6 and verified the public Marketplace archive and release ZIP contain the tested locale. [Release](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.6)

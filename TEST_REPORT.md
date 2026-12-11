@@ -16,6 +16,8 @@
 
 - v0.9.6 passed 29 tests on HA Core 2026.12.0. Simplified Chinese covers all 2,214 English keys and preserves formatting placeholders. The discovery test verifies translated air-conditioner, room-temperature, IP and button labels after changing the language and reloading the entry. It also checks that the device ID and custom name survive the change. Less common appliance terminology has not been verified on real devices.
 
+- The v0.9.6 GitHub run passed 29 pytest cases, HACS validation and hassfest. The dependency audit flagged `orjson==3.13.0`, which the HA Core 2026.12.0 test environment pins. The release packaging workflow succeeded, and the downloaded ZIP matched the locally built archive.
+
 ## Scenario coverage
 
 | Scenario | Evidence |
