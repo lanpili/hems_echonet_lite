@@ -577,3 +577,41 @@ async def test_bind_automatically_discovered_ip_and_recover(hass, lan, hass_stor
         assert hass_storage[storage_key]["data"][ac.node_id]["bound_ip"] is None
     finally:
         await finish(hass, entry)
+
+
+@pytest.mark.asyncio
+async def test_automatically_discovered_device_uses_chinese_labels(hass, lan):
+    """Load zh-Hans through HA and register a device with localized names."""
+    ac = device("192.0.2.71", 12)
+    lan.devices.append(ac)
+    entry = await start(hass)
+    try:
+        key = ac.key(AC)
+        await until(lambda: key in entry.runtime_data.coordinator.data)
+        await hass.async_block_till_done()
+        device_registry = dr.async_get(hass)
+        original = device_registry.async_get_device_by_identifier(
+            (DOMAIN, key), entry.entry_id
+        )
+        assert original is not None
+        assert original.name == "Home air conditioner"
+        device_registry.async_update_device(original.id, name_by_user="客厅空调")
+
+        hass.config.language = "zh-Hans"
+        assert await hass.config_entries.async_reload(entry.entry_id)
+        await until(lambda: key in entry.runtime_data.coordinator.data)
+        await hass.async_block_till_done()
+
+        registered = device_registry.async_get_device_by_identifier(
+            (DOMAIN, key), entry.entry_id
+        )
+        assert registered is not None
+        assert registered.id == original.id
+        assert registered.name == "家用空调"
+        assert registered.name_by_user == "客厅空调"
+        registry = er.async_get(hass)
+        entries = er.async_entries_for_device(registry, registered.id)
+        names = {item.original_name for item in entries}
+        assert {"室内温度", "设备 IP", "重新连接", "绑定当前 IP"} <= names
+    finally:
+        await finish(hass, entry)

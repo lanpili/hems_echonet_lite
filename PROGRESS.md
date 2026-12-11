@@ -14,3 +14,7 @@
 
 - Added IP diagnostics and bind and clear buttons for automatically and manually discovered devices. Validated persistence, address changes and verified fallback with simulated devices on Home Assistant Core 2026.12.0.
 - Published v0.9.5 on the default branch and validated the public archive with the HA Marketplace downloader. Published the test tag separately for packaging. [Release](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.5) · [Package build](https://github.com/lanpili/hems_echonet_lite/actions/runs/47355012400)
+
+## 2026-12-11
+
+- Completed the Simplified Chinese locale against the English device and entity catalogue, configuration flows and diagnostic strings. Added translation-key and placeholder checks plus a simulated Home Assistant discovery test for Chinese registry labels.

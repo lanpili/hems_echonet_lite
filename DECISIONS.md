@@ -12,3 +12,5 @@
 - Keep ZIP release metadata on the tagged release and its packaging branch. On `main`, use source-archive installation and set the integration manifest to its tested version so Marketplace can install directly without enabling prereleases.
 
 - Store the manually bound IP as a recovery fallback. A newly discovered, verified address remains the current route. The binding belongs to the ECHONET Lite node and does not alter DHCP.
+
+- Ship Simplified Chinese through the standard Home Assistant locale file. Keep protocol abbreviations and translation keys stable so localization applies to existing device and entity registry entries.

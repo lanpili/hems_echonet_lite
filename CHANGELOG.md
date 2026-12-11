@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.6 recovery preview
+
+- Add Simplified Chinese translations for device names, entity names, states, configuration flows, diagnostics and errors.
+
 ## 0.9.5 recovery preview
 
 - Show the verified address and saved fallback address for each device.

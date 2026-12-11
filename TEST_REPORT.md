@@ -14,6 +14,8 @@
 
 - v0.9.5 passed 27 tests on HA Core 2026.12.0. The tagged source passed 26 tests with the default-branch-only Marketplace test skipped. All seven device tests passed from the extracted release ZIP, and the public main archive installed through the HA Marketplace downloader. The binding regression covers automatic discovery, UI entities, persistence across reload, automatic address updates, fallback when the previous address is reused by another appliance, and clearing the binding.
 
+- v0.9.6 passed 29 tests on HA Core 2026.12.0. Simplified Chinese covers all 2,214 English keys and preserves formatting placeholders. The discovery test verifies translated air-conditioner, room-temperature, IP and button labels after changing the language and reloading the entry. It also checks that the device ID and custom name survive the change. Less common appliance terminology has not been verified on real devices.
+
 ## Scenario coverage
 
 | Scenario | Evidence |

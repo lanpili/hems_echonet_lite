@@ -1,8 +1,864 @@
 {
+  "common": {
+    "1000": "10:00",
+    "1100": "11:00",
+    "1200": "12:00",
+    "1300": "13:00",
+    "1400": "14:00",
+    "1500": "15:00",
+    "1600": "16:00",
+    "accplt": "AC_CPLT",
+    "achlccharge": "AC_HLC_Charge",
+    "air_circulation": "送风",
+    "automatic": "自动",
+    "automatic_selection_mode": "自动模式",
+    "bath_operation_status_monitor": "浴缸运行状态",
+    "bath_water_volume_setting_4": "浴缸水量设置 4",
+    "bathroom_priority_setting": "浴室优先设置",
+    "blankets": "毛毯",
+    "both_reservation_functions_are_off": "两种预约均关闭",
+    "both_the_time_and_relative_time_based_reservation_functions_are_on": "定时预约和倒计时预约均已开启",
+    "buzzer": "蜂鸣器",
+    "channel_channel_instantaneous_power": "通道 {channel} 瞬时功率",
+    "charge": "充电",
+    "chargeable": "可充电",
+    "chargeable_capacity_of_vehicle_mounted_battery": "车载电池可充电容量",
+    "charging_amount_setting_1": "充电量设置 1",
+    "charging_amount_setting_2": "充电量设置 2",
+    "charging_current_setting": "充电电流设置",
+    "charging_electric_energy_setting": "充电电能设置",
+    "charging_method": "充电方式",
+    "class_unit": "设备类别",
+    "coefficient": "系数",
+    "color_lighting": "彩色照明",
+    "cooling": "制冷",
+    "cumulative_amount_of_charging_electric_energy_reset_setting": "重置累计充电电能",
+    "cumulative_electric_energy_bought": "累计购电量",
+    "cumulative_electric_energy_sold": "累计售电量",
+    "current_date_setting": "日期设置",
+    "current_time_setting": "时间设置",
+    "daily_timer_setting": "每日定时设置",
+    "day_for_which_the_historical_data_of_measured_cumulative_amounts_of_electric_energy_is_to_be_retrieved": "累计电能历史数据查询日期",
+    "daylight_color": "日光色",
+    "daylight_white": "昼白色",
+    "dcaacharge": "DC_AA_Charge",
+    "dcbbcharge": "DC_BB_Charge",
+    "dceecharge": "DC_EE_Charge",
+    "dcffcharge": "DC_FF_Charge",
+    "defrosting": "除霜",
+    "degree_of_opening_setting_position_open": "开启位置开度设置",
+    "dehumidification": "除湿",
+    "detected": "检测到",
+    "detection_threshold_level": "检测阈值",
+    "discharging_current_setting": "放电电流设置",
+    "discharging_electric_energy_setting": "放电电能设置",
+    "discharging_method": "放电方式",
+    "disinfection": "消毒",
+    "door_open": "门已打开",
+    "door_openclose_status": "门的开关状态",
+    "dry": "干燥",
+    "effective_capacity_recalculation_processing": "重新计算有效容量",
+    "electric_lock_setting": "门锁设置",
+    "fixed_date": "固定日期",
+    "fluorescent_light": "荧光灯",
+    "group_information": "分组信息",
+    "heating": "制热",
+    "hot_water_supply_status": "热水供应状态",
+    "incandescent_lamp_color": "白炽灯色",
+    "independent_type": "独立运行",
+    "instance_unit": "设备实例",
+    "invalid": "无效",
+    "led": "LED",
+    "level_1": "1 档",
+    "level_2": "2 档",
+    "level_3": "3 档",
+    "level_4": "4 档",
+    "level_5": "5 档",
+    "level_6": "6 档",
+    "level_7": "7 档",
+    "level_8": "8 档",
+    "light_level_setting": "亮度设置",
+    "local_setting_position": "本地设定位置",
+    "lock": "锁定",
+    "measured_cumulative_amount_of_charging_electric_energy": "累计充电电能",
+    "measured_cumulative_amount_of_electric_energy_normal_direction": "正向累计电能",
+    "measured_cumulative_amount_of_electric_energy_reverse_direction": "反向累计电能",
+    "measured_instantaneous_chargingdischarging_current": "瞬时充放电电流",
+    "measured_instantaneous_chargingdischarging_electric_energy": "瞬时充放电功率",
+    "measured_instantaneous_chargingdischarging_voltage": "瞬时充放电电压",
+    "measured_instantaneous_currents_r_phase": "R 相瞬时电流",
+    "measured_instantaneous_currents_t_phase": "T 相瞬时电流",
+    "measured_instantaneous_electric_power": "瞬时功率",
+    "measured_instantaneous_voltages_between_r_and_sn": "R 与 S（N）之间的瞬时电压",
+    "measured_instantaneous_voltages_between_sn_and_t": "S（N）与 T 之间的瞬时电压",
+    "measured_outdoor_air_temperature": "室外温度",
+    "measured_temperature_of_water_in_water_heater": "热水器水温",
+    "measured_value_of_co2_concentration": "二氧化碳浓度",
+    "measured_value_of_room_relative_humidity": "室内相对湿度",
+    "measured_value_of_room_temperature": "室内温度",
+    "minimummaximum_charging_electric_energy_maximum_charging_electric_energy": "最大充电电能",
+    "minimummaximum_charging_electric_energy_minimum_charging_electric_energy": "最小充电电能",
+    "mute_off": "关闭静音",
+    "mute_on": "开启静音",
+    "mute_setting": "静音设置",
+    "night_lighting": "夜灯",
+    "no_lighting": "无照明",
+    "no_mode_specified": "未指定模式",
+    "no_setting": "无设置",
+    "no_time_synchronization": "没有时间同步",
+    "node_unit": "节点",
+    "non_auto": "非自动",
+    "non_automatic": "非自动",
+    "non_cooling": "未制冷",
+    "none": "无",
+    "normal_operation": "正常运行",
+    "not_connected": "未连接",
+    "not_detected": "未检测",
+    "not_heating": "未加热",
+    "not_removed": "未拆除",
+    "not_specified": "未说明",
+    "not_supplying_hot_water": "未供应热水",
+    "number_of_effective_digits_for_cumulative_amount_of_active_electric_energy": "累计有功电能有效位数",
+    "number_of_effective_digits_for_cumulative_amounts_of_electric_energy": "累计电能有效位数",
+    "number_of_effective_digits_of_electric_power_demand": "电力需量有效位数",
+    "off_prohibited": "关闭（禁止）",
+    "off_timer_reservation_setting": "预约关闭",
+    "on_permitted": "开启（允许）",
+    "on_timer_reservation_setting": "预约开启",
+    "on_timer_setting": "定时开启",
+    "operation_mode_setting": "运行模式设置",
+    "operation_time": "运行时间",
+    "operation_time_setting_value_close": "关闭运行时长设置",
+    "operation_time_setting_value_open": "开启运行时长设置",
+    "other": "其他",
+    "others": "其他",
+    "permitted": "允许",
+    "power_consumption_measurement_method": "功耗计量方式",
+    "preheating": "预热",
+    "preparation": "准备中",
+    "prohibited": "被禁止",
+    "rapid_charging": "快速充电",
+    "rated_charge_capacity": "额定充电容量",
+    "rated_power_consumption": "额定功耗",
+    "rated_voltage": "额定电压",
+    "rated_voltage_independent": "独立运行额定电压",
+    "re_interconnection_permission_setting": "允许重新并网",
+    "relative_off_timer_setting": "关闭倒计时设置",
+    "relative_on_timer_setting": "开启倒计时设置",
+    "relative_time_based_reservation_function_is_on": "倒计时预约已开启",
+    "remaining_chargeable_capacity_of_vehicle_mounted_battery": "车载电池剩余可充电容量",
+    "remaining_stored_electricity_of_vehicle_mounted_battery_1": "车载电池剩余电量 1",
+    "remaining_stored_electricity_of_vehicle_mounted_battery_3": "车载电池剩余电量 3",
+    "remote_operation_setting_status": "远程操作设置状态",
+    "removed": "已拆除",
+    "reservation_off": "预约关闭",
+    "reservation_on": "预约开启",
+    "restart": "重新启动",
+    "scene_control_setting": "场景控制设置",
+    "set": "设定",
+    "set_temperature_value": "设定温度",
+    "silent": "静音",
+    "smoke_cigarette_detection_status": "烟雾（香烟）检测状态",
+    "smoke_cigarette_detection_status_found": "检测到烟雾（香烟）",
+    "smoke_cigarette_detection_status_not_found": "未检测到烟雾（香烟）",
+    "soft": "柔和",
+    "special_operation_setting": "特殊运行设置",
+    "special_state": "特殊状态",
+    "standard": "标准",
+    "steaming": "蒸煮",
+    "supplying_hot_water": "供应热水",
+    "system_interconnected_type": "并网类型",
+    "system_interconnected_type_reverse_power_flow_acceptable": "并网（允许反向送电）",
+    "system_interconnected_type_reverse_power_flow_not_acceptable": "并网（禁止反向送电）",
+    "tank_capacity": "储水箱容量",
+    "test": "测试",
+    "time_based_reservation_function_is_on": "定时预约已开启",
+    "time_set_by_off_timer": "定时关闭时间",
+    "time_synchronization_failed": "时间同步失败",
+    "time_synchronization_function_not_implemented": "不支持时间同步",
+    "time_synchronization_status": "时间同步状态",
+    "time_synchronization_successful": "时间同步成功",
+    "timer_1": "计时器 1",
+    "timer_2": "计时器 2",
+    "timer_operation_setting": "定时运行设置",
+    "undefined": "未定义",
+    "unknown": "未知",
+    "unlock": "解锁",
+    "unset": "未设置",
+    "used_capacity_of_vehicle_mounted_battery_1": "车载电池已用容量 1",
+    "v2g": "V2G",
+    "valid": "有效",
+    "vehicle_connection_confirmation": "车辆连接确认",
+    "ventilation_air_flow_rate_setting": "换气风量设置",
+    "ventilation_auto_setting": "自动换气设置",
+    "ventilation_function_setting": "换气功能",
+    "volume_setting": "音量设置",
+    "water_is_heating": "正在加热",
+    "water_is_not_heating": "未在加热",
+    "white": "白色"
+  },
+  "config": {
+    "abort": {
+      "cannot_connect": "Home Assistant 无法启动组播监听。请确认主机网络允许 UDP 组播流量（224.0.23.0:3610）。",
+      "reconfigure_successful": "网络接口已更新。",
+      "single_instance_allowed": "此集成已配置，只能添加一个实例。",
+      "unknown": "验证配置时发生意外错误。"
+    },
+    "error": {
+      "cannot_connect": "Home Assistant 无法启动组播监听。请确认主机网络允许 UDP 组播流量（224.0.23.0:3610）。",
+      "unknown": "验证配置时发生意外错误。"
+    },
+    "step": {
+      "reconfigure": {
+        "data": {
+          "interface": "网络接口"
+        },
+        "data_description": {
+          "interface": "选择用于 ECHONET Lite 通信的网络接口。选择「自动」可由 Home Assistant 检测合适的接口。"
+        },
+        "description": "更改用于 ECHONET Lite 通信的网络接口。",
+        "title": "重新配置 ECHONET Lite"
+      },
+      "user": {
+        "data": {
+          "interface": "网络接口"
+        },
+        "data_description": {
+          "interface": "选择用于 ECHONET Lite 通信的网络接口。选择「自动」可由 Home Assistant 检测合适的接口。"
+        },
+        "description": "Home Assistant 会加入 ECHONET Lite 组播通道（224.0.23.0:3610）并开始监听设备。",
+        "title": "设置 ECHONET Lite"
+      }
+    }
+  },
+  "device": {
+    "class_0002": {
+      "name": "安防传感器"
+    },
+    "class_0003": {
+      "name": "紧急按钮"
+    },
+    "class_0007": {
+      "name": "人体感应传感器"
+    },
+    "class_0011": {
+      "name": "温度传感器"
+    },
+    "class_0012": {
+      "name": "湿度传感器"
+    },
+    "class_0016": {
+      "name": "浴室供暖状态传感器"
+    },
+    "class_001b": {
+      "name": "二氧化碳传感器"
+    },
+    "class_001d": {
+      "name": "挥发性有机物传感器"
+    },
+    "class_0022": {
+      "name": "电能传感器"
+    },
+    "class_0023": {
+      "name": "电流传感器"
+    },
+    "class_00d0": {
+      "name": "照度传感器"
+    },
+    "class_0130": {
+      "name": "家用空调"
+    },
+    "class_0133": {
+      "name": "换气扇"
+    },
+    "class_0134": {
+      "name": "空调换气扇"
+    },
+    "class_0135": {
+      "name": "空气净化器"
+    },
+    "class_013a": {
+      "name": "吊扇"
+    },
+    "class_0156": {
+      "name": "商用空调室内机（设施用除外）"
+    },
+    "class_0157": {
+      "name": "商用空调室外机"
+    },
+    "class_0260": {
+      "name": "电动窗帘或遮阳帘"
+    },
+    "class_0263": {
+      "name": "电动防雨推拉门或卷帘"
+    },
+    "class_026b": {
+      "name": "电热水器"
+    },
+    "class_026f": {
+      "name": "电子门锁"
+    },
+    "class_0272": {
+      "name": "即热式热水器"
+    },
+    "class_0273": {
+      "name": "浴室暖风干燥机"
+    },
+    "class_0279": {
+      "name": "家用太阳能发电系统"
+    },
+    "class_027a": {
+      "name": "冷水或热水热源设备"
+    },
+    "class_027b": {
+      "name": "地暖"
+    },
+    "class_027c": {
+      "name": "燃料电池"
+    },
+    "class_027d": {
+      "name": "储能电池"
+    },
+    "class_027e": {
+      "name": "电动汽车充放电设备"
+    },
+    "class_0280": {
+      "name": "电能表"
+    },
+    "class_0281": {
+      "name": "水流量计"
+    },
+    "class_0282": {
+      "name": "燃气表"
+    },
+    "class_0287": {
+      "name": "配电箱电能计量设备"
+    },
+    "class_0288": {
+      "name": "低压智能电能表"
+    },
+    "class_028a": {
+      "name": "高压智能电能表"
+    },
+    "class_028d": {
+      "name": "分项计量智能电能表"
+    },
+    "class_028e": {
+      "name": "分布式发电电能表"
+    },
+    "class_028f": {
+      "name": "双向高压智能电能表"
+    },
+    "class_0290": {
+      "name": "通用照明"
+    },
+    "class_0291": {
+      "name": "单功能照明"
+    },
+    "class_02a1": {
+      "name": "电动汽车充电器"
+    },
+    "class_02a3": {
+      "name": "照明系统"
+    },
+    "class_02a4": {
+      "name": "扩展照明系统"
+    },
+    "class_02a5": {
+      "name": "多输入功率转换系统"
+    },
+    "class_02a6": {
+      "name": "混合式热水器"
+    },
+    "class_02a7": {
+      "name": "频率调节设备"
+    },
+    "class_03b7": {
+      "name": "冰箱"
+    },
+    "class_03b8": {
+      "name": "组合式微波炉"
+    },
+    "class_03b9": {
+      "name": "电灶"
+    },
+    "class_03bb": {
+      "name": "电饭煲"
+    },
+    "class_03ce": {
+      "name": "商用冷藏展示柜"
+    },
+    "class_03d3": {
+      "name": "洗烘一体机"
+    },
+    "class_03d4": {
+      "name": "商用冷藏展示柜室外机"
+    },
+    "class_05fd": {
+      "name": "开关（支持 JEM-A/HA 端子）"
+    },
+    "class_05ff": {
+      "name": "控制器"
+    },
+    "class_0602": {
+      "name": "电视"
+    },
+    "class_0f01": {
+      "name": "自定义设备（0x0F01）"
+    },
+    "class_0f02": {
+      "name": "自定义设备（0x0F02）"
+    },
+    "unknown_class": {
+      "name": "ECHONET Lite 设备 {class_code}"
+    }
+  },
   "entity": {
+    "binary_sensor": {
+      "class_0000_epc_88": {
+        "name": "故障状态",
+        "state": {
+          "off": "没有发生过错。",
+          "on": "过失发生。"
+        }
+      },
+      "class_0002_epc_b1": {
+        "name": "入侵发生情况",
+        "state": {
+          "off": "未检测",
+          "on": "检测到"
+        }
+      },
+      "class_0003_epc_b1": {
+        "name": "紧急情况发生情况",
+        "state": {
+          "off": "否",
+          "on": "是"
+        }
+      },
+      "class_0007_epc_b1": {
+        "name": "人类检测状况",
+        "state": {
+          "off": "未检测",
+          "on": "检测到"
+        }
+      },
+      "class_0016_epc_b1": {
+        "name": "浴缸供暖检测情况",
+        "state": {
+          "off": "未检测",
+          "on": "检测到"
+        }
+      },
+      "class_001d_epc_b1": {
+        "name": "VOC 检测状态",
+        "state": {
+          "off": "未检测",
+          "on": "检测到"
+        }
+      },
+      "class_0130_epc_ab": {
+        "name": "非优先状态",
+        "state": {
+          "off": "正常",
+          "on": "非优先事项"
+        }
+      },
+      "class_0134_epc_c1": {
+        "name": "烟雾（香烟）检测状态",
+        "state": {
+          "off": "未检测到烟雾（香烟）",
+          "on": "检测到烟雾（香烟）"
+        }
+      },
+      "class_0134_epc_c2": {
+        "name": "污染检测状况",
+        "state": {
+          "off": "污染未被发现",
+          "on": "检测到的污染"
+        }
+      },
+      "class_0135_epc_c0": {
+        "name": "空气污染检测状态",
+        "state": {
+          "off": "空气污染未被发现",
+          "on": "检测到的空气污染"
+        }
+      },
+      "class_0135_epc_c1": {
+        "name": "烟雾（香烟）检测状态",
+        "state": {
+          "off": "未检测到烟雾（香烟）",
+          "on": "检测到烟雾（香烟）"
+        }
+      },
+      "class_0135_epc_e1": {
+        "name": "滤网更换提醒",
+        "state": {
+          "off": "未找到",
+          "on": "发现"
+        }
+      },
+      "class_0135_epc_f1_000005_01": {
+        "name": "照度",
+        "state": {
+          "off": "阴暗",
+          "on": "亮点"
+        }
+      },
+      "class_0156_epc_ac": {
+        "name": "自动调温状态",
+        "state": {
+          "off": "自动关闭",
+          "on": "自动调温"
+        }
+      },
+      "class_0157_epc_ab": {
+        "name": "特殊状态",
+        "state": {
+          "off": "正常运行",
+          "on": "特殊状态"
+        }
+      },
+      "class_0260_epc_c2": {
+        "name": "风力探测状态",
+        "state": {
+          "off": "未检测",
+          "on": "检测到"
+        }
+      },
+      "class_0260_epc_c3": {
+        "name": "日光探测状态",
+        "state": {
+          "off": "未检测",
+          "on": "检测到"
+        }
+      },
+      "class_0260_epc_e8": {
+        "name": "远程操作设置状态",
+        "state": {
+          "off": "关闭（禁止）",
+          "on": "开启（允许）"
+        }
+      },
+      "class_0263_epc_e8": {
+        "name": "远程操作设置状态",
+        "state": {
+          "off": "关闭（禁止）",
+          "on": "开启（允许）"
+        }
+      },
+      "class_026b_epc_b2": {
+        "name": "热水器运行状态",
+        "state": {
+          "off": "未加热",
+          "on": "制热"
+        }
+      },
+      "class_026b_epc_c3": {
+        "name": "热水供应状态",
+        "state": {
+          "off": "未供应热水",
+          "on": "供应热水"
+        }
+      },
+      "class_026b_epc_e9": {
+        "name": "浴室优先设置",
+        "state": {
+          "off": "优先沐浴关闭",
+          "on": "优先洗澡时间"
+        }
+      },
+      "class_026f_epc_e2": {
+        "name": "门卫的锁定状态",
+        "state": {
+          "off": "解锁",
+          "on": "已锁定"
+        }
+      },
+      "class_026f_epc_e3": {
+        "name": "门的开关状态",
+        "state": {
+          "off": "关闭",
+          "on": "打开"
+        }
+      },
+      "class_026f_epc_e4": {
+        "name": "用户/非用户身份",
+        "state": {
+          "off": "非用户",
+          "on": "占用者"
+        }
+      },
+      "class_0272_epc_d0": {
+        "name": "热水供热状况",
+        "state": {
+          "off": "未发现热水加热状态",
+          "on": "发现热水加热状态"
+        }
+      },
+      "class_0272_epc_e2": {
+        "name": "洗浴热水器状况",
+        "state": {
+          "off": "未加热",
+          "on": "制热"
+        }
+      },
+      "class_0272_epc_e9": {
+        "name": "浴室优先设置",
+        "state": {
+          "off": "浴室优先级",
+          "on": "浴室优先性"
+        }
+      },
+      "class_0272_epc_ea": {
+        "name": "淋浴热水供应状况",
+        "state": {
+          "off": "下水热水",
+          "on": "淋浴热水供应"
+        }
+      },
+      "class_0272_epc_eb": {
+        "name": "厨房热水供应状况",
+        "state": {
+          "off": "厨房热水供应关闭",
+          "on": "厨房热水供应开启"
+        }
+      },
+      "class_0273_epc_e0": {
+        "name": "人体检测状况",
+        "state": {
+          "off": "未检测",
+          "on": "检测到"
+        }
+      },
+      "class_0279_epc_b2": {
+        "name": "余电收购类型控制功能",
+        "state": {
+          "off": "无效",
+          "on": "有效"
+        }
+      },
+      "class_027e_epc_e5": {
+        "name": "维持现状",
+        "state": {
+          "off": "未找到发生状态",
+          "on": "发现发生状态"
+        }
+      },
+      "class_0281_epc_e3": {
+        "name": "测量数据中异常值的检测",
+        "state": {
+          "off": "未检测",
+          "on": "检测到"
+        }
+      },
+      "class_02a6_epc_b2": {
+        "name": "取水状况",
+        "state": {
+          "off": "未在加热",
+          "on": "正在加热"
+        }
+      },
+      "class_02a6_epc_b3": {
+        "name": "剧场状态",
+        "state": {
+          "off": "未在加热",
+          "on": "正在加热"
+        }
+      },
+      "class_02a6_epc_c3": {
+        "name": "热水供应状态",
+        "state": {
+          "off": "未供应热水",
+          "on": "供应热水"
+        }
+      },
+      "class_03b7_epc_a5": {
+        "name": "冰匠操作状态",
+        "state": {
+          "off": "冰块制作停止了。",
+          "on": "正在制作的冰块"
+        }
+      },
+      "class_03b7_epc_a6": {
+        "name": "冰匠油罐状态",
+        "state": {
+          "off": "冰匠罐装有水",
+          "on": "冰箱里没有水了,冰箱里也没有正确的位置。"
+        }
+      },
+      "class_03b7_epc_b0": {
+        "name": "门的开关状态",
+        "state": {
+          "off": "关上门",
+          "on": "门已打开"
+        }
+      },
+      "class_03b7_epc_b1": {
+        "name": "门打开警告",
+        "state": {
+          "off": "未找到打开的警告",
+          "on": "找到打开的警告"
+        }
+      },
+      "class_03b7_epc_b2": {
+        "name": "冰箱隔间门状况",
+        "state": {
+          "off": "关闭",
+          "on": "打开"
+        }
+      },
+      "class_03b7_epc_b3": {
+        "name": "冷冻舱门状态",
+        "state": {
+          "off": "关闭",
+          "on": "打开"
+        }
+      },
+      "class_03b7_epc_b4": {
+        "name": "冰舱门状况",
+        "state": {
+          "off": "关闭",
+          "on": "打开"
+        }
+      },
+      "class_03b7_epc_b5": {
+        "name": "蔬菜隔间门状况",
+        "state": {
+          "off": "关闭",
+          "on": "打开"
+        }
+      },
+      "class_03b7_epc_b6": {
+        "name": "多冷藏模式隔间门状态",
+        "state": {
+          "off": "关闭",
+          "on": "打开"
+        }
+      },
+      "class_03b8_epc_b0": {
+        "name": "门的开关状态",
+        "state": {
+          "off": "关上门",
+          "on": "门已打开"
+        }
+      },
+      "class_03bb_epc_b0": {
+        "name": "封面状态",
+        "state": {
+          "off": "封面关闭",
+          "on": "封面打开"
+        }
+      },
+      "class_03bb_epc_e5": {
+        "name": "内锅拆卸状况",
+        "state": {
+          "off": "未拆除",
+          "on": "已拆除"
+        }
+      },
+      "class_03bb_epc_e6": {
+        "name": "覆盖删除状态",
+        "state": {
+          "off": "未拆除",
+          "on": "已拆除"
+        }
+      },
+      "class_03ce_epc_d1": {
+        "name": "此属性表示显示门的类型。",
+        "state": {
+          "off": "关闭",
+          "on": "打开"
+        }
+      },
+      "class_03ce_epc_e7": {
+        "name": "显示热功能加热器显示器的运行/关闭状态。",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_03d3_epc_b0": {
+        "name": "门/覆盖打开/关闭状态",
+        "state": {
+          "off": "门/盖已关闭",
+          "on": "门/封面打开"
+        }
+      },
+      "class_03d4_epc_aa": {
+        "name": "表示展示冷藏器处于特殊状态",
+        "state": {
+          "off": "正常",
+          "on": "防冻状态"
+        }
+      },
+      "class_05ff_epc_cd": {
+        "name": "要控制的设备的故障状态",
+        "state": {
+          "off": "否",
+          "on": "是"
+        }
+      },
+      "class_0602_epc_b1": {
+        "name": "字符串设置接受状态",
+        "state": {
+          "off": "就绪",
+          "on": "忙碌"
+        }
+      }
+    },
     "button": {
       "bind_ip": {
         "name": "绑定当前 IP"
+      },
+      "class_0002_epc_bf": {
+        "name": "入侵发生情况重新确定"
+      },
+      "class_0003_epc_bf": {
+        "name": "紧急事件状态重设"
+      },
+      "class_0130_epc_d0": {
+        "name": "蜂鸣器"
+      },
+      "class_0279_epc_e2": {
+        "name": "重置累计发电量"
+      },
+      "class_0279_epc_e4": {
+        "name": "重置累计售电量"
+      },
+      "class_027c_epc_c6": {
+        "name": "累积能源生产产出重置"
+      },
+      "class_027c_epc_c9": {
+        "name": "重置累计燃气用量"
+      },
+      "class_027c_epc_ce": {
+        "name": "内部累计能源消耗重置"
+      },
+      "class_027d_epc_d7": {
+        "name": "重置累计放电电能"
+      },
+      "class_027d_epc_d9": {
+        "name": "重置累计充电电能"
+      },
+      "class_027e_epc_cd": {
+        "name": "车辆连接确认"
+      },
+      "class_027e_epc_d7": {
+        "name": "排放电能重置装置的累积数量"
+      },
+      "class_027e_epc_d9": {
+        "name": "重置累计充电电能"
+      },
+      "class_02a1_epc_cd": {
+        "name": "车辆连接确认"
+      },
+      "class_02a1_epc_d9": {
+        "name": "重置累计充电电能"
+      },
+      "class_03b9_epc_b3": {
+        "name": "全部停止设置"
       },
       "reconnect": {
         "name": "重新连接"
@@ -11,21 +867,3653 @@
         "name": "解除 IP 绑定"
       }
     },
+    "climate": {
+      "climate": {
+        "state_attributes": {
+          "fan_mode": {
+            "state": {
+              "auto": "自动",
+              "level_1": "1 档",
+              "level_2": "2 档",
+              "level_3": "3 档",
+              "level_4": "4 档",
+              "level_5": "5 档",
+              "level_6": "6 档",
+              "level_7": "7 档",
+              "level_8": "8 档"
+            }
+          }
+        }
+      }
+    },
+    "date": {
+      "class_0000_epc_98": {
+        "name": "日期设置"
+      },
+      "class_0279_epc_98": {
+        "name": "日期设置"
+      },
+      "class_027d_epc_98": {
+        "name": "日期设置"
+      },
+      "class_02a5_epc_98": {
+        "name": "日期设置"
+      },
+      "class_02a7_epc_98": {
+        "name": "日期设置"
+      }
+    },
+    "datetime": {
+      "class_02a7_epc_cd": {
+        "name": "将获取测量瞬时功率测量历史的日期和时间"
+      }
+    },
+    "fan": {
+      "air_cleaner": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "自动",
+              "manual": "手动"
+            }
+          }
+        }
+      },
+      "fan": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "自动",
+              "manual": "手动"
+            }
+          }
+        }
+      }
+    },
+    "light": {
+      "general_lighting": {
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "auto": "自动",
+              "color": "彩色照明",
+              "night": "夜灯",
+              "normal": "主照明"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "class_0000_epc_87": {
+        "name": "当前限制设置"
+      },
+      "class_0000_epc_99": {
+        "name": "权力限制设置"
+      },
+      "class_0130_epc_92": {
+        "name": "定时开启（倒计时）"
+      },
+      "class_0130_epc_96": {
+        "name": "定时关闭（倒计时）"
+      },
+      "class_0130_epc_b4": {
+        "name": "除湿模式设定湿度"
+      },
+      "class_0130_epc_b5": {
+        "name": "制冷模式设定温度"
+      },
+      "class_0130_epc_b6": {
+        "name": "制热模式设定温度"
+      },
+      "class_0130_epc_b7": {
+        "name": "除湿模式设定温度"
+      },
+      "class_0130_epc_bf": {
+        "name": "相对温度设置"
+      },
+      "class_0134_epc_b4": {
+        "name": "房间相对湿度的设定值"
+      },
+      "class_013a_epc_f5_0000fe": {
+        "name": "亮度设置"
+      },
+      "class_013a_epc_f6_0000fe": {
+        "name": "浅色设置"
+      },
+      "class_0156_epc_b3": {
+        "name": "温度设置"
+      },
+      "class_0157_epc_de": {
+        "name": "限制室外单位耗电的设置"
+      },
+      "class_0260_epc_d2": {
+        "name": "运行时间"
+      },
+      "class_0263_epc_d2": {
+        "name": "运行时间"
+      },
+      "class_026b_epc_b4": {
+        "name": "手动停止加热天数"
+      },
+      "class_026b_epc_b5": {
+        "name": "手动停止加热倒计时"
+      },
+      "class_026b_epc_c4": {
+        "name": "浴缸水保温时长"
+      },
+      "class_026b_epc_d1": {
+        "name": "出水温度设置"
+      },
+      "class_026b_epc_d3": {
+        "name": "浴缸水温设置"
+      },
+      "class_026b_epc_d4": {
+        "name": "浴缸水量设置 4"
+      },
+      "class_026b_epc_d6": {
+        "name": "音量设置"
+      },
+      "class_026b_epc_e0": {
+        "name": "浴缸水量设置"
+      },
+      "class_026b_epc_e7": {
+        "name": "浴缸水量设置 1"
+      },
+      "class_026b_epc_ee": {
+        "name": "浴缸水量设置 3"
+      },
+      "class_0272_epc_92": {
+        "name": "设定 ON 计时器的相对时间值"
+      },
+      "class_0272_epc_d1": {
+        "name": "热水温度设定值"
+      },
+      "class_0272_epc_d4": {
+        "name": "浴缸水量设置 4"
+      },
+      "class_0272_epc_d6": {
+        "name": "音量设置"
+      },
+      "class_0272_epc_e1": {
+        "name": "设定浴温值"
+      },
+      "class_0272_epc_e7": {
+        "name": "浴热水量设定 1"
+      },
+      "class_0272_epc_ee": {
+        "name": "浴室热水量设定 3"
+      },
+      "class_0273_epc_92": {
+        "name": "在相对定时设置值上"
+      },
+      "class_0273_epc_96": {
+        "name": "关闭相对定时设置值"
+      },
+      "class_0279_epc_a0": {
+        "name": "输出功率控制设置 1"
+      },
+      "class_0279_epc_a1": {
+        "name": "输出功率控制设置 2"
+      },
+      "class_0279_epc_e5": {
+        "name": "发电功率上限设置 1"
+      },
+      "class_0279_epc_e6": {
+        "name": "发电功率上限设置 2"
+      },
+      "class_0279_epc_e7": {
+        "name": "限制售电量"
+      },
+      "class_0279_epc_e8": {
+        "name": "并网额定发电功率"
+      },
+      "class_0279_epc_e9": {
+        "name": "独立运行额定发电功率"
+      },
+      "class_027a_epc_92": {
+        "name": "开启倒计时设置"
+      },
+      "class_027a_epc_96": {
+        "name": "关闭倒计时设置"
+      },
+      "class_027a_epc_d1": {
+        "name": "冷水温度设定 2 最大允许设定水平"
+      },
+      "class_027a_epc_d2": {
+        "name": "暖水温度设定 2 最大允许设定水平"
+      },
+      "class_027a_epc_e1": {
+        "name": "水温设定 1"
+      },
+      "class_027b_epc_92": {
+        "name": "开启倒计时设置"
+      },
+      "class_027b_epc_96": {
+        "name": "关闭倒计时设置"
+      },
+      "class_027b_epc_e0": {
+        "name": "设定温度"
+      },
+      "class_027d_epc_a6": {
+        "name": "交流充电上限设置"
+      },
+      "class_027d_epc_a7": {
+        "name": "交流放电下限设置"
+      },
+      "class_027d_epc_aa": {
+        "name": "交流充电量设定值"
+      },
+      "class_027d_epc_ab": {
+        "name": "交流放电量设定值"
+      },
+      "class_027d_epc_e0": {
+        "name": "充放电量设置 1"
+      },
+      "class_027d_epc_e1": {
+        "name": "充放电量设置 2"
+      },
+      "class_027d_epc_e7": {
+        "name": "充电量设置 1"
+      },
+      "class_027d_epc_e8": {
+        "name": "放电量设置 1"
+      },
+      "class_027d_epc_e9": {
+        "name": "充电量设置 2"
+      },
+      "class_027d_epc_ea": {
+        "name": "放电量设置 2"
+      },
+      "class_027d_epc_eb": {
+        "name": "充电电能设置"
+      },
+      "class_027d_epc_ec": {
+        "name": "放电电能设置"
+      },
+      "class_027d_epc_ed": {
+        "name": "充电电流设置"
+      },
+      "class_027d_epc_ee": {
+        "name": "放电电流设置"
+      },
+      "class_027e_epc_de": {
+        "name": "购买电力"
+      },
+      "class_027e_epc_e0": {
+        "name": "充电/充电电装置"
+      },
+      "class_027e_epc_e7": {
+        "name": "充电量设置 1"
+      },
+      "class_027e_epc_e9": {
+        "name": "充电量设置 2"
+      },
+      "class_027e_epc_ea": {
+        "name": "放电电能设置"
+      },
+      "class_027e_epc_eb": {
+        "name": "充电电能设置"
+      },
+      "class_027e_epc_ec": {
+        "name": "放电电能设置"
+      },
+      "class_027e_epc_ed": {
+        "name": "充电电流设置"
+      },
+      "class_027e_epc_ee": {
+        "name": "放电电流设置"
+      },
+      "class_0287_epc_c5": {
+        "name": "累计电能历史数据查询日期"
+      },
+      "class_0288_epc_e5": {
+        "name": "累计电能历史数据查询日期 1"
+      },
+      "class_028a_epc_e1": {
+        "name": "累计电能历史数据查询日期"
+      },
+      "class_028d_epc_e0": {
+        "name": "累计电能历史数据查询日期"
+      },
+      "class_028e_epc_d5": {
+        "name": "检索测量的电能累积量的历史数据的日期"
+      },
+      "class_028f_epc_e1": {
+        "name": "累计电能历史数据查询日期"
+      },
+      "class_0290_epc_b7": {
+        "name": "主照明亮度设置"
+      },
+      "class_0290_epc_b9": {
+        "name": "夜灯亮度设置"
+      },
+      "class_0290_epc_c0": {
+        "name": "彩色照明的 RGB 设置 - 字节 1: R"
+      },
+      "class_02a1_epc_e7": {
+        "name": "充电量设置"
+      },
+      "class_02a1_epc_eb": {
+        "name": "充电电能设置"
+      },
+      "class_02a1_epc_ed": {
+        "name": "充电电流设置"
+      },
+      "class_02a3_epc_b0": {
+        "name": "亮度设置"
+      },
+      "class_02a3_epc_c0": {
+        "name": "场景控制设置"
+      },
+      "class_02a4_epc_b0": {
+        "name": "亮度设置"
+      },
+      "class_02a4_epc_c0": {
+        "name": "场景控制设置"
+      },
+      "class_02a4_epc_c7": {
+        "name": "显示控件更改时间设置"
+      },
+      "class_02a7_epc_c2": {
+        "name": "EM 目标功率值"
+      },
+      "class_02a7_epc_c3": {
+        "name": "命令控制参数设置 - 命令控制指令编号"
+      },
+      "class_02a7_epc_c4": {
+        "name": "自动控制参数设置 1 - 死带的宽度。 （Plus side） （mHz）"
+      },
+      "class_02a7_epc_c5": {
+        "name": "自动控制参数设置 2 - 过滤器的时间常数。 （LPF）"
+      },
+      "class_02a7_epc_c7": {
+        "name": "引用频率的校正值"
+      },
+      "class_03b7_epc_e2": {
+        "name": "冷藏室温度设置"
+      },
+      "class_03b7_epc_e3": {
+        "name": "冷冻箱温度设置"
+      },
+      "class_03b7_epc_e4": {
+        "name": "冰舱温度设置"
+      },
+      "class_03b7_epc_e5": {
+        "name": "蔬菜隔间温度设置"
+      },
+      "class_03b7_epc_e6": {
+        "name": "多冷藏模式隔间温度设置"
+      },
+      "class_03b7_epc_e9": {
+        "name": "冷藏舱温度设置"
+      },
+      "class_03b7_epc_ea": {
+        "name": "冷冻箱温度水平设置"
+      },
+      "class_03b7_epc_eb": {
+        "name": "冰舱温度水平设置"
+      },
+      "class_03b7_epc_ec": {
+        "name": "蔬菜隔间温度设置"
+      },
+      "class_03b7_epc_ed": {
+        "name": "多冷藏模式舱温度水平设置"
+      },
+      "class_03b8_epc_e4": {
+        "name": "食品温度设定"
+      },
+      "class_03b8_epc_e7": {
+        "name": "微波供热电源设置"
+      },
+      "class_03b9_epc_e3": {
+        "name": "加热温度设定 · 左炉温度设定"
+      },
+      "class_03b9_epc_e7": {
+        "name": "供热电源设置 - 左炉供热电源"
+      },
+      "class_03bb_epc_92": {
+        "name": "水稻烹饪预定相对时间"
+      },
+      "class_03ce_epc_ca": {
+        "name": "分组信息"
+      },
+      "class_03ce_epc_ed": {
+        "name": "显示显示显示在显示器内安装的% 的照明水平。"
+      },
+      "class_03ce_epc_ee": {
+        "name": "显示显示在显示器外安装的% 的照明水平。"
+      },
+      "class_03ce_epc_ef": {
+        "name": "设置箱内温度设置并获取当前设置。"
+      },
+      "class_03d3_epc_92": {
+        "name": "按定时设置的相对时间"
+      },
+      "class_03d3_epc_d7": {
+        "name": "旋转干燥设置的旋转速度"
+      },
+      "class_03d3_epc_e6": {
+        "name": "洗涤设置次数"
+      },
+      "class_03d3_epc_ea": {
+        "name": "暖水设置"
+      },
+      "class_03d4_epc_ca": {
+        "name": "分组信息"
+      },
+      "class_05ff_epc_c2": {
+        "name": "索引"
+      },
+      "class_0f02_epc_b3_000006": {
+        "name": "设定温度"
+      }
+    },
+    "select": {
+      "class_0002_epc_b0": {
+        "name": "检测阈值",
+        "state": {
+          "level_1": "1 档",
+          "level_2": "2 档",
+          "level_3": "3 档",
+          "level_4": "4 档",
+          "level_5": "5 档",
+          "level_6": "6 档",
+          "level_7": "7 档",
+          "level_8": "8 档"
+        }
+      },
+      "class_0007_epc_b0": {
+        "name": "检测阈值",
+        "state": {
+          "level_1": "1 档",
+          "level_2": "2 档",
+          "level_3": "3 档",
+          "level_4": "4 档",
+          "level_5": "5 档",
+          "level_6": "6 档",
+          "level_7": "7 档",
+          "level_8": "8 档"
+        }
+      },
+      "class_0016_epc_b0": {
+        "name": "检测阈值",
+        "state": {
+          "level_1": "1 档",
+          "level_2": "2 档",
+          "level_3": "3 档",
+          "level_4": "4 档",
+          "level_5": "5 档",
+          "level_6": "6 档",
+          "level_7": "7 档",
+          "level_8": "8 档"
+        }
+      },
+      "class_001d_epc_b0": {
+        "name": "检测阈值",
+        "state": {
+          "level_1": "1 档",
+          "level_2": "2 档",
+          "level_3": "3 档",
+          "level_4": "4 档",
+          "level_5": "5 档",
+          "level_6": "6 档",
+          "level_7": "7 档",
+          "level_8": "8 档"
+        }
+      },
+      "class_0130_epc_90": {
+        "name": "预约开启方式",
+        "state": {
+          "time_off_relative_time_off": "两种预约均关闭",
+          "time_off_relative_time_on": "倒计时预约已开启",
+          "time_on_relative_time_off": "定时预约已开启",
+          "time_on_relative_time_on": "定时预约和倒计时预约均已开启"
+        }
+      },
+      "class_0130_epc_94": {
+        "name": "预约关闭方式",
+        "state": {
+          "both_off": "两种预约均关闭",
+          "relative_time_based_on": "倒计时预约已开启",
+          "time_based_and_relative_time_based_on": "定时预约和倒计时预约均已开启",
+          "time_based_on": "定时预约已开启"
+        }
+      },
+      "class_0130_epc_a1": {
+        "name": "自动风向控制",
+        "state": {
+          "auto": "自动",
+          "auto_horizontal": "自动（横向）",
+          "auto_vertical": "自动（垂直）",
+          "non_auto": "非自动"
+        }
+      },
+      "class_0130_epc_a4": {
+        "name": "上下风向设置",
+        "state": {
+          "central": "|　↘　|",
+          "lower_center": "|↓↘　|",
+          "lowermost": "|↓　　|",
+          "upper_center": "|　↘→|",
+          "uppermost": "|　　→|"
+        }
+      },
+      "class_0130_epc_a5": {
+        "name": "左右风向设置",
+        "state": {
+          "c": "|　　↓　　|",
+          "c_r": "|　　↓　→|",
+          "c_rc": "|　　↓↘　|",
+          "c_rc_r": "|　　↓↘→|",
+          "l": "|←　　　　|",
+          "l_c": "|←　↓　　|",
+          "l_c_r": "|←　↓　→|",
+          "l_c_rc": "|←　↓↘　|",
+          "l_c_rc_r": "|←　↓↘→|",
+          "l_lc": "|←↙　　　|",
+          "l_lc_c": "|←↙↓　　|",
+          "l_lc_c_r": "|←↙↓　→|",
+          "l_lc_c_rc": "|←↙↓↘　|",
+          "l_lc_c_rc_r": "|←↙↓↘→|",
+          "l_lc_r": "|←↙　　→|",
+          "l_lc_rc": "|←↙　↘　|",
+          "l_lc_rc_r": "|←↙　↘→|",
+          "l_r": "|←　　　→|",
+          "l_rc": "|←　　↘　|",
+          "l_rc_r": "|←　　↘→|",
+          "lc": "|　↙　　　|",
+          "lc_c": "|　↙↓　　|",
+          "lc_c_r": "|　↙↓　→|",
+          "lc_c_rc": "|　↙↓↘　|",
+          "lc_c_rc_r": "|　↙↓↘→|",
+          "lc_r": "|　↙　　→|",
+          "lc_rc": "|　↙　↘　|",
+          "lc_rc_r": "|　↙　↘→|",
+          "r": "|　　　　→|",
+          "rc": "|　　　↘　|",
+          "rc_r": "|　　　↘→|"
+        }
+      },
+      "class_0130_epc_b2": {
+        "name": "普通／高速／静音模式",
+        "state": {
+          "highspeed": "高速运营",
+          "normal": "正常",
+          "silent": "静态操作"
+        }
+      },
+      "class_0130_epc_c0": {
+        "name": "换气功能",
+        "state": {
+          "off": "关闭",
+          "on_intake": "On（接进方向） 通风功能",
+          "on_outlet": "通风功能 ON（外向）",
+          "on_outlet_and_intake": "通风功能 On（输出和摄入方向）"
+        }
+      },
+      "class_0130_epc_c2": {
+        "name": "换气风量设置",
+        "state": {
+          "auto": "自动",
+          "level_1": "1 档",
+          "level_2": "2 档",
+          "level_3": "3 档",
+          "level_4": "4 档",
+          "level_5": "5 档",
+          "level_6": "6 档",
+          "level_7": "7 档",
+          "level_8": "8 档"
+        }
+      },
+      "class_0130_epc_c4": {
+        "name": "加湿程度设置",
+        "state": {
+          "auto": "自动",
+          "level_1": "1 档",
+          "level_2": "2 档",
+          "level_3": "3 档",
+          "level_4": "4 档",
+          "level_5": "5 档",
+          "level_6": "6 档",
+          "level_7": "7 档",
+          "level_8": "8 档"
+        }
+      },
+      "class_0130_epc_cc": {
+        "name": "特殊功能设置",
+        "state": {
+          "active_defrosting": "活动解冻功能",
+          "clothes_dryer": "服装干燥器功能",
+          "condensation_suppressor": "凝聚抑制器功能",
+          "mite_and_mold_control": "模具和模具控制功能",
+          "no_setting": "无设置"
+        }
+      },
+      "class_0130_epc_ce": {
+        "name": "温控设定覆盖功能",
+        "state": {
+          "normal": "正常",
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_0134_epc_b1": {
+        "name": "通风法设置",
+        "state": {
+          "air_conditioning": "空调通风",
+          "blowing": "通风"
+        }
+      },
+      "class_0134_epc_b2": {
+        "name": "通风模式设置",
+        "state": {
+          "cooling": "冷却通风",
+          "dehumidifying": "通风除湿",
+          "heat_exchange": "热交换通风",
+          "heating": "供暖通风",
+          "humidifying": "湿润通风",
+          "normal": "正常",
+          "other": "其他通风方式"
+        }
+      },
+      "class_0134_epc_b3": {
+        "name": "冷却/加热高低环境",
+        "state": {
+          "level_1": "1 档",
+          "level_2": "2 档",
+          "level_3": "3 档",
+          "level_4": "4 档",
+          "level_5": "5 档",
+          "level_6": "6 档",
+          "level_7": "7 档",
+          "level_8": "8 档"
+        }
+      },
+      "class_013a_epc_f0_0000fe": {
+        "name": "风量设置",
+        "state": {
+          "level_1": "10%",
+          "level_10": "100%",
+          "level_2": "20%",
+          "level_3": "30%",
+          "level_4": "40%",
+          "level_5": "50%",
+          "level_6": "60%",
+          "level_7": "70%",
+          "level_8": "80%",
+          "level_9": "90%"
+        }
+      },
+      "class_013a_epc_f1_0000fe": {
+        "name": "风向设置",
+        "state": {
+          "down": "向下移动",
+          "up": "上边"
+        }
+      },
+      "class_013a_epc_f4_0000fe": {
+        "name": "照明模式设置",
+        "state": {
+          "night": "夜灯",
+          "normal": "正常"
+        }
+      },
+      "class_013a_epc_f7_0000fe": {
+        "name": "夜间照明水平",
+        "state": {
+          "high": "高级",
+          "low": "低档",
+          "medium": "中型"
+        }
+      },
+      "class_013a_epc_fd_0000fe": {
+        "name": "控制来源",
+        "state": {
+          "remote_controller": "远程控制器",
+          "wifi": "无线网络"
+        }
+      },
+      "class_0156_epc_b0": {
+        "name": "运行模式设置",
+        "state": {
+          "auto": "自动",
+          "circulation": "送风",
+          "cooling": "制冷",
+          "dehumidification": "除湿",
+          "heating": "制热"
+        }
+      },
+      "class_0260_epc_d0": {
+        "name": "打开（扩展） 速度设置",
+        "state": {
+          "high": "高级",
+          "low": "低档",
+          "medium": "中型"
+        }
+      },
+      "class_0260_epc_d1": {
+        "name": "关闭（重排） 速度设置",
+        "state": {
+          "high": "高级",
+          "low": "低档",
+          "medium": "中型"
+        }
+      },
+      "class_0260_epc_e3": {
+        "name": "打开/关闭（扩展/ 反射） 速度设置",
+        "state": {
+          "high": "高级",
+          "low": "低档",
+          "medium": "中型"
+        }
+      },
+      "class_0260_epc_e9": {
+        "name": "选择打开（扩展） 操作设置",
+        "state": {
+          "degree_of_opening": "开启位置开度设置",
+          "local_setting": "本地设定位置",
+          "operation_time_of_closing": "关闭运行时长设置",
+          "operation_time_of_opening": "开启运行时长设置"
+        }
+      },
+      "class_0260_epc_ee": {
+        "name": "一次性打开（扩展） 速度设置",
+        "state": {
+          "high": "高级",
+          "low": "低档",
+          "medium": "中型",
+          "none": "无"
+        }
+      },
+      "class_0260_epc_ef": {
+        "name": "一次性关闭（回溯） 速度设置",
+        "state": {
+          "high": "高级",
+          "low": "低档",
+          "medium": "中型",
+          "none": "无"
+        }
+      },
+      "class_0263_epc_d0": {
+        "name": "打开速度设置",
+        "state": {
+          "high": "高级",
+          "low": "低档",
+          "medium": "中型"
+        }
+      },
+      "class_0263_epc_d1": {
+        "name": "关闭速度设置",
+        "state": {
+          "high": "高级",
+          "low": "低档",
+          "medium": "中型"
+        }
+      },
+      "class_0263_epc_e3": {
+        "name": "开放/关闭速度设定",
+        "state": {
+          "high": "高级",
+          "low": "低档",
+          "medium": "中型"
+        }
+      },
+      "class_0263_epc_e9": {
+        "name": "选择性的开放程度设置",
+        "state": {
+          "degree_of_opening": "开启位置开度设置",
+          "local_setting": "本地设定位置",
+          "operation_time_of_closing": "关闭运行时长设置",
+          "operation_time_of_opening": "开启运行时长设置",
+          "slit_degree_of_opening": "分级打开设置"
+        }
+      },
+      "class_0263_epc_ed": {
+        "name": "分级开放",
+        "state": {
+          "level_1": "1 档",
+          "level_2": "2 档",
+          "level_3": "3 档",
+          "level_4": "4 档",
+          "level_5": "5 档",
+          "level_6": "6 档",
+          "level_7": "7 档",
+          "level_8": "8 档"
+        }
+      },
+      "class_0263_epc_ee": {
+        "name": "一次性开启速度设置",
+        "state": {
+          "high": "高级",
+          "low": "低档",
+          "medium": "中型",
+          "none": "无"
+        }
+      },
+      "class_0263_epc_ef": {
+        "name": "一次性关闭速度设置",
+        "state": {
+          "high": "高级",
+          "low": "低档",
+          "medium": "中型",
+          "none": "无"
+        }
+      },
+      "class_026b_epc_b6": {
+        "name": "储水箱运行模式",
+        "state": {
+          "extra": "额外",
+          "saving": "保存（E）",
+          "standard": "标准"
+        }
+      },
+      "class_026b_epc_ca": {
+        "name": "日间移峰加热时段 1",
+        "state": {
+          "at0900": "09:00",
+          "at1000": "10:00",
+          "at1100": "11:00",
+          "at1200": "12:00",
+          "at1300": "13:00",
+          "at1400": "14:00",
+          "at1500": "15:00",
+          "at1600": "16:00",
+          "at1700": "17:00（如果能量转移两次,此值将被取消。）",
+          "cleared": "未定义"
+        }
+      },
+      "class_026b_epc_cd": {
+        "name": "日间移峰加热时段 2",
+        "state": {
+          "at1000": "10:00",
+          "at1100": "11:00",
+          "at1200": "12:00",
+          "at1300": "13:00",
+          "at1400": "14:00",
+          "at1500": "15:00",
+          "at1600": "16:00",
+          "at1700": "17:00",
+          "cleared": "未定义"
+        }
+      },
+      "class_026b_epc_e8": {
+        "name": "浴缸水量设置 2",
+        "state": {
+          "level_1": "1 档",
+          "level_2": "2 档",
+          "level_3": "3 档",
+          "level_4": "4 档",
+          "level_5": "5 档",
+          "level_6": "6 档",
+          "level_7": "7 档",
+          "level_8": "8 档"
+        }
+      },
+      "class_0272_epc_e8": {
+        "name": "浴室热水量2",
+        "state": {
+          "level_1": "1 档",
+          "level_2": "2 档",
+          "level_3": "3 档",
+          "level_4": "4 档",
+          "level_5": "5 档",
+          "level_6": "6 档",
+          "level_7": "7 档",
+          "level_8": "8 档"
+        }
+      },
+      "class_0273_epc_b0": {
+        "name": "操作设置",
+        "state": {
+          "circulation": "送风",
+          "drying": "干燥作业",
+          "heating": "供暖作业",
+          "mist_sauna": "雾桑拿行动",
+          "prewarming": "升温前操作",
+          "stop": "停下来",
+          "ventilation": "通风",
+          "water_mist": "水雾操作"
+        }
+      },
+      "class_0273_epc_b1": {
+        "name": "通风操作设置",
+        "state": {
+          "auto": "自动",
+          "level_1": "1 档",
+          "level_2": "2 档",
+          "level_3": "3 档",
+          "level_4": "4 档",
+          "level_5": "5 档",
+          "level_6": "6 档",
+          "level_7": "7 档",
+          "level_8": "8 档",
+          "standard": "标准"
+        }
+      },
+      "class_0273_epc_b2": {
+        "name": "浴室升温前作业设置",
+        "state": {
+          "auto": "自动",
+          "level_1": "1 档",
+          "level_2": "2 档",
+          "level_3": "3 档",
+          "level_4": "4 档",
+          "level_5": "5 档",
+          "level_6": "6 档",
+          "level_7": "7 档",
+          "level_8": "8 档",
+          "standard": "标准"
+        }
+      },
+      "class_0273_epc_b3": {
+        "name": "浴室供暖作业设施",
+        "state": {
+          "auto": "自动",
+          "level_1": "1 档",
+          "level_2": "2 档",
+          "level_3": "3 档",
+          "level_4": "4 档",
+          "level_5": "5 档",
+          "level_6": "6 档",
+          "level_7": "7 档",
+          "level_8": "8 档",
+          "standard": "标准"
+        }
+      },
+      "class_0273_epc_b4": {
+        "name": "浴室干燥作业设置",
+        "state": {
+          "auto": "自动",
+          "level_1": "1 档",
+          "level_2": "2 档",
+          "level_3": "3 档",
+          "level_4": "4 档",
+          "level_5": "5 档",
+          "level_6": "6 档",
+          "level_7": "7 档",
+          "level_8": "8 档",
+          "standard": "标准"
+        }
+      },
+      "class_0273_epc_b5": {
+        "name": "冷气流通业务环境",
+        "state": {
+          "auto": "自动",
+          "level_1": "1 档",
+          "level_2": "2 档",
+          "level_3": "3 档",
+          "level_4": "4 档",
+          "level_5": "5 档",
+          "level_6": "6 档",
+          "level_7": "7 档",
+          "level_8": "8 档",
+          "standard": "标准"
+        }
+      },
+      "class_0273_epc_b6": {
+        "name": "雾桑拿操作设置",
+        "state": {
+          "auto": "自动",
+          "level_1": "1 档",
+          "level_2": "2 档",
+          "level_3": "3 档",
+          "level_4": "4 档",
+          "level_5": "5 档",
+          "level_6": "6 档",
+          "level_7": "7 档",
+          "level_8": "8 档",
+          "standard": "标准"
+        }
+      },
+      "class_0273_epc_b7": {
+        "name": "水雾操作设置",
+        "state": {
+          "auto": "自动",
+          "level_1": "1 档",
+          "level_2": "2 档",
+          "level_3": "3 档",
+          "level_4": "4 档",
+          "level_5": "5 档",
+          "level_6": "6 档",
+          "level_7": "7 档",
+          "level_8": "8 档",
+          "standard": "标准"
+        }
+      },
+      "class_0273_epc_c2": {
+        "name": "换气风量设置",
+        "state": {
+          "auto": "自动",
+          "level_1": "1 档",
+          "level_2": "2 档",
+          "level_3": "3 档",
+          "level_4": "4 档",
+          "level_5": "5 档",
+          "level_6": "6 档",
+          "level_7": "7 档",
+          "level_8": "8 档"
+        }
+      },
+      "class_0273_epc_e1": {
+        "name": "在定时预订时 2",
+        "state": {
+          "circulation_reservation": "流通性保留",
+          "drying_reservation": "干燥作业预约",
+          "heating_reservation": "预定供暖作业",
+          "mist_sauna_reservation": "雾桑拿操作预约",
+          "no_reservation": "无保留",
+          "prewarming_reservation": "暖化前作业预约",
+          "ventilation_reservation": "通风保留",
+          "water_mist_reservation": "水雾操作预约"
+        }
+      },
+      "class_0279_epc_c1": {
+        "name": "FIT 合同类型",
+        "state": {
+          "fit": "财 席",
+          "non_fit": "非渔业",
+          "undefined": "无设置"
+        }
+      },
+      "class_027a_epc_e0": {
+        "name": "运行模式设置",
+        "state": {
+          "cooling": "制冷",
+          "heating": "制热"
+        }
+      },
+      "class_027a_epc_e5": {
+        "name": "特殊运行设置",
+        "state": {
+          "high_power": "高功率操作",
+          "modest": "调制操作",
+          "normal": "正常"
+        }
+      },
+      "class_027a_epc_e6": {
+        "name": "每日定时设置",
+        "state": {
+          "timer1": "计时器 1",
+          "timer2": "计时器 2",
+          "timer_off": "关闭计时器"
+        }
+      },
+      "class_027b_epc_e1": {
+        "name": "将温度水平设定为 15 步",
+        "state": {
+          "auto": "自动",
+          "level_1": "1 档",
+          "level_10": "10级",
+          "level_11": "11级",
+          "level_12": "12级",
+          "level_13": "13级",
+          "level_14": "14级",
+          "level_15": "15级",
+          "level_2": "2 档",
+          "level_3": "3 档",
+          "level_4": "4 档",
+          "level_5": "5 档",
+          "level_6": "6 档",
+          "level_7": "7 档",
+          "level_8": "8 档",
+          "level_9": "9级"
+        }
+      },
+      "class_027b_epc_e5": {
+        "name": "特殊运行设置",
+        "state": {
+          "high_power": "高功率",
+          "modest": "调和",
+          "normal": "正常"
+        }
+      },
+      "class_027b_epc_e6": {
+        "name": "每日定时设置",
+        "state": {
+          "off": "关闭",
+          "timer1": "计时器 1",
+          "timer2": "计时器 2"
+        }
+      },
+      "class_027c_epc_d2": {
+        "name": "指定的发电状况",
+        "state": {
+          "load_following": "发电后装入",
+          "maximum_rating": "最高电量发电"
+        }
+      },
+      "class_027d_epc_c1": {
+        "name": "充电方式",
+        "state": {
+          "designated_current": "指定电流充电",
+          "designated_power": "指定电能充电",
+          "maximum": "最大充电电能图",
+          "other": "其他",
+          "surplus": "剩余电能充电"
+        }
+      },
+      "class_027d_epc_c2": {
+        "name": "放电方式",
+        "state": {
+          "designated_current": "指定电源",
+          "designated_power": "指定的电能排放",
+          "load_following": "卸货后装入",
+          "maximum": "最大放电量",
+          "other": "其他"
+        }
+      },
+      "class_027d_epc_da": {
+        "name": "运行模式设置",
+        "state": {
+          "auto": "自动",
+          "capacity_recalculation": "重新计算有效容量",
+          "charging": "正在充电",
+          "discharging": "正在放电",
+          "other": "其他",
+          "rapid_charging": "快速充电",
+          "restart": "重新启动",
+          "standby": "待命状态",
+          "test": "测试"
+        }
+      },
+      "class_027e_epc_da": {
+        "name": "运行模式设置",
+        "state": {
+          "automatic": "自动",
+          "charge": "充电",
+          "charging_discharging": "充电/充电",
+          "discharge": "排污费",
+          "idle": "闲置",
+          "other": "其他",
+          "preparation": "准备中",
+          "standby": "待命状态"
+        }
+      },
+      "class_027e_epc_dc": {
+        "name": "充电方式",
+        "state": {
+          "designated_electric_current": "指定电流充电",
+          "designated_electric_power": "指定电源充电",
+          "designated_purchasing_electric_power": "指定购买电源",
+          "maximum_charging_electric_power": "最大充电电量",
+          "others": "其他",
+          "surplus_electric_power": "余电充电",
+          "v2_g": "V2G"
+        }
+      },
+      "class_027e_epc_dd": {
+        "name": "放电方式",
+        "state": {
+          "designated_electric_current": "指定电流排放",
+          "designated_electric_power": "指定电力发电",
+          "designated_purchasing_electric_power": "指定购买电力",
+          "load_following": "负载跟随放电",
+          "maximum_discharging_electric_power": "最大放电功率",
+          "others": "其他",
+          "v2_g": "V2G"
+        }
+      },
+      "class_0281_epc_d0": {
+        "name": "水流计分类",
+        "state": {
+          "other_water": "其他水费",
+          "recycled_water": "循环用水",
+          "running_water": "流动水",
+          "sewage_water": "污水"
+        }
+      },
+      "class_0281_epc_d1": {
+        "name": "所有人分类",
+        "state": {
+          "individual": "个人",
+          "not_specified": "未说明",
+          "private_sector_company": "私营部门公司",
+          "public_waterworks_company": "公共水利公司"
+        }
+      },
+      "class_0290_epc_bb": {
+        "name": "主照明光色设置",
+        "state": {
+          "daylight_color": "日光色",
+          "daylight_white": "昼白色",
+          "incandescent": "白炽灯色",
+          "other": "其他",
+          "white": "白色"
+        }
+      },
+      "class_0290_epc_bd": {
+        "name": "夜灯光色设置",
+        "state": {
+          "daylight_color": "日光色",
+          "daylight_white": "昼白色",
+          "incandescent": "白炽灯色",
+          "other": "其他",
+          "white": "白色"
+        }
+      },
+      "class_02a1_epc_da": {
+        "name": "运行模式设置",
+        "state": {
+          "charge": "充电",
+          "idle": "闲置",
+          "other": "其他",
+          "standby": "待命状态"
+        }
+      },
+      "class_02a6_epc_b0": {
+        "name": "自动取水",
+        "state": {
+          "auto": "自动",
+          "manual_heating": "人工取水",
+          "manual_not_heating": "人工取暖站"
+        }
+      },
+      "class_02a6_epc_b8": {
+        "name": "太阳能发电的连接模式设置",
+        "state": {
+          "economic_efficiency": "经济效率",
+          "household_consumption": "家庭消费",
+          "mode_off": "模式关闭",
+          "prioritizing_electricity_sales": "优先销售电力"
+        }
+      },
+      "class_02a7_epc_c0": {
+        "name": "控制点",
+        "state": {
+          "device_point": "设备点",
+          "power_receiving_point": "电源接收点"
+        }
+      },
+      "class_03b7_epc_a0": {
+        "name": "快速冻结函数设置",
+        "state": {
+          "normal": "正常",
+          "quick": "快速冻结",
+          "standby": "待命状态"
+        }
+      },
+      "class_03b7_epc_a1": {
+        "name": "快速制冷功能设置",
+        "state": {
+          "normal": "正常",
+          "quick": "快速制冷",
+          "standby": "待命状态"
+        }
+      },
+      "class_03b7_epc_a4": {
+        "name": "冰架设置",
+        "state": {
+          "disable": "禁用制冰器",
+          "enable": "启用冰架",
+          "standby": "待命状态"
+        }
+      },
+      "class_03b8_epc_b2": {
+        "name": "暖气设置",
+        "state": {
+          "start_restart_heating_heating_started_restarted": "开始/重新开始加热（开始加热/重新开始加热）",
+          "stop_heating_heating_stopped": "停止加热（停止加热）",
+          "suspend_heating_heating_suspended": "暂停加热（停热）"
+        }
+      },
+      "class_03b8_epc_d0": {
+        "name": "自动加热菜单设置",
+        "state": {
+          "boiling_fruit_flower_vegetables": "沸腾的水果/花卉蔬菜",
+          "boiling_leafy_vegetables": "沸腾的多叶蔬菜",
+          "boiling_root_vegetables": "沸腾的根菜",
+          "chawan_mushi": "夏万木西 夏万木西 夏万木西 夏万木西",
+          "chiffon_cakes": "芝芬饼",
+          "cookies": "饼干",
+          "cooking_rice": "煮饭",
+          "cream_puffs": "奶油泡芙 奶油泡芙 奶油泡芙 奶油泡芙",
+          "defrosting_meat": "腐烂的肉",
+          "defrosting_sashimi": "防冻沙司米",
+          "fries": "炸饼",
+          "fully_automatic": "全自动",
+          "gratins": "格拉廷斯（格拉廷斯）",
+          "hamburger_steaks": "汉堡牛排",
+          "milk": "牛奶（牛奶）",
+          "no_automatic_heating_cycle_specified": "未指定自动供暖周期",
+          "reheating_boiled_rice": "重新加热煮熟的米饭",
+          "reheating_cooked_dish": "重新加热煮好的菜肴",
+          "reheating_fries": "炸薯条加热",
+          "rolls": "卷轴",
+          "sake": "饮料",
+          "sponge_cakes": "海绵蛋糕",
+          "toast": "敬酒（敬酒）"
+        }
+      },
+      "class_03b8_epc_d1": {
+        "name": "Oven 模式设置",
+        "state": {
+          "automatic_selection_mode": "自动模式",
+          "circulation_oven_mode": "流通烤箱模式",
+          "convection_oven_mode": "对流烤箱模式",
+          "hybrid_oven_mode": "混合烤箱模式",
+          "no_sub_mode_specified": "未指定子模式"
+        }
+      },
+      "class_03b8_epc_d5": {
+        "name": "Oven 预热设置",
+        "state": {
+          "not_specified": "未说明",
+          "with_preheating": "有预热",
+          "without_preheating": "没有预热"
+        }
+      },
+      "class_03b8_epc_d6": {
+        "name": "发酵模式设置",
+        "state": {
+          "automatic_selection_mode": "自动模式",
+          "circulation_fermentation_mode": "环流发酵模式",
+          "convection_fermentation_mode": "对流发酵模式",
+          "hybrid_fermentation_mode": "混合发酵模式",
+          "microwave_fermentation_mode": "微波发酵模式",
+          "no_mode_specified": "未指定模式"
+        }
+      },
+      "class_03b8_epc_e0": {
+        "name": "供暖模式设置",
+        "state": {
+          "defrosting": "除霜",
+          "fermenting": "发酵",
+          "grill": "格里尔",
+          "microwave_heating": "微波加热",
+          "no_mode_specified": "未指定模式",
+          "oven": "欧文",
+          "steaming": "蒸煮",
+          "stewing": "缝制",
+          "toaster": "烤面包机",
+          "two_stage_microwave_heating": "两级微波加热"
+        }
+      },
+      "class_03b8_epc_e1": {
+        "name": "自动加热设置",
+        "state": {
+          "automatic": "自动",
+          "manual": "手动",
+          "not_specified": "未说明"
+        }
+      },
+      "class_03b8_epc_e2": {
+        "name": "自动加热级别设置",
+        "state": {
+          "level1": "1 档",
+          "level2": "2 档",
+          "level3": "3 档",
+          "level4": "4 档",
+          "level5": "5 档",
+          "not_specified": "未说明"
+        }
+      },
+      "class_03ce_epc_b0": {
+        "name": "运行模式设置",
+        "state": {
+          "cooling": "制冷",
+          "defrosting": "除霜",
+          "non_cooling": "未制冷",
+          "other": "其他"
+        }
+      },
+      "class_03d3_epc_b2": {
+        "name": "洗衣机和烘干机",
+        "state": {
+          "pause": "暂停（已编辑）",
+          "run": "开始/重新启动（已执行）或进行中",
+          "stop": "停止（已执行）"
+        }
+      },
+      "class_03d3_epc_d0": {
+        "name": "瓦舍和干燥器周期设置 1",
+        "state": {
+          "dry_blankets": "[干线] 布兰凯特斯",
+          "dry_disinfection": "[干线]消毒",
+          "dry_drymark": "[干道]干燥",
+          "dry_finishing": "[干线] 完成",
+          "dry_hang_drying": "[干线] 吊干",
+          "dry_ironing": "[打磨课] 熨斗/商务衬衫",
+          "dry_shrinkage_minimization": "[干线]收缩最小化",
+          "dry_soft": "[干线] 软",
+          "dry_standard": "[干线]标准",
+          "dry_stationary_drying": "[干线] 文具干燥",
+          "dry_tank_drying": "干燥程序：清洁槽体",
+          "dry_thick": "[干线] 厚厚的衣服",
+          "dry_user_defined_time": "[干线]干燥时间的用户定义",
+          "dry_warming": "[干燥路线] 服装变暖",
+          "wash_blankets": "洗涤程序：毛毯",
+          "wash_clean_rinsing": "[扫荡路线] 清洁洗涤",
+          "wash_detergent_saving": "洗涤程序：节省洗涤剂",
+          "wash_disinfection": "[刮行] 消毒",
+          "wash_dry_blankets": "[刮和干道] 空白",
+          "wash_dry_clean_rinsing": "清洁洗涤",
+          "wash_dry_detergent_saving": "洗涤剂节约",
+          "wash_dry_disinfection": "[刮和干行]消毒",
+          "wash_dry_drymark": "[刮和干道]干燥",
+          "wash_dry_hang_drying": "[刮和干道] 吊干",
+          "wash_dry_hard_to_remove": "[刮和干道] 难以移动的污点",
+          "wash_dry_heavily_soiled": "[刮和干行] 严重污泥的衣服",
+          "wash_dry_ironing": "[打磨和干燥工序] 熨斗/商务衬衫",
+          "wash_dry_lightly_soiled": "轻轻沾染的衣服",
+          "wash_dry_memory": "[刮和干行] 记忆",
+          "wash_dry_oil_strains": "[刮和干 油污",
+          "wash_dry_presoaking": "[刮和干道] 浸泡",
+          "wash_dry_silent": "[刮和干行] 寂静",
+          "wash_dry_small_amount_quick": "快速洗洗少量的洗衣",
+          "wash_dry_soft": "轻轻的 轻轻的",
+          "wash_dry_standard": "[铺设和干 标准",
+          "wash_dry_thick": "[刮和干道] 厚的衣服",
+          "wash_drymark": "[刮行 干",
+          "wash_hard_to_remove": "洗涤程序：顽固污渍",
+          "wash_heavily_soiled": "[刮行] 严重污损的衣服",
+          "wash_lightly_soiled": "[刮行] 轻污衣服",
+          "wash_memory": "[刮行 记忆",
+          "wash_oil_strains": "[刮行] 油污",
+          "wash_presoaking": "洗涤程序：预浸泡",
+          "wash_silent": "洗涤程序：静音",
+          "wash_small_amount_quick": "[刮行 快速洗 少量的洗衣",
+          "wash_soft": "洗涤程序：轻柔",
+          "wash_standard": "标准",
+          "wash_tank_cleaning": "洗涤程序：清洁槽体"
+        }
+      },
+      "class_03d3_epc_d1": {
+        "name": "瓦舍和干燥器周期设置 2",
+        "state": {
+          "wash_dry_blankets": "毛毯",
+          "wash_dry_clean_rinsing": "清洁洗涤",
+          "wash_dry_detergent_saving": "洗涤剂保存",
+          "wash_dry_disinfection": "消毒",
+          "wash_dry_drymark": "干燥",
+          "wash_dry_hard_to_remove": "难以移走的污点",
+          "wash_dry_heavily_soiled": "湿衣服",
+          "wash_dry_lightly_soiled": "轻度沾污的衣服",
+          "wash_dry_memory": "内存",
+          "wash_dry_no_wash": "不许洗衣服",
+          "wash_dry_oil_strains": "油污",
+          "wash_dry_presoaking": "预浸",
+          "wash_dry_silent": "静音",
+          "wash_dry_small_amount_quick": "快速洗掉少量的洗衣费",
+          "wash_dry_soft": "柔和",
+          "wash_dry_standard": "标准",
+          "wash_dry_tank_cleaning": "清洁槽体"
+        }
+      },
+      "class_03d3_epc_d2": {
+        "name": "干燥周期设置",
+        "state": {
+          "dry_blankets": "毛毯",
+          "dry_disinfection": "消毒",
+          "dry_drymark": "干燥",
+          "dry_finishing": "完成中",
+          "dry_hang_drying": "绞干",
+          "dry_heater_current_limit": "显示当前限制",
+          "dry_ironing": "铁/衬衫",
+          "dry_no_drying": "没有干燥",
+          "dry_shrinkage_minimization": "收缩最小化",
+          "dry_soft": "柔和",
+          "dry_standard": "标准",
+          "dry_stationary_drying": "文具干燥",
+          "dry_tank_drying": "干燥槽体",
+          "dry_thick": "浓厚的衣服",
+          "dry_user_defined_time": "干燥时间的用户定义",
+          "dry_warming": "服装暖化"
+        }
+      },
+      "class_03d3_epc_eb": {
+        "name": "浴缸水循环装置",
+        "state": {
+          "none": "未使用的浴缸水",
+          "rinsing": "所有冲洗过程",
+          "rinsing_without_final": "仅使用Rinsing（不包括最后冲洗）",
+          "washing": "仅冲洗",
+          "washing_rinsing": "洗涤 +所有冲洗过程",
+          "washing_rinsing_without_final": "冲洗+冲洗（不包括最后冲洗）"
+        }
+      },
+      "class_03d4_epc_b0": {
+        "name": "运行模式设置",
+        "state": {
+          "cooling": "制冷",
+          "non_cooling": "未制冷"
+        }
+      },
+      "class_0f01_epc_b0_000006": {
+        "name": "运行模式设置",
+        "state": {
+          "circulation": "送风",
+          "cooling": "制冷",
+          "dehumidification": "脱湿（高）",
+          "dehumidification_low": "减湿（低）",
+          "heating": "制热"
+        }
+      },
+      "class_0f01_epc_c2_000006": {
+        "name": "换气风量设置",
+        "state": {
+          "level_1": "1 档",
+          "level_2": "2 档",
+          "level_3": "3 档",
+          "level_4": "4 档",
+          "level_5": "5 档",
+          "level_6": "6 档",
+          "level_7": "7 档",
+          "level_8": "8 档"
+        }
+      },
+      "installation_location_code": {
+        "name": "安装位置",
+        "state": {
+          "balcony": "阳台",
+          "bathroom": "浴室",
+          "dining_room": "餐厅",
+          "front_door": "入户门",
+          "garage": "车库",
+          "garden": "花园",
+          "kitchen": "厨房",
+          "lavatory": "卫生间",
+          "living_room": "客厅",
+          "others": "其他",
+          "passageway": "走廊",
+          "room": "房间",
+          "stairway": "楼梯间",
+          "storeroom": "储藏室",
+          "unset": "未设置",
+          "washroom": "盥洗室"
+        }
+      },
+      "installation_location_number": {
+        "name": "安装位置编号",
+        "state": {
+          "0": "未设置",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7"
+        }
+      }
+    },
     "sensor": {
       "bound_ip": {
         "name": "已绑定 IP"
       },
+      "class_0000_epc_84": {
+        "name": "计量瞬间电力消耗"
+      },
+      "class_0000_epc_85": {
+        "name": "计量的累计电能消耗量"
+      },
+      "class_0000_epc_89": {
+        "name": "错误描述",
+        "state": {
+          "changing_battery": "换电池",
+          "cleaning": "清洁（过滤器等）",
+          "fault": "故障",
+          "no_fault": "没有错",
+          "recover_operation_no_required": "无需进行回收操作",
+          "repair_location_unkown": "修理地点不详",
+          "reset_button": "通过按下重置按钮可以恢复的故障。",
+          "set_incorrectly": "设备设置不正确",
+          "supply": "供应",
+          "trun_off_or_unplug": "通过关闭电源或解插和重新操作可以收回的故障",
+          "user_definable1": "用户定义域 1"
+        }
+      },
+      "class_0000_epc_8e": {
+        "name": "生产日期"
+      },
+      "class_0011_epc_e0": {
+        "name": "测量温度值"
+      },
+      "class_0012_epc_e0": {
+        "name": "相对湿度的测量值"
+      },
+      "class_001b_epc_e0": {
+        "name": "二氧化碳浓度"
+      },
+      "class_001d_epc_e0": {
+        "name": "测量的挥发性有机氯浓度值"
+      },
+      "class_0022_epc_e0": {
+        "name": "电能累积量"
+      },
+      "class_0022_epc_e1": {
+        "name": "中功率传感器即时电能"
+      },
+      "class_0022_epc_e2": {
+        "name": "小容量传感器即时电能"
+      },
+      "class_0022_epc_e3": {
+        "name": "大容量传感器瞬时电能"
+      },
+      "class_0022_epc_e5": {
+        "name": "有效电压值"
+      },
+      "class_0023_epc_e0": {
+        "name": "计量的现值 1"
+      },
+      "class_0023_epc_e1": {
+        "name": "待测电压"
+      },
+      "class_0023_epc_e2": {
+        "name": "计量的现值 2"
+      },
+      "class_00d0_epc_e0": {
+        "name": "测量的照明值 1"
+      },
+      "class_00d0_epc_e1": {
+        "name": "测量的照明值 2"
+      },
+      "class_0130_epc_b8": {
+        "name": "制冷额定功耗"
+      },
+      "class_0130_epc_b8_02": {
+        "name": "制热额定功耗"
+      },
+      "class_0130_epc_b8_04": {
+        "name": "除湿额定功耗"
+      },
+      "class_0130_epc_b8_06": {
+        "name": "送风额定功耗"
+      },
+      "class_0130_epc_b9": {
+        "name": "实测电流"
+      },
+      "class_0130_epc_ba": {
+        "name": "室内相对湿度"
+      },
+      "class_0130_epc_bb": {
+        "name": "室内温度"
+      },
+      "class_0130_epc_bc": {
+        "name": "遥控器设定温度"
+      },
+      "class_0130_epc_bd": {
+        "name": "冷风温度"
+      },
+      "class_0130_epc_be": {
+        "name": "室外温度"
+      },
+      "class_0134_epc_b9": {
+        "name": "电流消耗的计量值"
+      },
+      "class_0134_epc_ba": {
+        "name": "室内相对湿度"
+      },
+      "class_0134_epc_be": {
+        "name": "室外空气温度的测量值"
+      },
+      "class_0134_epc_c0": {
+        "name": "二氧化碳浓度"
+      },
+      "class_0134_epc_ca": {
+        "name": "室外相对湿度的测量值"
+      },
+      "class_0134_epc_d2": {
+        "name": "空气温度充电的测量值"
+      },
+      "class_0134_epc_d3": {
+        "name": "电荷相对湿度的测量值"
+      },
+      "class_0134_epc_d4": {
+        "name": "空气温度的测量值"
+      },
+      "class_0134_epc_d5": {
+        "name": "空气相对湿度的测量值"
+      },
+      "class_0135_epc_f1_000005_03": {
+        "name": "温度"
+      },
+      "class_0135_epc_f1_000005_04": {
+        "name": "湿度"
+      },
+      "class_0135_epc_f1_000005_1c": {
+        "name": "PM2.5"
+      },
+      "class_0156_epc_ae": {
+        "name": "当前函数（自动运行模式）",
+        "state": {
+          "circulation": "送风",
+          "cooling": "制冷",
+          "dehumidification": "除湿",
+          "heating": "制热",
+          "other": "其他"
+        }
+      },
+      "class_0156_epc_bb": {
+        "name": "室内测量单位温度"
+      },
+      "class_0156_epc_ca": {
+        "name": "分组信息"
+      },
+      "class_0156_epc_db": {
+        "name": "室内单位的电力消耗范围",
+        "state": {
+          "200_w_or_more": "200华氏度",
+          "less100_w": "50W-100W （英语）",
+          "less150_w": "100W-150W （英语）",
+          "less200_w": "150W-200W （英语）",
+          "less50_w": "50瓦以下",
+          "undefined": "未定义"
+        }
+      },
+      "class_0157_epc_b8": {
+        "name": "室外单位的电消耗率 · 冷却"
+      },
+      "class_0157_epc_b8_04": {
+        "name": "室外单位的定电消耗量 · 供暖"
+      },
+      "class_0157_epc_be": {
+        "name": "室外单位温度"
+      },
+      "class_0157_epc_ca": {
+        "name": "分组信息"
+      },
+      "class_0157_epc_db": {
+        "name": "室外单位测量功耗"
+      },
+      "class_0157_epc_dd": {
+        "name": "室外单位可能节省的电力"
+      },
+      "class_0157_epc_df": {
+        "name": "限制户外单位的最低功耗"
+      },
+      "class_026b_epc_c1": {
+        "name": "热水器水温"
+      },
+      "class_026b_epc_c8": {
+        "name": "标准加热开始时间"
+      },
+      "class_026b_epc_c9": {
+        "name": "用电移峰次数"
+      },
+      "class_026b_epc_cb": {
+        "name": "日间移峰加热预计用电量 1（10:00）"
+      },
+      "class_026b_epc_cb_04": {
+        "name": "日间移峰加热预计用电量 1（13:00）"
+      },
+      "class_026b_epc_cb_08": {
+        "name": "日间移峰加热预计用电量 1（15:00）"
+      },
+      "class_026b_epc_cb_0c": {
+        "name": "日间移峰加热预计用电量 1（17:00）"
+      },
+      "class_026b_epc_cc": {
+        "name": "每小时用电量 1（10:00）"
+      },
+      "class_026b_epc_cc_02": {
+        "name": "每小时用电量 1（13:00）"
+      },
+      "class_026b_epc_cc_04": {
+        "name": "每小时用电量 1（15:00）"
+      },
+      "class_026b_epc_cc_06": {
+        "name": "每小时用电量 1（17:00）"
+      },
+      "class_026b_epc_ce": {
+        "name": "日间移峰加热预计用电量 2（13:00）"
+      },
+      "class_026b_epc_ce_04": {
+        "name": "日间移峰加热预计用电量 2（15:00）"
+      },
+      "class_026b_epc_ce_08": {
+        "name": "日间移峰加热预计用电量 2（17:00）"
+      },
+      "class_026b_epc_cf": {
+        "name": "每小时用电量 2（13:00）"
+      },
+      "class_026b_epc_cf_02": {
+        "name": "每小时用电量 2（15:00）"
+      },
+      "class_026b_epc_cf_04": {
+        "name": "每小时用电量 2（17:00）"
+      },
+      "class_026b_epc_d5": {
+        "name": "浴缸水量设置 4 的上限"
+      },
+      "class_026b_epc_d8": {
+        "name": "剩余热水量"
+      },
+      "class_026b_epc_db": {
+        "name": "热泵冬季额定功耗"
+      },
+      "class_026b_epc_dc": {
+        "name": "热泵过渡季额定功耗"
+      },
+      "class_026b_epc_dd": {
+        "name": "热泵夏季额定功耗"
+      },
+      "class_026b_epc_e1": {
+        "name": "储水箱剩余水量"
+      },
+      "class_026b_epc_e2": {
+        "name": "储水箱容量"
+      },
+      "class_026b_epc_ea": {
+        "name": "浴缸运行状态",
+        "state": {
+          "keeping_temperature": "保持温度",
+          "no_operation": "已停止",
+          "running_hot_water": "装满热水"
+        }
+      },
+      "class_0272_epc_d5": {
+        "name": "浴室水量设定 4"
+      },
+      "class_0272_epc_db": {
+        "name": "剩余自动运行时间"
+      },
+      "class_0272_epc_ef": {
+        "name": "浴缸运行状态",
+        "state": {
+          "keeping_temperature": "保持浴温",
+          "no_operation": "已停止",
+          "running_hot_water": "供应热水"
+        }
+      },
+      "class_0273_epc_ba": {
+        "name": "测得的浴室相对湿度值"
+      },
+      "class_0273_epc_bb": {
+        "name": "测得的浴室温度值"
+      },
+      "class_0279_epc_b1": {
+        "name": "下一个访问日期和时间"
+      },
+      "class_0279_epc_b3": {
+        "name": "输出功率改变时间设置值"
+      },
+      "class_0279_epc_b4": {
+        "name": "功率削峰上限设定值"
+      },
+      "class_0279_epc_c0": {
+        "name": "运行功率因数设定值"
+      },
+      "class_0279_epc_c2": {
+        "name": "自用电模式",
+        "state": {
+          "unknown": "未知",
+          "with_self_consumption": "与自食其力",
+          "without_self_consumption": "没有自食其力"
+        }
+      },
+      "class_0279_epc_c3": {
+        "name": "设备核定容量"
+      },
+      "class_0279_epc_c4": {
+        "name": "换算系数"
+      },
+      "class_0279_epc_d0": {
+        "name": "并网类型",
+        "state": {
+          "independent": "独立运行",
+          "reverse_power_flow_acceptable": "并网（允许反向送电）",
+          "reverse_power_flow_not_acceptable": "并网（禁止反向送电）",
+          "unknown": "未知"
+        }
+      },
+      "class_0279_epc_d1": {
+        "name": "输出功率限制状态",
+        "state": {
+          "except_control": "持续限制（产出电源控制除外）",
+          "not_power_restraint": "不限制",
+          "output_control": "持续限制（产出电源控制）",
+          "reason_unknown": "持续克制（限制的理由不详）",
+          "unknown": "未知"
+        }
+      },
+      "class_0279_epc_e0": {
+        "name": "瞬时发电功率"
+      },
+      "class_0279_epc_e1": {
+        "name": "累计发电量"
+      },
+      "class_0279_epc_e3": {
+        "name": "累计售电量"
+      },
+      "class_0279_epc_f2_000005": {
+        "name": "输入电压 1"
+      },
+      "class_0279_epc_f2_000005_02": {
+        "name": "输入电压 2"
+      },
+      "class_0279_epc_f2_000005_04": {
+        "name": "输入电压 3"
+      },
+      "class_0279_epc_f2_000005_06": {
+        "name": "输入电压 4"
+      },
+      "class_0279_epc_f3_000005": {
+        "name": "输入电流 1"
+      },
+      "class_0279_epc_f3_000005_01": {
+        "name": "输入电流 2"
+      },
+      "class_0279_epc_f3_000005_02": {
+        "name": "输入电流 3"
+      },
+      "class_0279_epc_f3_000005_03": {
+        "name": "输入电流 4"
+      },
+      "class_0279_epc_f4_000005": {
+        "name": "输入功率 1"
+      },
+      "class_0279_epc_f4_000005_02": {
+        "name": "输入功率 2"
+      },
+      "class_0279_epc_f4_000005_04": {
+        "name": "输入功率 3"
+      },
+      "class_0279_epc_f4_000005_06": {
+        "name": "输入功率 4"
+      },
+      "class_027a_epc_e3": {
+        "name": "外向水的测量温度（出水温度）"
+      },
+      "class_027a_epc_e4": {
+        "name": "内水测量温度（内水温度）"
+      },
+      "class_027a_epc_e9": {
+        "name": "定电消耗量 · 热器（热水）的定电消耗量（瓦特）"
+      },
+      "class_027a_epc_e9_02": {
+        "name": "定电消耗 · 以瓦特计的冷却器（冷水）的定电消耗"
+      },
+      "class_027a_epc_ea": {
+        "name": "功耗计量方式",
+        "state": {
+          "class_unit": "设备类别",
+          "instance_unit": "设备实例",
+          "node_unit": "节点"
+        }
+      },
+      "class_027b_epc_d1": {
+        "name": "最高温度水平"
+      },
+      "class_027b_epc_e2": {
+        "name": "测量室温"
+      },
+      "class_027b_epc_e3": {
+        "name": "测量地面温度"
+      },
+      "class_027b_epc_e9": {
+        "name": "额定功耗"
+      },
+      "class_027b_epc_ea": {
+        "name": "功耗计量方式",
+        "state": {
+          "class": "设备类别",
+          "instance": "设备实例",
+          "node": "节点"
+        }
+      },
+      "class_027c_epc_c1": {
+        "name": "热水器水温"
+      },
+      "class_027c_epc_c2": {
+        "name": "定时发电产出"
+      },
+      "class_027c_epc_c3": {
+        "name": "热水储存罐的加热值"
+      },
+      "class_027c_epc_c4": {
+        "name": "计量瞬间发电输出"
+      },
+      "class_027c_epc_c5": {
+        "name": "计量的累计发电产出"
+      },
+      "class_027c_epc_c7": {
+        "name": "计量的瞬间燃气消耗量"
+      },
+      "class_027c_epc_c8": {
+        "name": "累计燃气用量"
+      },
+      "class_027c_epc_cb": {
+        "name": "发电状况",
+        "state": {
+          "generating": "正在生成",
+          "idling": "摇摆",
+          "starting": "开始",
+          "stopped": "已停止",
+          "stopping": "停止中"
+        }
+      },
+      "class_027c_epc_cc": {
+        "name": "内部计量的瞬间电力消耗"
+      },
+      "class_027c_epc_cd": {
+        "name": "内部累计能源消耗量"
+      },
+      "class_027c_epc_d0": {
+        "name": "并网类型",
+        "state": {
+          "independent": "独立运行",
+          "reverse_power_flow_acceptable": "并网（允许反向送电）",
+          "reverse_power_flow_not_acceptable": "并网（禁止反向送电）"
+        }
+      },
+      "class_027c_epc_e1": {
+        "name": "所测量的剩余热水量"
+      },
+      "class_027c_epc_e2": {
+        "name": "储水箱容量"
+      },
+      "class_027d_epc_a0": {
+        "name": "交流侧有效充电容量"
+      },
+      "class_027d_epc_a1": {
+        "name": "交流侧有效放电容量"
+      },
+      "class_027d_epc_a2": {
+        "name": "交流侧可充电容量"
+      },
+      "class_027d_epc_a3": {
+        "name": "交流侧可放电容量"
+      },
+      "class_027d_epc_a4": {
+        "name": "交流侧可充电电能"
+      },
+      "class_027d_epc_a5": {
+        "name": "交流侧可放电电能"
+      },
+      "class_027d_epc_a8": {
+        "name": "交流侧累计充电电能"
+      },
+      "class_027d_epc_a9": {
+        "name": "交流侧累计放电电能"
+      },
+      "class_027d_epc_c7": {
+        "name": "交流侧额定电能"
+      },
+      "class_027d_epc_c8": {
+        "name": "最小充电功率"
+      },
+      "class_027d_epc_c8_04": {
+        "name": "最大充电功率"
+      },
+      "class_027d_epc_c9": {
+        "name": "最小放电功率"
+      },
+      "class_027d_epc_c9_04": {
+        "name": "最大放电功率"
+      },
+      "class_027d_epc_ca": {
+        "name": "最小充电电流"
+      },
+      "class_027d_epc_ca_02": {
+        "name": "最大充电电流"
+      },
+      "class_027d_epc_cb": {
+        "name": "最小放电电流"
+      },
+      "class_027d_epc_cb_02": {
+        "name": "最大放电电流"
+      },
+      "class_027d_epc_cf": {
+        "name": "运行状态",
+        "state": {
+          "auto": "自动",
+          "capacity_recalculation": "重新计算有效容量",
+          "charging": "正在充电",
+          "discharging": "正在放电",
+          "other": "其他",
+          "rapid_charging": "快速充电",
+          "restart": "重新启动",
+          "standby": "待命状态",
+          "test": "测试"
+        }
+      },
+      "class_027d_epc_d0": {
+        "name": "额定电能"
+      },
+      "class_027d_epc_d1": {
+        "name": "额定容量"
+      },
+      "class_027d_epc_d2": {
+        "name": "额定电压"
+      },
+      "class_027d_epc_d3": {
+        "name": "瞬时充放电功率"
+      },
+      "class_027d_epc_d4": {
+        "name": "瞬时充放电电流"
+      },
+      "class_027d_epc_d5": {
+        "name": "瞬时充放电电压"
+      },
+      "class_027d_epc_d6": {
+        "name": "累计放电电能"
+      },
+      "class_027d_epc_d8": {
+        "name": "累计充电电能"
+      },
+      "class_027d_epc_db": {
+        "name": "并网类型",
+        "state": {
+          "independent": "独立运行",
+          "reverse_power_flow_acceptable": "系统互联（逆向电流可接受）",
+          "reverse_power_flow_not_acceptable": "并网（禁止反向送电）"
+        }
+      },
+      "class_027d_epc_dc": {
+        "name": "独立运行最小充电功率"
+      },
+      "class_027d_epc_dc_04": {
+        "name": "独立运行最大充电功率"
+      },
+      "class_027d_epc_dd": {
+        "name": "独立运行最小放电功率"
+      },
+      "class_027d_epc_dd_04": {
+        "name": "独立运行最大放电功率"
+      },
+      "class_027d_epc_de": {
+        "name": "独立运行最小充电电流"
+      },
+      "class_027d_epc_de_02": {
+        "name": "独立运行最大充电电流"
+      },
+      "class_027d_epc_df": {
+        "name": "独立运行最小放电电流"
+      },
+      "class_027d_epc_df_02": {
+        "name": "独立运行最大放电电流"
+      },
+      "class_027d_epc_e2": {
+        "name": "剩余电量 1"
+      },
+      "class_027d_epc_e3": {
+        "name": "剩余电量 2"
+      },
+      "class_027d_epc_e4": {
+        "name": "剩余电量 3"
+      },
+      "class_027d_epc_e5": {
+        "name": "电池健康度"
+      },
+      "class_027d_epc_e6": {
+        "name": "电池类型",
+        "state": {
+          "alkaline": "可充电碱",
+          "lead": "铅",
+          "lib": "锂离子",
+          "ni_cd": "镍-镉",
+          "ni_mh": "镍-金属氢化物",
+          "unknown": "未知",
+          "zinc": "锌"
+        }
+      },
+      "class_027d_epc_ef": {
+        "name": "独立运行额定电压"
+      },
+      "class_027e_epc_c0": {
+        "name": "车载电池可放电容量 1"
+      },
+      "class_027e_epc_c1": {
+        "name": "车载电池可放电容量 2"
+      },
+      "class_027e_epc_c2": {
+        "name": "车载电池1的剩余可排放能力"
+      },
+      "class_027e_epc_c3": {
+        "name": "车载电池的剩余可排放能力2"
+      },
+      "class_027e_epc_c4": {
+        "name": "车载电池的剩余可排放能力3"
+      },
+      "class_027e_epc_c5": {
+        "name": "额定充电容量"
+      },
+      "class_027e_epc_c6": {
+        "name": "平均排放能力"
+      },
+      "class_027e_epc_c7": {
+        "name": "车辆连接和可充电/可放电状态",
+        "state": {
+          "chargeable": "可充电",
+          "chargeable_dischargeable": "可收取和可卸税",
+          "connected": "已连接",
+          "dischargeable": "可放电",
+          "not_connected": "未连接",
+          "undefined": "未定义",
+          "unknown": "未知的可负性"
+        }
+      },
+      "class_027e_epc_c8": {
+        "name": "最小充电电能"
+      },
+      "class_027e_epc_c8_04": {
+        "name": "最大充电电能"
+      },
+      "class_027e_epc_c9": {
+        "name": "最小放电电能"
+      },
+      "class_027e_epc_c9_04": {
+        "name": "最大放电电能"
+      },
+      "class_027e_epc_ca": {
+        "name": "最小充电电流"
+      },
+      "class_027e_epc_ca_02": {
+        "name": "最大充电电流"
+      },
+      "class_027e_epc_cb": {
+        "name": "最小放电电流"
+      },
+      "class_027e_epc_cb_02": {
+        "name": "最大放电电流"
+      },
+      "class_027e_epc_cc": {
+        "name": "充电器/放电器类型",
+        "state": {
+          "ac_cplt": "AC_CPLT",
+          "ac_hlc_charge": "AC_HLC_Charge",
+          "ac_hlc_chargedischarge": "AC_HLC_ChargeDischarge",
+          "dc_aa_charge": "DC_AA_Charge",
+          "dc_aa_chargedischarge": "DC_AA_ChargeDischarge",
+          "dc_aa_discharge": "DC_AA_Discharge",
+          "dc_bb_charge": "DC_BB_Charge",
+          "dc_bb_chargedischarge": "DC_BB_ChargeDischarge",
+          "dc_bb_discharge": "DC_BB_Discharge",
+          "dc_ee_charge": "DC_EE_Charge",
+          "dc_ee_chargedischarge": "DC_EE_ChargeDischarge",
+          "dc_ee_discharge": "DC_EE_Discharge",
+          "dc_ff_charge": "DC_FF_Charge",
+          "dc_ff_chargedischarge": "DC_FF_ChargeDischarge",
+          "dc_ff_discharge": "DC_FF_Discharge"
+        }
+      },
+      "class_027e_epc_ce": {
+        "name": "车载电池可充电容量"
+      },
+      "class_027e_epc_cf": {
+        "name": "车载电池剩余可充电容量"
+      },
+      "class_027e_epc_d0": {
+        "name": "车载电池已用容量 1"
+      },
+      "class_027e_epc_d1": {
+        "name": "车载电池已用容量 2"
+      },
+      "class_027e_epc_d2": {
+        "name": "额定电压"
+      },
+      "class_027e_epc_d3": {
+        "name": "瞬时充放电功率"
+      },
+      "class_027e_epc_d4": {
+        "name": "瞬时充放电电流"
+      },
+      "class_027e_epc_d5": {
+        "name": "瞬时充放电电压"
+      },
+      "class_027e_epc_d6": {
+        "name": "计量的电能排放累积量"
+      },
+      "class_027e_epc_d8": {
+        "name": "累计充电电能"
+      },
+      "class_027e_epc_db": {
+        "name": "并网类型",
+        "state": {
+          "independent": "独立行动",
+          "reverse_power_flow_acceptable": "网格连接（逆流可接受）",
+          "reverse_power_flow_not_acceptable": "网格连接（逆流不可接受）"
+        }
+      },
+      "class_027e_epc_e1": {
+        "name": "实际运行模式",
+        "state": {
+          "charge": "正在充电",
+          "discharge": "正在放电",
+          "idle": "闲置",
+          "other": "其他",
+          "preparation": "准备中",
+          "standby": "待命状态"
+        }
+      },
+      "class_027e_epc_e2": {
+        "name": "车载电池剩余电量 1"
+      },
+      "class_027e_epc_e3": {
+        "name": "车载电池剩余电量 2"
+      },
+      "class_027e_epc_e4": {
+        "name": "车载电池剩余电量 3"
+      },
+      "class_027e_epc_ef": {
+        "name": "独立运行额定电压"
+      },
+      "class_0280_epc_e0": {
+        "name": "累计电能"
+      },
+      "class_0281_epc_e0": {
+        "name": "累计流量"
+      },
+      "class_0281_epc_e4": {
+        "name": "安全数据信息"
+      },
+      "class_0282_epc_e0": {
+        "name": "累计燃气用量"
+      },
+      "class_0287_epc_b0": {
+        "name": "主回路额定容量"
+      },
+      "class_0287_epc_b1": {
+        "name": "单向计量通道数"
+      },
+      "class_0287_epc_b8": {
+        "name": "双向计量通道数"
+      },
+      "class_0287_epc_c0": {
+        "name": "正向累计电能"
+      },
+      "class_0287_epc_c1": {
+        "name": "反向累计电能"
+      },
+      "class_0287_epc_c6": {
+        "name": "瞬时功率"
+      },
+      "class_0287_epc_c7": {
+        "name": "R 相瞬时电流"
+      },
+      "class_0287_epc_c7_02": {
+        "name": "T 相瞬时电流"
+      },
+      "class_0287_epc_c8": {
+        "name": "R 与 S（N）之间的瞬时电压"
+      },
+      "class_0287_epc_c8_02": {
+        "name": "S（N）与 T 之间的瞬时电压"
+      },
+      "class_0288_epc_d3": {
+        "name": "系数"
+      },
+      "class_0288_epc_d7": {
+        "name": "累计电能有效位数"
+      },
+      "class_0288_epc_e0": {
+        "name": "正向累计电能"
+      },
+      "class_0288_epc_e3": {
+        "name": "反向累计电能"
+      },
+      "class_0288_epc_e7": {
+        "name": "瞬时功率"
+      },
+      "class_0288_epc_e8": {
+        "name": "R 相瞬时电流"
+      },
+      "class_0288_epc_e8_02": {
+        "name": "T 相瞬时电流"
+      },
+      "class_028a_epc_c1": {
+        "name": "每月最大电力需求"
+      },
+      "class_028a_epc_c2": {
+        "name": "累计最大电力需求"
+      },
+      "class_028a_epc_c4": {
+        "name": "电力需量有效位数"
+      },
+      "class_028a_epc_cc": {
+        "name": "计量功率因数计量的被动电能消耗累计量（升）有效位数数"
+      },
+      "class_028a_epc_d3": {
+        "name": "系数"
+      },
+      "class_028a_epc_e0": {
+        "name": "固定日期"
+      },
+      "class_028a_epc_e5": {
+        "name": "累计有功电能有效位数"
+      },
+      "class_028d_epc_d3": {
+        "name": "电能系数"
+      },
+      "class_028d_epc_d7": {
+        "name": "累计电能有效位数"
+      },
+      "class_028d_epc_d8": {
+        "name": "电流系数"
+      },
+      "class_028d_epc_d9": {
+        "name": "电压系数"
+      },
+      "class_028d_epc_e1": {
+        "name": "测量的电能累积量（正常方向）"
+      },
+      "class_028d_epc_e3": {
+        "name": "反向累计电能"
+      },
+      "class_028d_epc_e7": {
+        "name": "瞬时功率"
+      },
+      "class_028d_epc_e8": {
+        "name": "R 相瞬时电流"
+      },
+      "class_028d_epc_e8_02": {
+        "name": "T 相瞬时电流"
+      },
+      "class_028d_epc_e9": {
+        "name": "R 与 S（N）之间的瞬时电压"
+      },
+      "class_028d_epc_e9_02": {
+        "name": "S（N）与 T 之间的瞬时电压"
+      },
+      "class_028e_epc_d2": {
+        "name": "容忍课",
+        "state": {
+          "n1": "编号 1",
+          "n2": "编号 2",
+          "n3": "编号 3",
+          "n4": "n4 号",
+          "n5": "无5",
+          "n6": "无6",
+          "n7": "编号 7",
+          "others": "其他"
+        }
+      },
+      "class_028e_epc_d3": {
+        "name": "保留计量电能累积量历史数据的天数"
+      },
+      "class_028e_epc_db": {
+        "name": "时间同步状态",
+        "state": {
+          "fail": "时间同步失败",
+          "no_sync": "没有时间同步",
+          "not_implemented": "不支持时间同步",
+          "success": "时间同步成功"
+        }
+      },
+      "class_028e_epc_e0": {
+        "name": "测量的电能累积量（AC投入）"
+      },
+      "class_028e_epc_e2": {
+        "name": "计量的电能累积量（AC产出）"
+      },
+      "class_028e_epc_e4": {
+        "name": "计量的电能累积量（停电期间的产出）"
+      },
+      "class_028e_epc_e9": {
+        "name": "计量瞬间电力（AC投入/产出）"
+      },
+      "class_028e_epc_ea": {
+        "name": "计量瞬间电力（停电时的输出）"
+      },
+      "class_028f_epc_c1": {
+        "name": "每月最大电力需求（正常和逆向） - 正常方向"
+      },
+      "class_028f_epc_c1_04": {
+        "name": "每月最大电力需求（正常和逆向） - 逆向"
+      },
+      "class_028f_epc_c2": {
+        "name": "累计最大电力需求（正常方向和逆向方向） - 正常方向"
+      },
+      "class_028f_epc_c2_04": {
+        "name": "累计最大电力需求（正常和逆向） - 逆向"
+      },
+      "class_028f_epc_c4": {
+        "name": "电力需量有效位数"
+      },
+      "class_028f_epc_cc": {
+        "name": "反应电能累积数的有效数字数"
+      },
+      "class_028f_epc_d3": {
+        "name": "系数"
+      },
+      "class_028f_epc_e0": {
+        "name": "固定日期"
+      },
+      "class_028f_epc_e5": {
+        "name": "累计有功电能有效位数"
+      },
+      "class_028f_epc_ea": {
+        "name": "测量瞬间电能"
+      },
+      "class_028f_epc_eb": {
+        "name": "测量瞬间电流2-R级"
+      },
+      "class_028f_epc_eb_04": {
+        "name": "测量瞬间电流2-T级"
+      },
+      "class_0290_epc_b4": {
+        "name": "可设置上限（字节 1：亮度）"
+      },
+      "class_0290_epc_b4_01": {
+        "name": "可设置上限（字节 2：光色）"
+      },
+      "class_0290_epc_b5": {
+        "name": "夜灯可设置上限（字节 1：亮度）"
+      },
+      "class_0290_epc_b5_01": {
+        "name": "夜灯可设置上限（字节 2：光色）"
+      },
+      "class_0290_epc_bf": {
+        "name": "自动模式下的照明状态",
+        "state": {
+          "color": "彩色照明",
+          "night": "夜灯",
+          "normal": "正常",
+          "off": "关闭"
+        }
+      },
+      "class_02a1_epc_c5": {
+        "name": "额定充电容量"
+      },
+      "class_02a1_epc_c7": {
+        "name": "车辆连接及可充电状态",
+        "state": {
+          "chargeable": "可充电",
+          "not_chargeable": "不可充电",
+          "not_connected": "未连接",
+          "undefined": "未定义",
+          "unknown": "未知"
+        }
+      },
+      "class_02a1_epc_c8": {
+        "name": "最小充电电能"
+      },
+      "class_02a1_epc_c8_04": {
+        "name": "最大充电电能"
+      },
+      "class_02a1_epc_ca": {
+        "name": "最小/最大充电电电流 - 最小充电电电流"
+      },
+      "class_02a1_epc_ca_02": {
+        "name": "最小/最大充电电流 - 最大充电流"
+      },
+      "class_02a1_epc_cc": {
+        "name": "充电器类型",
+        "state": {
+          "ac_cplt": "AC_CPLT",
+          "ac_hlc_charge": "AC_HLC_Charge",
+          "ac_no_communication": "AC_NO_COMMUNICATION",
+          "dc_aa_charge": "DC_AA_Charge",
+          "dc_bb_charge": "DC_BB_Charge",
+          "dc_ee_charge": "DC_EE_Charge",
+          "dc_ff_charge": "DC_FF_Charge"
+        }
+      },
+      "class_02a1_epc_ce": {
+        "name": "车载电池可充电容量"
+      },
+      "class_02a1_epc_cf": {
+        "name": "车载电池剩余可充电容量"
+      },
+      "class_02a1_epc_d0": {
+        "name": "车载电池已用容量 1"
+      },
+      "class_02a1_epc_d2": {
+        "name": "额定电压"
+      },
+      "class_02a1_epc_d3": {
+        "name": "测量瞬间充电电能"
+      },
+      "class_02a1_epc_d8": {
+        "name": "累计充电电能"
+      },
+      "class_02a1_epc_e2": {
+        "name": "车载电池剩余电量 1"
+      },
+      "class_02a1_epc_e4": {
+        "name": "车载电池剩余电量 3"
+      },
+      "class_02a3_epc_c1": {
+        "name": "能够指定场景控制设置的数字"
+      },
+      "class_02a4_epc_c1": {
+        "name": "能够指定场景控制设置的数字。"
+      },
+      "class_02a4_epc_c3": {
+        "name": "完全照明时的电力消耗"
+      },
+      "class_02a4_epc_c4": {
+        "name": "可能节省的电力"
+      },
+      "class_02a5_epc_d0": {
+        "name": "系统互连状态",
+        "state": {
+          "independent": "独立运行",
+          "reverse_power_flow_acceptable": "并网（允许反向送电）",
+          "reverse_power_flow_not_acceptable": "并网（禁止反向送电）"
+        }
+      },
+      "class_02a5_epc_e0": {
+        "name": "正向累计电能"
+      },
+      "class_02a5_epc_e3": {
+        "name": "反向累计电能"
+      },
+      "class_02a5_epc_e7": {
+        "name": "瞬时功率"
+      },
+      "class_02a5_epc_f5_00006c": {
+        "name": "测量瞬间电网电力"
+      },
+      "class_02a5_epc_f5_00006c_04": {
+        "name": "计量的瞬间住房消费"
+      },
+      "class_02a5_epc_f6_00006c": {
+        "name": "累计购电量"
+      },
+      "class_02a5_epc_f6_00006c_04": {
+        "name": "累计售电量"
+      },
+      "class_02a6_epc_e1": {
+        "name": "罐内热水量的测量"
+      },
+      "class_02a6_epc_e2": {
+        "name": "储水箱容量"
+      },
+      "class_02a7_epc_ca": {
+        "name": "时间同步状态",
+        "state": {
+          "fail": "时间同步失败",
+          "no_synch": "没有时间同步",
+          "not_implemented": "不支持时间同步",
+          "success": "时间同步成功"
+        }
+      },
+      "class_02a7_epc_d0": {
+        "name": "可传送/可接收周期"
+      },
+      "class_02a7_epc_d2": {
+        "name": "AC最大功率的值 - 最大输入功率"
+      },
+      "class_02a7_epc_d2_04": {
+        "name": "AC最大功率的值 - 最大输出功率"
+      },
+      "class_02a7_epc_d3": {
+        "name": "合同权力的价值"
+      },
+      "class_02a7_epc_d4": {
+        "name": "设备控制性能 - 死带宽的上限。 （mHz）"
+      },
+      "class_02a7_epc_d4_02": {
+        "name": "设备控制性能 - 死亡波段宽度的下限。 （mHz）"
+      },
+      "class_02a7_epc_d4_04": {
+        "name": "设备控制性能 - 电源变化率的上限。 （W/mHz）"
+      },
+      "class_02a7_epc_d4_08": {
+        "name": "设备控制性能 - 电源变化速率的下限。 （W/mHz）"
+      },
+      "class_02a7_epc_d4_0c": {
+        "name": "设备控制性能 - 电源改变速度的上限。 （W/sec）"
+      },
+      "class_02a7_epc_d4_10": {
+        "name": "设备控制性能 - 电源变化速度的下限。 （W/sec）"
+      },
+      "class_02a7_epc_d8": {
+        "name": "PCS的测得瞬间值 - 频率测量值（mHz）"
+      },
+      "class_02a7_epc_d8_02": {
+        "name": "PCS的测得瞬间值 - 设备点的瞬间功率测量值（W）"
+      },
+      "class_02a7_epc_d8_06": {
+        "name": "测量PCS的瞬间值 - 电源接收点的瞬间功率测量值（W）"
+      },
+      "class_02a7_epc_d9": {
+        "name": "反应信息 - AC功率测量（W）"
+      },
+      "class_02a7_epc_d9_04": {
+        "name": "反应信息 - EM控制（W）的功率值"
+      },
+      "class_02a7_epc_d9_08": {
+        "name": "反应信息 - 命令控制的功率值（W）"
+      },
+      "class_02a7_epc_d9_0c": {
+        "name": "反应信息 - 自主控制（W）的功率值"
+      },
+      "class_02a7_epc_d9_10": {
+        "name": "反应信息 - 指挥控制指令号"
+      },
+      "class_02a7_epc_d9_14": {
+        "name": "反应信息 - 网格频率偏差（mHz）"
+      },
+      "class_02a7_epc_da": {
+        "name": "即时输入和输出功率能力值 - 即时输入功率能力值"
+      },
+      "class_02a7_epc_da_04": {
+        "name": "即时输入和输出功率能力值 - 即时输出功率能力值"
+      },
+      "class_02a7_epc_db": {
+        "name": "可即时充电和可放电功率值 · 可即时充电功率值（W）"
+      },
+      "class_02a7_epc_db_04": {
+        "name": "可即时充电和可放电功率值 · 可即时放电功率值（W）"
+      },
+      "class_02a7_epc_dc": {
+        "name": "电池状态 · 可充电电能值（AC值）（Wh）"
+      },
+      "class_02a7_epc_dc_04": {
+        "name": "电池状态 · 可放电电能量值（AC值）（Wh）"
+      },
+      "class_02a7_epc_dc_08": {
+        "name": "电池状况 · 剩余电量（DC值）（Wh）"
+      },
+      "class_02a7_epc_dc_0c": {
+        "name": "电池状况 · 剩余的储存电力（充电状态）（%）"
+      },
+      "class_02a7_epc_dc_0d": {
+        "name": "电池状况 · 健康状况（%）"
+      },
+      "class_02a7_epc_de": {
+        "name": "累积电能测量值 · PCS（装置点的正常方向）的输入电能累积量（Wh）"
+      },
+      "class_02a7_epc_de_04": {
+        "name": "累积电能测量值 · 按PCS计量的电能输出累积量（装置点逆向）（Wh）"
+      },
+      "class_02a7_epc_de_08": {
+        "name": "累积电能测量值 · 从电网中购买的电能累积量（Wh）"
+      },
+      "class_02a7_epc_de_0c": {
+        "name": "累计电能计量值 · 计量电网销售的累计电能数量（Wh）"
+      },
+      "class_02a7_epc_de_10": {
+        "name": "累积电能测量值 · 计量负载电能累积量（Wh）"
+      },
+      "class_02a7_epc_de_14": {
+        "name": "累积电能测量值 · 按光电（DC值）计量的电能累积量（Wh）"
+      },
+      "class_02a7_epc_de_18": {
+        "name": "累计电能测量值 · 计量电能对电池的电荷累积量（DC值）（Wh）"
+      },
+      "class_02a7_epc_de_1c": {
+        "name": "累计电能测量值 · 电池排放电能的累计量（DC值）（Wh）"
+      },
+      "class_03b7_epc_d1": {
+        "name": "测量的冰箱隔间温度"
+      },
+      "class_03b7_epc_d2": {
+        "name": "测量冷藏室温度"
+      },
+      "class_03b7_epc_d3": {
+        "name": "测量到的零新区间温度"
+      },
+      "class_03b7_epc_d4": {
+        "name": "测量的蔬菜区间温度"
+      },
+      "class_03b7_epc_d5": {
+        "name": "测量的多冷藏模式隔间温度"
+      },
+      "class_03b7_epc_d8": {
+        "name": "压缩机旋转速度 - 最大旋转速度水平"
+      },
+      "class_03b7_epc_d8_01": {
+        "name": "压缩机旋转速度 - 旋转速度水平（值 0 代表 Stop）"
+      },
+      "class_03b7_epc_da": {
+        "name": "测量电流消耗量"
+      },
+      "class_03b7_epc_dc": {
+        "name": "额定功耗"
+      },
+      "class_03b8_epc_b1": {
+        "name": "暖气状态",
+        "state": {
+          "heating": "制热",
+          "heating_suspended": "暂停加热",
+          "heating_temporarily_stopped_for_manual_cooking_action": "暂时停止人工烹饪的加热",
+          "initialstate": "初始状态",
+          "preheat_temperature_maintenance": "预热温度维护",
+          "preheating": "预热",
+          "reporting_completion_of_heating_cycle": "报告供暖周期完成情况",
+          "setting": "设置"
+        }
+      },
+      "class_03bb_epc_b1": {
+        "name": "水稻烹饪状况",
+        "state": {
+          "completion": "完成水稻烹饪",
+          "cooking": "稻米烹饪",
+          "preheating": "预热",
+          "steaming": "蒸煮",
+          "stop": "已停止"
+        }
+      },
+      "class_03ce_epc_bd": {
+        "name": "用于获取排放温度的测量数据。"
+      },
+      "class_03ce_epc_d0": {
+        "name": "此属性表示显示类型。",
+        "state": {
+          "inverter": "反转器",
+          "non_fluorocarbon_inverter": "非氟碳反转器（CO2）",
+          "other": "其他"
+        }
+      },
+      "class_03ce_epc_d2": {
+        "name": "该属性表示冰箱类型,如内置或分离",
+        "state": {
+          "built_in": "内建类型",
+          "separate": "单独类型"
+        }
+      },
+      "class_03ce_epc_d3": {
+        "name": "此属性表示显示的形状。",
+        "state": {
+          "box": "框类型",
+          "desktop": "桌面类型",
+          "flat": "平面类型",
+          "glass_top": "玻璃顶级类型",
+          "multistage_open_and_backside_blowoff": "多级开口（后侧吹击类型）",
+          "multistage_open_and_ceiling_blowoff": "多级开关（最高吹风类型）",
+          "other": "其他",
+          "quadruple_quintuple_glass": "四方（五）玻璃类型",
+          "reach_in": "到达类型",
+          "triple_glass": "三重玻璃类型",
+          "walk_in": "行进类型"
+        }
+      },
+      "class_03ce_epc_d4": {
+        "name": "这种财产表明展示的目的,无论是冷藏还是冰冻。",
+        "state": {
+          "freezing": "冻结",
+          "refrigeration": "冷冻"
+        }
+      },
+      "class_03ce_epc_e3": {
+        "name": "曾经在展示室内部获得内部温度测量"
+      },
+      "class_03ce_epc_e4": {
+        "name": "表示在展示冷却时需要的评分功耗。"
+      },
+      "class_03ce_epc_e5": {
+        "name": "表示在显示解冻时热器运行时的额定功耗。"
+      },
+      "class_03ce_epc_e6": {
+        "name": "展示柜风扇运行额定功耗"
+      },
+      "class_03ce_epc_eb": {
+        "name": "显示安装在显示器内的照明类型。",
+        "state": {
+          "fluorescent": "荧光灯",
+          "led": "LED",
+          "no_lighting": "无照明",
+          "other": "其他"
+        }
+      },
+      "class_03ce_epc_ec": {
+        "name": "显示在展示室外安装的照明类型。",
+        "state": {
+          "fluorescent": "荧光灯",
+          "led": "LED",
+          "no_lighting": "无照明",
+          "other": "其他"
+        }
+      },
+      "class_03d3_epc_db": {
+        "name": "余下洗涤时间"
+      },
+      "class_03d3_epc_dc": {
+        "name": "剩余干燥时间"
+      },
+      "class_03d3_epc_df": {
+        "name": "时间在定时上耗尽"
+      },
+      "class_03d3_epc_e2": {
+        "name": "洗衣机和干燥机循环的目前阶段",
+        "state": {
+          "1st_rinsing": "第 1 次漂洗",
+          "1st_spin_drying": "第 1 次脱水",
+          "2nd_rinsing": "第 2 次漂洗",
+          "2nd_spin_drying": "第 2 次脱水",
+          "3rd_rinsing": "第 3 次漂洗",
+          "3rd_spin_drying": "第 3 次脱水",
+          "4th_rinsing": "第 4 次漂洗",
+          "4th_spin_drying": "第 4 次脱水",
+          "5th_rinsing": "第 5 次漂洗",
+          "5th_spin_drying": "第 5 次脱水",
+          "6th_rinsing": "第 6 次漂洗",
+          "6th_spin_drying": "第 6 次脱水",
+          "7th_rinsing": "第 7 次漂洗",
+          "7th_spin_drying": "第 7 次脱水",
+          "8th_rinsing": "第 8 次漂洗",
+          "8th_spin_drying": "第 8 次脱水",
+          "drying": "干燥",
+          "drying_wrinkle_minimizing_completed": "完成干燥（尽量减少摇晃）",
+          "preheat_spin_drying": "预热旋转干燥",
+          "rinsing": "连线",
+          "spin_drying": "旋转干燥",
+          "standby": "待命状态",
+          "suspended": "暂停",
+          "washing": "洗涤",
+          "washing_completed": "完成洗涤",
+          "washing_drying_completed": "完成清洗/干燥（不减少磨损）",
+          "wrinkle_minimizing": "尽量减少摇摆"
+        }
+      },
+      "class_03d3_epc_ed": {
+        "name": "完成洗衣机和干燥机周期所剩时间"
+      },
+      "class_03d4_epc_be": {
+        "name": "用来获取室外气温的测量数据"
+      },
+      "class_05ff_epc_c1": {
+        "name": "受控设备数量"
+      },
+      "class_05ff_epc_c6": {
+        "name": "连接状态",
+        "state": {
+          "connected": "已连接",
+          "deleted": "删除",
+          "disconnected": "断开连接",
+          "not_registered": "未登记"
+        }
+      },
+      "class_05ff_epc_c9": {
+        "name": "受管制装置的制造日期"
+      },
+      "class_05ff_epc_ca": {
+        "name": "被控制设备的登记信息更新日期"
+      },
+      "class_05ff_epc_cb": {
+        "name": "已注册的待控制设备信息更新版本"
+      },
+      "class_05ff_epc_f2_000005": {
+        "name": "即时电力销售"
+      },
+      "class_05ff_epc_f3_000005": {
+        "name": "即时电力采购"
+      },
+      "class_05ff_epc_f4_000005": {
+        "name": "累计售电量"
+      },
+      "class_05ff_epc_f5_000005": {
+        "name": "累计购电量"
+      },
+      "class_0f01_epc_be_000006": {
+        "name": "室外温度"
+      },
+      "class_0f02_epc_bb_000006": {
+        "name": "室内温度"
+      },
+      "cumulative_energy": {
+        "name": "通道 {channel} 累计电能"
+      },
+      "cumulative_energy_forward": {
+        "name": "通道 {channel} 正向累计电能"
+      },
+      "cumulative_energy_reverse": {
+        "name": "通道 {channel} 反向累计电能"
+      },
       "device_ip": {
         "name": "设备 IP"
+      },
+      "duplex_instantaneous_power": {
+        "name": "通道 {channel} 瞬时功率"
+      },
+      "simplex_instantaneous_power": {
+        "name": "通道 {channel} 瞬时功率"
+      }
+    },
+    "switch": {
+      "class_0000_epc_80": {
+        "name": "运行状态",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_0000_epc_8f": {
+        "name": "节能操作设置",
+        "state": {
+          "off": "正常运行",
+          "on": "节电操作"
+        }
+      },
+      "class_0130_epc_b1": {
+        "name": "自动温度控制",
+        "state": {
+          "off": "非自动",
+          "on": "自动"
+        }
+      },
+      "class_0130_epc_c1": {
+        "name": "加湿功能",
+        "state": {
+          "off": "湿度函数关闭（O）",
+          "on": "湿度函数 On"
+        }
+      },
+      "class_0130_epc_cf": {
+        "name": "空气净化模式",
+        "state": {
+          "off": "空气净化关闭",
+          "on": "空气净化开启"
+        }
+      },
+      "class_0133_epc_bf": {
+        "name": "自动换气设置",
+        "state": {
+          "off": "非自动",
+          "on": "自动"
+        }
+      },
+      "class_0134_epc_b0": {
+        "name": "通风模式自动设置",
+        "state": {
+          "off": "非自动",
+          "on": "自动"
+        }
+      },
+      "class_0134_epc_bf": {
+        "name": "自动换气设置",
+        "state": {
+          "off": "非自动",
+          "on": "自动"
+        }
+      },
+      "class_0134_epc_e0": {
+        "name": "热交换器操作设置",
+        "state": {
+          "off": "热交换器关闭",
+          "on": "热交换器"
+        }
+      },
+      "class_0135_epc_c2": {
+        "name": "光触媒功能",
+        "state": {
+          "off": "光触媒关闭",
+          "on": "光触媒开启"
+        }
+      },
+      "class_013a_epc_f2_0000fe": {
+        "name": "自然风",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_013a_epc_f3_0000fe": {
+        "name": "光线",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_013a_epc_fc_0000fe": {
+        "name": "蜂鸣器",
+        "state": {
+          "off": "静音",
+          "on": "哔"
+        }
+      },
+      "class_0260_epc_90": {
+        "name": "定时运行设置",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_0260_epc_d4": {
+        "name": "自动操作设置",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_0260_epc_e5": {
+        "name": "门锁设置",
+        "state": {
+          "off": "解锁",
+          "on": "锁定"
+        }
+      },
+      "class_0263_epc_90": {
+        "name": "定时运行设置",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_0263_epc_e5": {
+        "name": "门锁设置",
+        "state": {
+          "off": "解锁",
+          "on": "锁定"
+        }
+      },
+      "class_026b_epc_90": {
+        "name": "定时开启",
+        "state": {
+          "off": "预约关闭",
+          "on": "预约开启"
+        }
+      },
+      "class_026b_epc_b1": {
+        "name": "自动水温控制设置",
+        "state": {
+          "off": "未使用的自动水温控制功能",
+          "on": "使用的自动水温控制功能"
+        }
+      },
+      "class_026b_epc_c0": {
+        "name": "允许日间再加热",
+        "state": {
+          "off": "不允许日间加热",
+          "on": "允许日间加热"
+        }
+      },
+      "class_026b_epc_c7": {
+        "name": "参与用电移峰",
+        "state": {
+          "off": "不参加",
+          "on": "参与"
+        }
+      },
+      "class_026b_epc_d7": {
+        "name": "静音设置",
+        "state": {
+          "off": "关闭静音",
+          "on": "开启静音"
+        }
+      },
+      "class_026b_epc_e3": {
+        "name": "浴缸自动加热模式",
+        "state": {
+          "off": "自动洗澡水取暖模式",
+          "on": "自动洗澡水供热模式 ON"
+        }
+      },
+      "class_026b_epc_e4": {
+        "name": "手动加热浴缸水",
+        "state": {
+          "off": "浴缸再加热关闭",
+          "on": "浴缸再加热"
+        }
+      },
+      "class_026b_epc_e5": {
+        "name": "手动向浴缸补充热水",
+        "state": {
+          "off": "热水补充功能关闭",
+          "on": "热水补充功能开启"
+        }
+      },
+      "class_026b_epc_e6": {
+        "name": "手动降低浴缸水温",
+        "state": {
+          "off": "Lukewarm 水温函数",
+          "on": "Lukewarm 水温函数 On"
+        }
+      },
+      "class_026f_epc_e6": {
+        "name": "自动锁定模式设置",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_026f_epc_e7": {
+        "name": "电池级",
+        "state": {
+          "off": "普通职等",
+          "on": "更换电池的通知"
+        }
+      },
+      "class_0272_epc_90": {
+        "name": "预约开启",
+        "state": {
+          "off": "预约关闭",
+          "on": "预约开启"
+        }
+      },
+      "class_0272_epc_d2": {
+        "name": "热水暖和",
+        "state": {
+          "off": "热水暖化操作重置",
+          "on": "热水保温功能"
+        }
+      },
+      "class_0272_epc_d7": {
+        "name": "静音设置",
+        "state": {
+          "off": "关闭静音",
+          "on": "开启静音"
+        }
+      },
+      "class_0272_epc_e3": {
+        "name": "浴室自动模式设置",
+        "state": {
+          "off": "自动关闭",
+          "on": "自动打开"
+        }
+      },
+      "class_0272_epc_e4": {
+        "name": "浴池额外锅炉操作装置",
+        "state": {
+          "off": "额外锅炉",
+          "on": "额外的煮沸量"
+        }
+      },
+      "class_0272_epc_e5": {
+        "name": "浴缸补充热水设置",
+        "state": {
+          "off": "热水加注",
+          "on": "热水添加 On"
+        }
+      },
+      "class_0272_epc_e6": {
+        "name": "浴室水温降低作业环境",
+        "state": {
+          "off": "热水降温功能关闭",
+          "on": "热水降温功能开启"
+        }
+      },
+      "class_0272_epc_ec": {
+        "name": "定时预约时热水器",
+        "state": {
+          "off": "预约关闭",
+          "on": "预约开启"
+        }
+      },
+      "class_0273_epc_90": {
+        "name": "在定时预订时设定 1",
+        "state": {
+          "off": "预约关闭",
+          "on": "预约开启"
+        }
+      },
+      "class_0273_epc_94": {
+        "name": "预约关闭",
+        "state": {
+          "off": "预约关闭",
+          "on": "预约开启"
+        }
+      },
+      "class_0273_epc_cf": {
+        "name": "过滤器清除提醒符号设置",
+        "state": {
+          "off": "未点燃",
+          "on": "升（L）"
+        }
+      },
+      "class_0279_epc_a2": {
+        "name": "余电收购控制设置",
+        "state": {
+          "off": "无效",
+          "on": "有效"
+        }
+      },
+      "class_027a_epc_90": {
+        "name": "预约开启",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_027a_epc_94": {
+        "name": "预约关闭",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_027b_epc_90": {
+        "name": "预约开启",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_027b_epc_94": {
+        "name": "预约关闭",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_027c_epc_ca": {
+        "name": "发电设置",
+        "state": {
+          "off": "发电",
+          "on": "发电 On"
+        }
+      },
+      "class_027d_epc_cc": {
+        "name": "允许重新并网",
+        "state": {
+          "off": "被禁止",
+          "on": "允许"
+        }
+      },
+      "class_027d_epc_cd": {
+        "name": "允许运行",
+        "state": {
+          "off": "被禁止",
+          "on": "允许"
+        }
+      },
+      "class_027d_epc_ce": {
+        "name": "允许独立运行",
+        "state": {
+          "off": "被禁止",
+          "on": "允许"
+        }
+      },
+      "class_027e_epc_df": {
+        "name": "允许重新并网",
+        "state": {
+          "off": "被禁止",
+          "on": "允许"
+        }
+      },
+      "class_0290_epc_90": {
+        "name": "预约开启",
+        "state": {
+          "off": "预约关闭",
+          "on": "预约开启"
+        }
+      },
+      "class_0290_epc_94": {
+        "name": "预约关闭",
+        "state": {
+          "off": "预约关闭",
+          "on": "预约开启"
+        }
+      },
+      "class_02a4_epc_c6": {
+        "name": "自动操作控制设置",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_02a6_epc_b6": {
+        "name": "辅助热源机的热水供应模式设置",
+        "state": {
+          "off": "无设置",
+          "on": "设定"
+        }
+      },
+      "class_02a6_epc_b7": {
+        "name": "辅助热源机的座舱模式设置",
+        "state": {
+          "off": "无设置",
+          "on": "设定"
+        }
+      },
+      "class_02a7_epc_c8": {
+        "name": "确定频率管理优先次序",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_02a7_epc_cc": {
+        "name": "即时电源测量值历史存储设置",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_03b7_epc_a8": {
+        "name": "冰箱隔间湿化功能设置",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_03b7_epc_a9": {
+        "name": "植被隔间湿化功能设置",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_03b7_epc_ad": {
+        "name": "除臭功能设置",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_03b9_epc_a1": {
+        "name": "儿童锁设置",
+        "state": {
+          "off": "锁住孩子",
+          "on": "打开孩子的锁"
+        }
+      },
+      "class_03b9_epc_a2": {
+        "name": "半径加热器锁设置",
+        "state": {
+          "off": "自动加热器锁定",
+          "on": "打开光度加热器锁定"
+        }
+      },
+      "class_03bb_epc_90": {
+        "name": "饭菜订位",
+        "state": {
+          "off": "预约关闭",
+          "on": "预约开启"
+        }
+      },
+      "class_03bb_epc_b2": {
+        "name": "水稻烹饪控制装置",
+        "state": {
+          "off": "稻米烹饪暂停",
+          "on": "开始/重新开始水稻烹饪"
+        }
+      },
+      "class_03bb_epc_e1": {
+        "name": "温暖的设置",
+        "state": {
+          "off": "警告已禁用",
+          "on": "已启用警告"
+        }
+      },
+      "class_03ce_epc_e0": {
+        "name": "显示安装在显示器内的照明设备的运行/关闭状态。",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_03ce_epc_e1": {
+        "name": "显示在展示室外安装的照明设备的运行状态/运行状态。",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_03ce_epc_e2": {
+        "name": "当显示和压缩机是单一单位时,显示压缩机的上/下状态。",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_03d3_epc_90": {
+        "name": "预约开启",
+        "state": {
+          "off": "预约关闭",
+          "on": "预约开启"
+        }
+      },
+      "class_03d3_epc_ec": {
+        "name": "旋转最小化设置",
+        "state": {
+          "off": "切换最小化函数",
+          "on": "最小化函数在"
+        }
+      },
+      "class_03d3_epc_ee": {
+        "name": "门/盖锁设置",
+        "state": {
+          "off": "解锁",
+          "on": "已锁定"
+        }
+      },
+      "class_03d4_epc_e2": {
+        "name": "表示O/OFF状态的压缩机。",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "class_0602_epc_b0": {
+        "name": "显示控制设置",
+        "state": {
+          "off": "显示已禁用",
+          "on": "显示已启用"
+        }
+      },
+      "class_0f01_epc_c0_000006": {
+        "name": "换气功能",
+        "state": {
+          "off": "通风功能关闭",
+          "on": "通风功能 On"
+        }
+      },
+      "class_0f01_epc_cf_000006": {
+        "name": "过滤器替换提醒状态",
+        "state": {
+          "off": "没有过滤器替换提醒",
+          "on": "过滤器替换提醒已激活"
+        }
+      },
+      "class_0f02_epc_8f_000006": {
+        "name": "保持操作设置",
+        "state": {
+          "off": "在正常模式下运行",
+          "on": "在保存模式下运行"
+        }
+      }
+    },
+    "time": {
+      "class_0000_epc_97": {
+        "name": "时间设置"
+      },
+      "class_0130_epc_91": {
+        "name": "定时开启（时间）"
+      },
+      "class_0130_epc_95": {
+        "name": "定时关闭（时间）"
+      },
+      "class_026b_epc_91": {
+        "name": "定时开启"
+      },
+      "class_0272_epc_91": {
+        "name": "定时开启"
+      },
+      "class_0272_epc_ed": {
+        "name": "在定时时间设定热水热器值"
+      },
+      "class_0273_epc_91": {
+        "name": "在定时设置值时"
+      },
+      "class_0273_epc_95": {
+        "name": "关闭定时设置值"
+      },
+      "class_0279_epc_97": {
+        "name": "时间设置"
+      },
+      "class_027a_epc_91": {
+        "name": "定时开启"
+      },
+      "class_027a_epc_95": {
+        "name": "定时关闭时间"
+      },
+      "class_027b_epc_91": {
+        "name": "定时开启时间"
+      },
+      "class_027b_epc_95": {
+        "name": "定时关闭时间"
+      },
+      "class_027d_epc_97": {
+        "name": "时间设置"
+      },
+      "class_028e_epc_da": {
+        "name": "当前时间、分钟和第二次设定"
+      },
+      "class_0290_epc_91": {
+        "name": "定时开启"
+      },
+      "class_0290_epc_95": {
+        "name": "定时关闭时间"
+      },
+      "class_02a5_epc_97": {
+        "name": "时间设置"
+      },
+      "class_02a7_epc_c9": {
+        "name": "时间设置（时、分、秒）"
+      },
+      "class_03bb_epc_91": {
+        "name": "饭菜预定时间"
+      },
+      "class_03d3_epc_91": {
+        "name": "定时开启"
+      }
+    },
+    "water_heater": {
+      "electric_water_heater": {
+        "state": {
+          "auto": "自动",
+          "manual_heating": "手动（加热）",
+          "manual_no_heating": "手动（停止加热）",
+          "off": "关闭"
+        },
+        "state_attributes": {
+          "operation_mode": {
+            "state": {
+              "auto": "自动",
+              "manual_heating": "手动（加热）",
+              "manual_no_heating": "手动（停止加热）",
+              "off": "关闭"
+            }
+          }
+        }
       }
     }
   },
   "exceptions": {
+    "epc_not_writable": {
+      "message": "设备不支持写入 EPC {epc_list}。"
+    },
+    "installation_location_number_unset": {
+      "message": "请先选择安装位置，再设置位置编号。"
+    },
+    "invalid_property_value": {
+      "message": "设备无法表示此值：{error}"
+    },
     "no_address": {
       "message": "没有可用的上次已知地址。"
     },
     "reconnect_failed": {
       "message": "设备未能恢复。请查看集成诊断信息。"
+    },
+    "runtime_start_failed": {
+      "message": "无法启动通信客户端：{error}"
+    },
+    "set_failed": {
+      "message": "目标设备未接受请求的值。拒绝写入的 EPC：{rejected_epcs}。未响应的 EPC：{unanswered_epcs}。"
+    },
+    "target_node_unknown": {
+      "message": "目标节点的地址未知。"
+    },
+    "target_temperature_required": {
+      "message": "请输入目标温度。"
+    },
+    "unsupported_value": {
+      "message": "不支持此值：{value}"
+    }
+  },
+  "issues": {
+    "runtime_client_error": {
+      "description": "ECHONET Lite 集成发生错误：{error}。请检查网络配置，并确认设备已通电且连接到网络。",
+      "title": "ECHONET Lite 运行错误"
+    },
+    "runtime_inactive": {
+      "description": "超过 {minutes} 分钟未收到 ECHONET Lite 设备报文。请检查设备是否已通电并连接到网络。",
+      "title": "ECHONET Lite 设备无响应"
     }
   },
   "options": {
