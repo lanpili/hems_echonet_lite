@@ -1,5 +1,11 @@
 # Test report
 
+## Enhanced 0.9.7 — isolated verification, 2026-12-20
+
+- Python 3.14.10, uv 0.13.1, Home Assistant 2026.12.0, pyhems 0.9.2. Baseline: 29 tests passed; `uv audit --locked` flagged four advisories in orjson 3.13.0.
+- `uv sync --locked --extra dev` installed the replacement. `uv run --locked --extra dev pytest` passed 31 tests, including import-provider, identity, license and Marketplace checks. `uv audit --locked` found no known vulnerabilities in 150 packages. See DECISIONS.md for the two remaining distribution-name warnings from `uv pip check`.
+- Simulated devices only. No physical appliance or production HA testing in this release.
+
 ## Environment and commands
 
 - HEMS Echonet Lite v0.9.4 recovery preview based on upstream `2811be6`.

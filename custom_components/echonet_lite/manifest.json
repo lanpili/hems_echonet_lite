@@ -1,8 +1,8 @@
 {
   "domain": "echonet_lite",
-  "name": "HEMS Echonet Lite",
+  "name": "HEMS Echonet Lite Enhanced",
   "categories": ["energy", "hubs_protocols.smart_home_hubs", "climate"],
-  "codeowners": ["@sayurin"],
+  "codeowners": ["@lanpili"],
   "config_flow": true,
   "dependencies": ["network"],
   "documentation": "https://github.com/lanpili/hems_echonet_lite",
@@ -13,5 +13,5 @@
   "quality_scale": "silver",
   "requirements": ["pyhems==0.9.2"],
   "single_config_entry": true,
-  "version": "0.9.6"
+  "version": "0.9.7"
 }

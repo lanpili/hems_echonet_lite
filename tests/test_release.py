@@ -128,6 +128,17 @@ def test_rejects_inconsistent_release_metadata(release_repo, path, content, erro
     assert error in result.stderr
 
 
+def test_enhanced_edition_metadata():
+    """The installable component carries both its identity and upstream license."""
+    integration = ROOT / "custom_components/echonet_lite"
+    manifest = json.loads((integration / "manifest.json").read_text())
+    hacs = json.loads((ROOT / "hacs.json").read_text())
+    assert manifest["domain"] == "echonet_lite"
+    assert manifest["name"] == hacs["name"] == "HEMS Echonet Lite Enhanced"
+    assert manifest["codeowners"] == ["@lanpili"]
+    assert (integration / "LICENSE").read_bytes() == (ROOT / "LICENSE").read_bytes()
+
+
 def test_release_configuration_publishes_a_prerelease():
     config = json.loads((ROOT / "release-please-config.json").read_text())
     assert not config["packages"]["."]["draft"]

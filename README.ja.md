@@ -1,11 +1,15 @@
-# HEMS Echonet Lite Integration for Home Assistant
+# HEMS Echonet Lite Enhanced
 
-[![HACS](https://img.shields.io/badge/hacs-default-blue)](https://hacs.xyz/)
-[![Quality Scale](https://img.shields.io/github/manifest-json/quality_scale/sayurin/hems_echonet_lite?filename=custom_components/echonet_lite/manifest.json&label=quality+scale&color=mediumpurple)](https://www.home-assistant.io/docs/quality_scale/)
-[![License](https://img.shields.io/github/license/sayurin/hems_echonet_lite)](https://github.com/sayurin/hems_echonet_lite/blob/master/LICENSE)
-[![Version](https://img.shields.io/github/v/release/sayurin/hems_echonet_lite)](https://github.com/sayurin/hems_echonet_lite/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/sayurin/hems_echonet_lite/latest/total)](https://github.com/sayurin/hems_echonet_lite/releases/latest)
-[![Starts](https://img.shields.io/github/stars/sayurin/hems_echonet_lite?style=flat&color=gold)](https://github.com/sayurin/hems_echonet_lite)
+[@lanpili](https://github.com/lanpili) が独自に保守する非公式の拡張版です。[Sayurin 氏のオリジナル版 v0.9.3](https://github.com/sayurin/hems_echonet_lite/tree/v0.9.3) をベースに、IPv4 アドレスの指定、機器ごとの再接続、復旧用 IP アドレスの登録、簡体字中国語の表示に対応しました。原著作権は © 2026 Sayurin、ライセンスは [MIT](LICENSE) です。
+
+**オリジナル版と同じ `echonet_lite` を使用するため、併用できません。** 切り替える前に必ずバックアップを取り、既存の設定エントリーは残してください。手動で導入する場合は、Home Assistant を停止してから [正式版 v0.9.7](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.7) の `echonet_lite.zip` を展開し、`/config/custom_components/echonet_lite/` の中身を丸ごと入れ替えてから再起動してください。古いファイルへの上書きは避けてください。
+
+[![HACS](https://img.shields.io/badge/HACS-Custom-blue)](https://hacs.xyz/)
+[![Quality Scale](https://img.shields.io/github/manifest-json/quality_scale/lanpili/hems_echonet_lite?filename=custom_components/echonet_lite/manifest.json&label=quality+scale&color=mediumpurple)](https://www.home-assistant.io/docs/quality_scale/)
+[![License](https://img.shields.io/github/license/lanpili/hems_echonet_lite)](https://github.com/lanpili/hems_echonet_lite/blob/main/LICENSE)
+[![Version](https://img.shields.io/github/v/release/lanpili/hems_echonet_lite)](https://github.com/lanpili/hems_echonet_lite/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/lanpili/hems_echonet_lite/latest/total)](https://github.com/lanpili/hems_echonet_lite/releases/latest)
+[![Stars](https://img.shields.io/github/stars/lanpili/hems_echonet_lite?style=flat&color=gold)](https://github.com/lanpili/hems_echonet_lite)
 [![Sponsor](https://img.shields.io/github/sponsors/sayurin?color=darksalmon)](https://github.com/sponsors/sayurin)
 
 [English](README.md)
@@ -198,10 +202,10 @@ ECHONET Lite 仕様の範囲を超えて、特定のメーカー向けにプロ�
 
 ### HACS（推奨）
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=sayurin&repository=hems_echonet_lite&category=integration)
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=lanpili&repository=hems_echonet_lite&category=integration)
 
-1. 上のボタンを選択するか、HACS で **「HEMS Echonet Lite」** を検索します。
-2. インテグレーションをインストールします。
+1. 上のボタンを選択するか、HACS のカスタムリポジトリに `https://github.com/lanpili/hems_echonet_lite` を「インテグレーション」として追加します。
+2. **HEMS Echonet Lite Enhanced** の正式版 `v0.9.7` を選んでインストールします。
 3. Home Assistant を再起動します。
 
 ### 手動インストール
@@ -211,7 +215,7 @@ ECHONET Lite 仕様の範囲を超えて、特定のメーカー向けにプロ�
 
 ## 前提条件
 
-- Home Assistant 2026.3 以降
+- Home Assistant 2026.11.0 以降
 - Home Assistant と同一ローカルネットワーク上に ECHONET Lite 対応機器が存在すること
 - ネットワーク上で UDP マルチキャストトラフィック（アドレス 224.0.23.0、ポート 3610）が許可されていること
 - Home Assistant ホストがマルチホーム構成の場合は、224.0.23.0 へマルチキャストトラフィックを送るルートを設定すること（例: `ip route replace 224.0.23.0/32 dev eth0`）
@@ -220,7 +224,7 @@ ECHONET Lite 仕様の範囲を超えて、特定のメーカー向けにプロ�
 ## 設定
 
 1. **設定 → デバイスとサービス → インテグレーションを追加** を開きます。
-2. **「HEMS Echonet Lite」** を検索します。
+2. **「HEMS Echonet Lite Enhanced」** を検索します。
 3. ネットワークインターフェースを選択します。
    - **自動**（`0.0.0.0`）: すべてのインターフェースでリッスン（推奨）
    - **特定の IP**: 特定のネットワークインターフェースにバインド
@@ -230,7 +234,7 @@ ECHONET Lite 仕様の範囲を超えて、特定のメーカー向けにプロ�
 
 ### 再設定
 
-ネットワークインターフェースはいつでも **設定 → デバイスとサービス → HEMS Echonet Lite → 再設定** から変更できます。
+ネットワークインターフェースはいつでも **設定 → デバイスとサービス → HEMS Echonet Lite Enhanced → 再設定** から変更できます。
 
 ## 使用例
 
@@ -358,7 +362,7 @@ automation:
 一部の ECHONET Lite 機器は表示されるが、他の機器が表示されない場合。
 
 1. 一部の機器は応答に時間がかかることがあります。再探索は 1 時間ごとに実行されるため、数分待ってから再確認してください。
-2. **設定 → デバイスとサービス → HEMS Echonet Lite → ⋮ → 再読み込み** からインテグレーションを再読み込みしてみてください。
+2. **設定 → デバイスとサービス → HEMS Echonet Lite Enhanced → ⋮ → 再読み込み** からインテグレーションを再読み込みしてみてください。
 3. 機器が ECHONET Lite に対応しているか確認してください。一部の家電はデフォルトで ECHONET Lite が無効になっており、メーカーのアプリや設定から有効化が必要な場合があります。
 
 ### 機器が「使用不可」と表示される
@@ -378,11 +382,11 @@ automation:
 
 ## インテグレーションの削除
 
-インテグレーションを削除するには、**設定 → デバイスとサービス** を開き、**HEMS Echonet Lite** を選択して **削除** を選びます。
+インテグレーションを削除するには、**設定 → デバイスとサービス** を開き、**HEMS Echonet Lite Enhanced** を選択して **削除** を選びます。
 
 ### 個別機器の削除
 
-個々の機器は **設定 → デバイスとサービス → HEMS Echonet Lite → （機器） → 削除** から削除できますが、機器がローカルネットワーク上でアクティブでない場合のみ（インテグレーションから到達不能な場合のみ）削除できます。
+個々の機器は **設定 → デバイスとサービス → HEMS Echonet Lite Enhanced → （機器） → 削除** から削除できますが、機器がローカルネットワーク上でアクティブでない場合のみ（インテグレーションから到達不能な場合のみ）削除できます。
 
 機器がまだ検出されている場合（電源が入っており応答している場合）、削除は拒否されます。先に機器の電源をオフにするか、ネットワークから切り離してから再試行してください。
 

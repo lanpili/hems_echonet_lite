@@ -1,5 +1,10 @@
 # Decisions
 
+## 2026-12-20
+
+- Use a stable tag on `main` with the real manifest version, not the legacy `master` prerelease workflow with a placeholder. For the manual ZIP, archive the committed `custom_components/echonet_lite` tree including its copy of LICENSE. Marketplace can install the tag directly.
+- HA 2026.12.0 and webrtc-models require orjson by distribution name. The isolated uv environment replaces that distribution with `meteorjson[orjson]` (see [HA’s compatibility approach](https://github.com/home-assistant/core/blob/2026.12.3/pyproject.toml)). The upstream binary is absent. The import shim supplies both JSON functions. `uv pip check` still reports those two distribution requirements as missing; the regression test checks the actual provider. No advisory is ignored. Do not apply this override to the user's HA installation.
+
 ## 2026-12-04
 
 - Keep upstream v0.9.3 (`2811be6`) as the feature branch base. Its release included #145, removing the post-Set refresh argument, and the manifest update in #150 pins pyhems 0.9.2. The earlier #85 refined discovery and #96 switched availability tracking to object polling.

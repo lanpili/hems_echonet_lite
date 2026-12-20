@@ -1,5 +1,10 @@
 # Progress
 
+## 2026-12-20
+
+- Prepared stable v0.9.7 with matching Marketplace and integration names, three-language installation notes and the original MIT notice.
+- Replaced the test environment's JSON implementation and added regression checks for the provider and release metadata.
+
 ## 2026-12-04
 
 - Confirmed upstream v0.9.3 and the released pyhems 0.9.2 dependency.

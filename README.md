@@ -1,35 +1,35 @@
-# HEMS Echonet Lite Integration for Home Assistant
+# HEMS Echonet Lite Enhanced
 
-## Recovery preview for Home Assistant 2026.12.0
+**[v0.9.7](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.7)** · An unofficial edition maintained by [@lanpili](https://github.com/lanpili), based on [Sayurin’s HEMS Echonet Lite v0.9.3](https://github.com/sayurin/hems_echonet_lite/tree/v0.9.3). Original code © 2026 Sayurin, [MIT license](LICENSE).
 
-This branch is based on upstream v0.9.3. It adds verified IPv4 discovery, persists the last known address, and recovers each node independently. The integration domain is still `echonet_lite`. **Only one edition can be installed and run on an HA instance at a time.** Use an isolated HA 2026.12.0 test instance.
+This edition adds verified IPv4 discovery, per-device reconnection, fallback IP binding and Simplified Chinese support. The integration uses the original `echonet_lite` domain. **Do not install both editions on the same Home Assistant instance.**
 
-1. Back up the test instance and retain the official v0.9.3 HACS archive. Keep the existing config entry when upgrading an isolated copy of a v0.9.3 installation.
-2. In Marketplace or HACS, add `https://github.com/lanpili/hems_echonet_lite` as a custom repository in the **Integration** category. The default install uses the `main` archive. The dialog may show a commit hash, while Home Assistant loads integration version `0.9.6`. You can also select the `v0.9.6` prerelease explicitly. For a manual install, stop the test instance and extract the release ZIP into `/config/custom_components/echonet_lite/`. Replace any existing integration files as a unit. [Recovery prerelease](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.6)
-3. Start or restart the test instance. Open **Settings → Devices & services → HEMS Echonet Lite → Configure** to add an IPv4 address. On a device page, use the **Reconnect** diagnostic button when needed. Automatic discovery remains enabled.
+1. Back up Home Assistant before switching editions. Keep your existing configuration entry. Test upgrades on an isolated instance first.
+2. Add `https://github.com/lanpili/hems_echonet_lite` as a custom **Integration** repository in Marketplace or HACS. Select **HEMS Echonet Lite Enhanced → v0.9.7**, not `main`. For manual installation, stop Home Assistant and replace the entire `/config/custom_components/echonet_lite/` directory with the contents of `echonet_lite.zip`. Do not overlay old files.
+3. Restart Home Assistant. Use **Settings → Devices & services → HEMS Echonet Lite Enhanced → Configure** to add an IPv4 address. **Reconnect** on the device page retries discovery without disabling automatic discovery.
 4. On a device page, **Device IP** shows the most recently verified address. Use **Bind current IP** to save it as a fallback or **Clear IP binding** to remove it. Automatic discovery still tracks address changes. This setting applies to ECHONET Lite recovery in Home Assistant.
-5. To roll back, stop the test instance, replace the integration files with official v0.9.3, and restart. The existing entry and registry remain compatible. For full restoration use the pre-upgrade backup.
+5. To roll back, restore the pre-upgrade backup.
 
 ### 简体中文
 
-在独立的 Home Assistant Core 2026.12.0 测试实例安装。已有 v0.9.3 的测试实例应先备份并保留原集成配置。两个版本都使用 `echonet_lite`，同一个 HA 实例只能安装并运行其中一个。
+本项目是由 `@lanpili` 独立维护的非官方增强版，基于 [Sayurin 原版 v0.9.3](https://github.com/sayurin/hems_echonet_lite/tree/v0.9.3)，保留原作者的 MIT 许可证。两个版本共用 `echonet_lite`，不能同时安装。升级前请备份，保留现有配置条目。
 
-在 Marketplace 或 HACS 的「自定义仓库」中添加 `https://github.com/lanpili/hems_echonet_lite`，类别选择「集成」。点击「安装」即可从 `main` 安装。界面可能显示提交号，集成版本为 `0.9.6`。也可以手动选择 `v0.9.6` 预发行版。手动安装时，停止测试实例，把 Release ZIP 完整解压到 `/config/custom_components/echonet_lite/`，再启动实例。已有配置保留原条目。打开「设置 → 设备与服务 → HEMS Echonet Lite → 配置」输入 IPv4。设备页面的「重新连接」按钮在控制实体不可用时仍可使用。 [下载预发行安装包](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.6)
+在 Marketplace 或 HACS 中添加自定义仓库 `https://github.com/lanpili/hems_echonet_lite`，类别选择「集成」。选择 **HEMS Echonet Lite Enhanced → v0.9.7**，安装后重启 Home Assistant。若之前安装的是 `main`，请改选正式版标签。手动安装时，先停止 HA，解压 [正式版](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.7) 的 `echonet_lite.zip`，用解压后的文件整体替换 `/config/custom_components/echonet_lite/` 目录中的内容，避免残留旧文件。在「设置 → 设备与服务 → HEMS Echonet Lite Enhanced → 配置」中添加 IPv4 地址，也可在设备页面点击「重新连接」。
 
 设备的「诊断」区显示最近确认的「设备 IP」和「已绑定 IP」。按「绑定当前 IP」保存恢复备用地址，按「解除 IP 绑定」清除。自动发现仍会跟踪换址。绑定仅在本集成中生效。
 
-Home Assistant 的系统语言设为简体中文后，设备页会使用中文设备名、实体名及设置选项。更新文件后请重启测试实例。已有设备和实体会继续使用原有 ID，手动改过的名称会保留。
+Home Assistant 的系统语言设为简体中文后，设备页会使用中文设备名、实体名及设置选项。更新文件后请重启Home Assistant。已有设备和实体会继续使用原有 ID，手动改过的名称会保留。
 
-回滚时停止测试实例，恢复官方 v0.9.3 的完整集成目录并启动。需要恢复到升级前的全部状态时，使用升级前备份。
+如需回滚，请恢复升级前的备份。
 
-The recovery branch retains upstream commit history. To sync, fetch new tags and branches from the official repository and review changes to the pinned pyhems interfaces before merging. See [Architecture](ARCHITECTURE.md) · [Test report](TEST_REPORT.md) · [Progress](PROGRESS.md)
+[Architecture](ARCHITECTURE.md) · [Test report](TEST_REPORT.md) · [Progress](PROGRESS.md)
 
 [![HACS](https://img.shields.io/badge/HACS-Custom-blue)](https://hacs.xyz/)
-[![Quality Scale](https://img.shields.io/github/manifest-json/quality_scale/sayurin/hems_echonet_lite?filename=custom_components/echonet_lite/manifest.json&label=quality+scale&color=mediumpurple)](https://www.home-assistant.io/docs/quality_scale/)
-[![License](https://img.shields.io/github/license/sayurin/hems_echonet_lite)](https://github.com/sayurin/hems_echonet_lite/blob/master/LICENSE)
-[![Version](https://img.shields.io/github/v/release/sayurin/hems_echonet_lite)](https://github.com/sayurin/hems_echonet_lite/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/sayurin/hems_echonet_lite/latest/total)](https://github.com/sayurin/hems_echonet_lite/releases/latest)
-[![Starts](https://img.shields.io/github/stars/sayurin/hems_echonet_lite?style=flat&color=gold)](https://github.com/sayurin/hems_echonet_lite)
+[![Quality Scale](https://img.shields.io/github/manifest-json/quality_scale/lanpili/hems_echonet_lite?filename=custom_components/echonet_lite/manifest.json&label=quality+scale&color=mediumpurple)](https://www.home-assistant.io/docs/quality_scale/)
+[![License](https://img.shields.io/github/license/lanpili/hems_echonet_lite)](https://github.com/lanpili/hems_echonet_lite/blob/main/LICENSE)
+[![Version](https://img.shields.io/github/v/release/lanpili/hems_echonet_lite)](https://github.com/lanpili/hems_echonet_lite/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/lanpili/hems_echonet_lite/latest/total)](https://github.com/lanpili/hems_echonet_lite/releases/latest)
+[![Stars](https://img.shields.io/github/stars/lanpili/hems_echonet_lite?style=flat&color=gold)](https://github.com/lanpili/hems_echonet_lite)
 [![Sponsor](https://img.shields.io/github/sponsors/sayurin?color=darksalmon)](https://github.com/sponsors/sayurin)
 
 [日本語](README.ja.md)
@@ -228,8 +228,8 @@ The integration uses both polling and event-driven updates:
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=lanpili&repository=hems_echonet_lite&category=integration)
 
 1. Open the repository with the button above, or add `https://github.com/lanpili/hems_echonet_lite` under **HACS → Custom repositories** in the **Integration** category.
-2. Install the default branch or select the `v0.9.6` prerelease.
-3. Restart the test Home Assistant instance.
+2. Select the stable `v0.9.7` release.
+3. Restart Home Assistant.
 
 ### Manual
 
@@ -238,7 +238,7 @@ The integration uses both polling and event-driven updates:
 
 ## Prerequisites
 
-- Home Assistant 2026.3 or later
+- Home Assistant 2026.11.0 or later
 - ECHONET Lite compatible devices on the same local network as Home Assistant
 - UDP multicast traffic allowed on your network (address 224.0.23.0, port 3610)
 - If Home Assistant is running on a multi-homed machine, configure a route for multicast traffic to 224.0.23.0 (for example, `ip route replace 224.0.23.0/32 dev eth0`)
@@ -247,7 +247,7 @@ The integration uses both polling and event-driven updates:
 ## Configuration
 
 1. Go to **Settings → Devices & Services → Add Integration**.
-2. Search for **"HEMS Echonet Lite"**.
+2. Search for **"HEMS Echonet Lite Enhanced"**.
 3. Select your network interface:
    - **Auto** (`0.0.0.0`): Listen on all interfaces (recommended)
    - **Specific IP**: Bind to a particular network interface
@@ -257,7 +257,7 @@ The integration uses both polling and event-driven updates:
 
 ### Reconfiguration
 
-The network interface can be changed at any time via **Settings → Devices & Services → HEMS Echonet Lite → Reconfigure**.
+The network interface can be changed at any time via **Settings → Devices & Services → HEMS Echonet Lite Enhanced → Reconfigure**.
 
 ## Examples
 
@@ -385,7 +385,7 @@ After setting up the integration, no devices appear at all.
 Some ECHONET Lite devices appear, but others do not.
 
 1. Some devices may take longer to respond. Wait a few minutes and check again, as re-discovery runs every hour.
-2. Try reloading the integration from **Settings → Devices & Services → HEMS Echonet Lite → ⋮ → Reload**.
+2. Try reloading the integration from **Settings → Devices & Services → HEMS Echonet Lite Enhanced → ⋮ → Reload**.
 3. Verify the device supports ECHONET Lite. Some appliances have ECHONET Lite disabled by default and require enabling via the manufacturer's app or settings.
 
 ### Devices show as unavailable
@@ -405,11 +405,11 @@ The integration automatically creates repair issues in the following situations:
 
 ## Removing the Integration
 
-To remove the integration, go to **Settings → Devices & Services**, select **HEMS Echonet Lite**, and select **Delete**.
+To remove the integration, go to **Settings → Devices & Services**, select **HEMS Echonet Lite Enhanced**, and select **Delete**.
 
 ### Removing a single device
 
-Individual devices can be removed from **Settings → Devices & Services → HEMS Echonet Lite → (device) → Delete**, but only when the device is no longer reachable on the local network (not currently active in the integration).
+Individual devices can be removed from **Settings → Devices & Services → HEMS Echonet Lite Enhanced → (device) → Delete**, but only when the device is no longer reachable on the local network (not currently active in the integration).
 
 If a device is still being discovered (powered on and responding), removal will be rejected. Power off the device or remove it from your network first, then try again.
 

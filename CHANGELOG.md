@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.7 — HEMS Echonet Lite Enhanced
+
+- First stable release of the unofficial edition maintained by @lanpili, based on Sayurin’s v0.9.3. Include the original MIT notice in the installed directory.
+- Preserve the `echonet_lite` domain, existing device and entity identifiers, and `pyhems==0.9.2`. No device-control code changes from 0.9.6.
+- Replace the vulnerable JSON binary in the isolated development environment with meteorjson. No change to Home Assistant's own packages.
+
 ## 0.9.6 recovery preview
 
 - Add Simplified Chinese translations for device names, entity names, states, configuration flows, diagnostics and errors.
