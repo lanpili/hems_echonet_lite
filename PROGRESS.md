@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-22
+
+- Reproduced the scheduled audit failure in [Validate #34](https://github.com/lanpili/hems_echonet_lite/actions/runs/50983687342) and verified the upstream Pillow fix in the isolated test environment.
+
 ## 2026-12-20
 
 - Prepared stable v0.9.7 with matching Marketplace and integration names, three-language installation notes and the original MIT notice.

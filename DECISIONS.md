@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-22
+
+- The HA 2026.12.0 test harness imports Pillow and pins 13.0.0. No patched wheel is available for GHSA-rr9w-vmjp-9cg9. Override only the test dependency with [Pillow’s merged fix](https://github.com/python-pillow/Pillow/pull/10641), pinned by commit and archive digest. Keep `uv audit --locked` unchanged. Local source builds need a C/C++ toolchain, JPEG and zlib headers. Do not override Pillow on a running HA instance.
+
 ## 2026-12-20
 
 - Use a stable tag on `main` with the real manifest version, not the legacy `master` prerelease workflow with a placeholder. For the manual ZIP, archive the committed `custom_components/echonet_lite` tree including its copy of LICENSE. Marketplace can install the tag directly.

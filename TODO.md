@@ -1,5 +1,7 @@
 # Remaining work
 
+- Remove the Pillow source override and CI build prerequisites when the HA test harness pins a patched Pillow release. Check `uv pip check` against the documented JSON exceptions.
+
 - Revisit the test-only JSON replacement when HA and webrtc-models no longer require orjson, before the temporary fork's planned end of maintenance (2027-05-31).
 
 - If a GitHub-native fork is required, move the recovery branch and prerelease into a repository created with GitHub’s Fork action.

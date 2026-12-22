@@ -22,6 +22,11 @@ package = false
 # The isolated HA 2026.12.0 harness pins orjson. Use the meteorjson shim
 # instead of installing both providers of the orjson import. See DECISIONS.md.
 exclude-dependencies = ["orjson"]
+# HA pins Pillow 13.0.0. Use the upstream ImageMath fix in tests until a
+# patched release is available (GHSA-rr9w-vmjp-9cg9).
+override-dependencies = [
+    "pillow @ https://github.com/python-pillow/Pillow/archive/f1d7ae17507a9131ee5f7599dd045a6ef4d40e08.tar.gz",
+]
 required-version = ">=0.13.1"
 
 [tool.pytest.ini_options]

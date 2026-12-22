@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Build the test environment with the upstream Pillow ImageMath fix. No integration changes.
+
 ## 0.9.7 — HEMS Echonet Lite Enhanced
 
 - First stable release of the unofficial edition maintained by @lanpili, based on Sayurin’s v0.9.3. Include the original MIT notice in the installed directory.

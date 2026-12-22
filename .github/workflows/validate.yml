@@ -25,6 +25,12 @@ jobs:
       - uses: astral-sh/setup-uv@v10.3.3
         with:
           version: 0.13.1
+      - name: Ensure Pillow build dependencies are available
+        run: |
+          if ! pkg-config --exists libjpeg zlib; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends libjpeg-dev zlib1g-dev
+          fi
       - name: Install dependencies
         run: uv sync --locked --extra dev
       - name: Install actions-lock extension

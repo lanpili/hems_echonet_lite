@@ -1,5 +1,10 @@
 # Test report
 
+## Dependency audit — 2026-12-22
+
+- Python 3.14.10, uv 0.13.1, HA 2026.12.0: 31 tests passed before and after the Pillow change. The locked audit went from one advisory on 13.0.0 to none across 150 packages. Verified JPEG, zlib and an ImageMath smoke test on 13.1.0.dev0.
+- `uv pip check` reports the intentional Pillow version override in addition to the two existing orjson metadata mismatches. No hardware or installed HA packages were changed.
+
 ## Enhanced 0.9.7 — isolated verification, 2026-12-20
 
 - Python 3.14.10, uv 0.13.1, Home Assistant 2026.12.0, pyhems 0.9.2. Baseline: 29 tests passed; `uv audit --locked` flagged four advisories in orjson 3.13.0.
