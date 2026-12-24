@@ -652,6 +652,11 @@ def daikin_unit():
         "conflicting_id",
         "duplicate_instance",
         "bad_response",
+        "quiet_mask_missing",
+        "quiet_wrong_origin",
+        "quiet_readonly",
+        "quiet_bad_model_code",
+        "quiet_bad_mode_mask",
     ],
 )
 async def test_daikin_quiet_local_write_and_hems_readback(
@@ -701,9 +706,23 @@ async def test_daikin_quiet_local_write_and_hems_readback(
                 return {"responses": [{"rsc": 2004}]}
             if scenario == "bad_response":
                 return {"responses": []}
-            mode = {"pn": "p_01", "pv": mode_value}
+            meta = {"pt": "b", "mi": None, "st": 0}
+            mode = {
+                "pn": "p_01",
+                "pv": mode_value,
+                "pt": 2,
+                "md": {
+                    **meta,
+                    "mx": "FFFF" if scenario == "quiet_bad_mode_mask" else "2F00",
+                },
+            }
             fan = {
                 "pn": field,
+                "pt": 3 if scenario == "quiet_readonly" else 2,
+                "md": {
+                    **meta,
+                    "mx": "0004" if scenario == "quiet_mask_missing" else "F80C",
+                },
                 "pv": "0B00"
                 if ac.objects[AC][0xA0] == b"1"
                 or (scenario == "mismatch" and len(calls) > 1)
@@ -712,10 +731,34 @@ async def test_daikin_quiet_local_write_and_hems_readback(
             tree = {
                 "pn": "dgc_status",
                 "pch": [
-                    {"pn": "e_1002", "pch": [{"pn": "e_3001", "pch": [mode, fan]}]}
+                    {
+                        "pn": "data_model_code",
+                        "pv": 25 if scenario == "quiet_bad_model_code" else 26,
+                    },
+                    {
+                        "pn": "e_1002",
+                        "pch": [
+                            {
+                                "pn": "e_A001",
+                                "pch": [
+                                    {
+                                        "pn": "p_01",
+                                        "pt": 3,
+                                        "pv": b"TEST-AC"[::-1].hex(),
+                                    }
+                                ],
+                            },
+                            {"pn": "e_3001", "pch": [mode, fan]},
+                        ],
+                    },
                 ],
             }
-            return {"responses": [{"rsc": 2000, "pc": tree}]}
+            origin = (
+                "wrong"
+                if scenario == "quiet_wrong_origin"
+                else "/dsiot/edge/adr_0100.dgc_status"
+            )
+            return {"responses": [{"rsc": 2000, "fr": origin, "pc": tree}]}
 
     def post(url, *, json, allow_redirects, **kwargs):
         assert url == f"http://{ac.ip}/dsiot/multireq" and not allow_redirects
@@ -806,7 +849,7 @@ async def test_daikin_quiet_lifecycle(hass, lan, monkeypatch, consent, event):
             await release.wait()
         finally:
             finished.set()
-        return "p_0A", "0B00" if writes else "0300"
+        return "p_0A", "0B00" if writes else "0300", "F563ATRP-W"
 
     async def request(session, address, request):
         if request["op"] == 3:
@@ -873,7 +916,7 @@ async def test_daikin_mode_waits_for_quiet_readback(
     writing = asyncio.Event()
 
     async def status(session, address):
-        return "p_0A", "0B00" if writing.is_set() else "0300"
+        return "p_0A", "0B00" if writing.is_set() else "0300", "F563ATRP-W"
 
     async def write(session, address, request):
         writing.set()
@@ -915,6 +958,12 @@ async def test_daikin_reconfigure_is_opt_in(hass, lan, monkeypatch):
     from custom_components.echonet_lite import config_flow
 
     monkeypatch.setattr(config_flow, "check_interface", AsyncMock())
+    from custom_components.echonet_lite import daikin_controls, daikin_profile
+
+    memory = daikin_profile.Memory(
+        {"01": "0100", "0A": "0300"}, {"0A": "F80C"}, "TEST-AC", {}
+    )
+    monkeypatch.setattr(daikin_controls, "read", AsyncMock(return_value=memory))
     ac = daikin_unit()
     lan.devices.append(ac)
     entry = await start(hass)
@@ -943,6 +992,55 @@ async def test_daikin_reconfigure_is_opt_in(hass, lan, monkeypatch):
             lambda: hass.states.get(eid) and hass.states.get(eid).state == "off"
         )
         assert er.async_get(hass).async_get(eid).translation_key == "daikin_climate"
+    finally:
+        await finish(hass, entry)
+
+
+@pytest.mark.parametrize(
+    ("selection", "full_humidity", "expected"),
+    [
+        ("legacy", False, True),
+        ("partial", True, False),
+        ("new", True, True),
+        ("quiet_only", True, False),
+    ],
+)
+async def test_daikin_quiet_humidity_decision(
+    hass, lan, monkeypatch, selection, full_humidity, expected
+):
+    from unittest.mock import AsyncMock
+
+    from custom_components.echonet_lite import daikin, daikin_controls, daikin_profile
+
+    ac = daikin_unit()
+    key = ac.key(AC)
+    lan.devices.append(ac)
+    fields = {"01": "0100", "0A": "0300"}
+    if full_humidity:
+        fields.update({"2F": "02", "2C": "0A", "2D": "00"})
+    memory = daikin_profile.Memory(fields, {"0A": "F80C"}, "F563ATRP-W", {})
+    monkeypatch.setattr(daikin_controls, "read", AsyncMock(return_value=memory))
+    entry = await start(hass)
+    try:
+        await until(lambda: entity(hass, "climate", f"{key}-climate"))
+        if selection in ("legacy", "partial"):
+            data = {**entry.data, "daikin_extended": [key]}
+            if selection == "partial":
+                data["daikin_profiles"] = {
+                    key: {"model": memory.model, "quiet": False, "humidity": False}
+                }
+            hass.config_entries.async_update_entry(entry, data=data)
+            assert daikin.replaces_humidity(entry.data, key) is expected
+
+        choices = {
+            "daikin_extended": [] if selection == "quiet_only" else [key],
+            "daikin_quiet": [key],
+        }
+        profiles = await daikin_controls.validate_selection(entry, choices)
+        assert profiles is not None and profiles[key]["quiet"]
+        updated = {**entry.data, **choices, "daikin_profiles": profiles}
+        assert daikin.replaces_humidity(updated, key) is expected
+        assert profiles[key]["humidity"] is expected
     finally:
         await finish(hass, entry)
 
@@ -1028,6 +1126,15 @@ async def test_daikin_ack_requires_valid_readback(hass, lan, monkeypatch, scenar
         "unload_blocked_read",
         "opt_out_during_read",
         "empty_outdoor",
+        "vanes_only",
+        "ventilation_only",
+        "diagnostics_only",
+        "model_changed",
+        "schema_changed",
+        "unknown_controls",
+        "no_fan",
+        "quiet_only_invalid",
+        "quiet_only_valid",
     ],
 )
 async def test_combined_daikin(hass, lan, monkeypatch, scenario):
@@ -1072,7 +1179,41 @@ async def test_combined_daikin(hass, lan, monkeypatch, scenario):
     }
     calls = []
     writes = []
-    outdoor_result = "valid" if scenario in ("normal", "empty_outdoor") else "error"
+    if scenario == "no_fan":
+        for code in (0x9E, 0x9F):
+            props[code] = bytes([props[code][0] - 1]) + props[code][1:].replace(
+                b"\xa0", b""
+            )
+        del props[0xA0]
+    partial = scenario in {
+        "vanes_only",
+        "ventilation_only",
+        "diagnostics_only",
+        "unknown_controls",
+        "no_fan",
+        "quiet_only_invalid",
+        "quiet_only_valid",
+    }
+    if partial:
+        allowed = {"vanes_only": {"20"}, "ventilation_only": {"36", "1C"}}.get(
+            scenario, set()
+        )
+        fields = {k: v for k, v in fields.items() if k in allowed or k == "01"}
+    if scenario == "no_fan":
+        fields["20"] = "10000000"
+    if scenario == "quiet_only_valid":
+        fields["26"] = "0A00"
+        masks["26"] = "000C"
+    model_name = "TEST-AC" if partial else "F563ATRP-W"
+    masks["01"] = "2F00" if partial else "2F01"
+    if not partial:
+        fields["26"] = "0A00"
+        masks["26"] = "000C"
+    outdoor_result = (
+        "valid"
+        if scenario in ("normal", "empty_outdoor", "diagnostics_only")
+        else "error"
+    )
 
     class Response:
         status = 200
@@ -1124,7 +1265,12 @@ async def test_combined_daikin(hass, lan, monkeypatch, scenario):
                 return {"responses": [{"fr": outdoor, "rsc": 2000, "pc": root}]}
             assert req == {"op": 2, "to": path + "?filter=pv,pt,md"}
             mode = [
-                {"pn": "p_" + k, "pv": v, "pt": 2, "md": {"mx": masks.get(k)}}
+                {
+                    "pn": "p_" + k,
+                    "pv": v,
+                    "pt": 2,
+                    "md": {"pt": "b", "st": 0, "mi": None, "mx": masks.get(k)},
+                }
                 for k, v in fields.items()
             ]
             if scenario == "no_ventilation":
@@ -1133,8 +1279,10 @@ async def test_combined_daikin(hass, lan, monkeypatch, scenario):
                 fields["20"] = "10000000"
             for leaf in mode:
                 if leaf["pn"] in ("p_2C", "p_32"):
-                    leaf["md"] = {"mi": "08", "mx": "0A", "st": 5}
-            model = "F563ATRP-W" if scenario != "unsupported" else "OTHER"
+                    leaf["md"] = {"pt": "b", "mi": "08", "mx": "0A", "st": 5}
+                if leaf["pn"] == "p_36":
+                    leaf["md"].update(mi="00", st=1)
+            model = model_name if scenario != "unsupported" else ""
             info = {
                 "pn": "e_A001",
                 "pch": [{"pn": "p_01", "pv": model.encode()[::-1].hex()}],
@@ -1173,8 +1321,23 @@ async def test_combined_daikin(hass, lan, monkeypatch, scenario):
             await hass.async_block_till_done()
             return result
 
+        if scenario in ("quiet_only_valid", "quiet_only_invalid"):
+            form = await entry.start_reconfigure_flow(hass)
+            result = await hass.config_entries.flow.async_configure(
+                form["flow_id"], {"interface": "0.0.0.0", "daikin_quiet": [key]}
+            )
+            await hass.async_block_till_done()
+            if scenario == "quiet_only_invalid":
+                assert result["errors"]["base"] == "daikin_unsupported"
+                assert not entry.data.get("daikin_quiet")
+            else:
+                assert result["reason"] == "reconfigure_successful"
+                assert entry.data["daikin_profiles"][key]["quiet"]
+                assert not entry.data.get("daikin_extended")
+            assert not writes and not ac.writes
+            return
         result = await configure([key])
-        if scenario == "unsupported":
+        if scenario in ("unsupported", "unknown_controls"):
             assert (
                 result["errors"]["base"] == "daikin_unsupported"
                 and not writes
@@ -1184,10 +1347,11 @@ async def test_combined_daikin(hass, lan, monkeypatch, scenario):
         assert result["reason"] == "reconfigure_successful"
         assert entity(hass, "climate", key + "-climate") == climate
         registry = er.async_get(hass)
-        assert all(
-            registry.async_get(x).hidden_by == er.RegistryEntryHider.INTEGRATION
-            for x in legacy
-        )
+        if not partial:
+            assert all(
+                registry.async_get(x).hidden_by == er.RegistryEntryHider.INTEGRATION
+                for x in legacy
+            )
 
         def picker(name):
             return entity(hass, "select", key + "-dsiot-" + name)
@@ -1200,6 +1364,40 @@ async def test_combined_daikin(hass, lan, monkeypatch, scenario):
                 blocking=True,
             )
 
+        if partial:
+            await hass.async_block_till_done()
+            assert all(registry.async_get(x).hidden_by is None for x in legacy)
+            await until(
+                lambda: all(
+                    hass.states.get(x) and hass.states.get(x).state != STATE_UNAVAILABLE
+                    for x in legacy
+                )
+            )
+            assert not picker("auto_humidity") and not picker("heat_humidity")
+            assert registry.async_get(climate).translation_key == "climate"
+            if scenario == "diagnostics_only":
+                await until(
+                    lambda: entity(hass, "sensor", key + "-dsiot-compressor_frequency")
+                )
+                assert not writes and not picker("vertical")
+            elif scenario in ("vanes_only", "no_fan"):
+                await until(
+                    lambda: picker("vertical") and hass.states.get(picker("vertical"))
+                )
+                assert not picker("horizontal") and not picker("ventilation")
+                await choose("vertical", "position_4")
+                assert writes == [{"20": "04000000"}]
+            else:
+                await until(
+                    lambda: (
+                        picker("ventilation") and hass.states.get(picker("ventilation"))
+                    )
+                )
+                await choose("ventilation", "off")
+                assert writes == [{"36": "00"}]
+            assert not ac.writes
+            assert (await configure([]))["reason"] == "reconfigure_successful"
+            return
         await until(
             lambda: picker("auto_humidity") and hass.states.get(picker("auto_humidity"))
         )
@@ -1306,6 +1504,10 @@ async def test_combined_daikin(hass, lan, monkeypatch, scenario):
             assert registry.async_get(picker("horizontal")).hidden_by is None
             return
         if scenario != "normal":
+            if scenario == "model_changed":
+                model_name = "OTHER"
+            if scenario == "schema_changed":
+                masks["20"] = "3F808100"
             if scenario == "bad_mask":
                 masks["20"] = "00000100"
             if scenario == "ip_reused":

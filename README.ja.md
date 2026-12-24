@@ -2,7 +2,7 @@
 
 [@lanpili](https://github.com/lanpili) が独自に保守する非公式の拡張版です。[Sayurin 氏のオリジナル版 v0.9.3](https://github.com/sayurin/hems_echonet_lite/tree/v0.9.3) をベースに、IPv4 アドレスの指定、機器ごとの再接続、復旧用 IP アドレスの登録、簡体字中国語の表示に対応しました。原著作権は © 2026 Sayurin、ライセンスは [MIT](LICENSE) です。
 
-**オリジナル版と同じ `echonet_lite` を使用するため、併用できません。** 切り替える前に必ずバックアップを取り、既存の設定エントリーは残してください。手動で導入する場合は、Home Assistant を停止してから [正式版 v0.9.9](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.9) の `echonet_lite.zip` を展開し、`/config/custom_components/echonet_lite/` の中身を丸ごと入れ替えてから再起動してください。古いファイルへの上書きは避けてください。
+**オリジナル版と同じ `echonet_lite` を使用するため、併用できません。** 切り替える前に必ずバックアップを取り、既存の設定エントリーは残してください。手動で導入する場合は、Home Assistant を停止してから [正式版 v0.10.0](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.10.0) の `echonet_lite.zip` を展開し、`/config/custom_components/echonet_lite/` の中身を丸ごと入れ替えてから再起動してください。古いファイルへの上書きは避けてください。
 
 [![HACS](https://img.shields.io/badge/HACS-Custom-blue)](https://hacs.xyz/)
 [![Quality Scale](https://img.shields.io/github/manifest-json/quality_scale/lanpili/hems_echonet_lite?filename=custom_components/echonet_lite/manifest.json&label=quality+scale&color=mediumpurple)](https://www.home-assistant.io/docs/quality_scale/)
@@ -18,10 +18,11 @@
 
 ## ダイキン拡張制御
 
+- 型番を取得できる単体接続の DSIOT 機器で、データモデル 26 と既知の形式のみ対応します。上下は 5 または 6 段階、左右は 5 または 7 段階。湿度は 40～50% のうち対応する値を 5% 刻みで表示します。「しずか」には対応する風量情報と HEMS の読み戻しが必要です。
 - 電源・温度・通常の風量は ECHONET Lite のままです。既存のエアコンにローカル DSIOT 経由で「しずか」、暖房時の加湿、自動運転時の湿度、加湿単独運転のプリセット、換気、上下・左右の風向を追加します。認識できる設定だけを表示し、圧縮機の状態と周波数は読み取り専用です。
 - 暖房時の加湿は切、40%、45%、50%、連続。プリセットの変更で運転を開始したり、モードを切り替えたりしません。新しい設定は書き込み後に連続 2 回確認します。確認できない場合は再操作の前にアプリをご確認ください。
-- バックアップ後、既存の設定を残したまま更新し、Home Assistant を再起動してください。HEMS の「再設定 → ダイキン拡張制御」で対象機種（F223ATRS-W、F563ATRP-W）を選択します。初期設定は無効です。信頼できる LAN でのみ使用してください。「しずか」も含まれます。
-- 有効にすると従来の加湿スイッチと 8 段階設定が非表示になり、操作できなくなります。関連する自動化を見直してください。選択を解除すると元に戻ります。エアコンの ID は変わりません。
+- バックアップ後、既存の設定を残したまま更新し、Home Assistant を再起動してください。HEMS の「再設定 → ダイキン拡張制御」で対応する機器を選択します。初期設定は無効です。信頼できる LAN でのみ使用してください。対応する場合は「しずか」も含まれます。
+- 新規選択時に暖房・自動両方の湿度設定を確認できた場合のみ、従来の加湿スイッチと 8 段階設定が非表示になり、操作できなくなります。関連する自動化を見直してください。選択を解除すると元に戻ります。エアコンの ID は変わりません。
 - 停止中の実機 1 台で 9 項目を個別に変更し、読み戻しと復元を確認しました。全機種・全設定・複数項目の同時書き込みや運転中の加湿・送風効果は未検証です。
 
 ## ダイキンの室内機「しずか」（任意）
@@ -219,7 +220,7 @@ ECHONET Lite 仕様の範囲を超えて、特定のメーカー向けにプロ�
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=lanpili&repository=hems_echonet_lite&category=integration)
 
 1. 上のボタンを選択するか、HACS のカスタムリポジトリに `https://github.com/lanpili/hems_echonet_lite` を「インテグレーション」として追加します。
-2. **HEMS Echonet Lite Enhanced** の正式版 `v0.9.9` を選んでインストールします。
+2. **HEMS Echonet Lite Enhanced** の正式版 `v0.10.0` を選んでインストールします。
 3. Home Assistant を再起動します。
 
 ### 手動インストール

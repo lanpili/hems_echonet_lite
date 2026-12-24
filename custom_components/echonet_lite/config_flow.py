@@ -89,11 +89,19 @@ class EchonetLiteConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
             if error := await self._async_test_multicast(interface):
                 errors["base"] = error
-            elif entry and not await daikin_controls.validate_selection(
-                entry, user_input
+            elif (
+                entry
+                and (
+                    profiles := await daikin_controls.validate_selection(
+                        entry, user_input
+                    )
+                )
+                is None
             ):
                 errors["base"] = "daikin_unsupported"
             else:
+                if entry:
+                    user_input = {**user_input, daikin.CONF_PROFILES: profiles}
                 return self._async_finish_interface_step(entry, interface, user_input)
 
         fields = {
@@ -109,10 +117,11 @@ class EchonetLiteConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if entry and entry.state is ConfigEntryState.LOADED:
             saved = entry.data.get(daikin.CONF_QUIET, [])
             combined = entry.data.get(daikin.CONF_EXTENDED, [])
-            choices = dict.fromkeys([*saved, *combined], None)
+            choices = dict.fromkeys(combined, None)
+            quiet_choices = dict.fromkeys(saved, None)
             registry = dr.async_get(self.hass)
             for key, node in entry.runtime_data.coordinator.data.items():
-                if not daikin.candidate(node):
+                if not daikin.room_ac(node):
                     continue
                 device = registry.async_get_device_by_identifier(
                     (DOMAIN, key), entry.entry_id
@@ -120,6 +129,8 @@ class EchonetLiteConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 address = entry.runtime_data.client.address(node.node_id) or key
                 name = (device.name_by_user or device.name) if device else None
                 choices[key] = f"{name} ({address})" if name else address
+                if daikin.candidate(node):
+                    quiet_choices[key] = choices[key]
             if choices:
                 fields[Optional(daikin.CONF_EXTENDED, default=combined)] = (
                     SelectSelector(
@@ -132,12 +143,13 @@ class EchonetLiteConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         )
                     )
                 )
+            if quiet_choices:
                 fields[Optional(daikin.CONF_QUIET, default=saved)] = SelectSelector(
                     SelectSelectorConfig(
                         multiple=True,
                         options=[
                             SelectOptionDict(value=key, label=label or key)
-                            for key, label in choices.items()
+                            for key, label in quiet_choices.items()
                         ],
                     )
                 )
@@ -158,6 +170,7 @@ class EchonetLiteConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             )
         # Update interface in data; preserve existing options
         data = {**entry.data, CONF_INTERFACE: interface}
+        data[daikin.CONF_PROFILES] = user_input[daikin.CONF_PROFILES]
         if daikin.CONF_EXTENDED in user_input:
             data[daikin.CONF_EXTENDED] = user_input[daikin.CONF_EXTENDED]
         if daikin.CONF_QUIET in user_input:

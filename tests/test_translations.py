@@ -74,3 +74,19 @@ def test_daikin_combined_localization():
         assert "off" not in data["entity"]["select"]["dsiot_humidify_target"]["state"]
         assert data["entity"]["sensor"]["dsiot_compressor_status"]["state"]["running"]
         assert data["entity"]["sensor"]["dsiot_compressor_frequency"]["name"]
+
+
+def test_daikin_horizontal_profiles():
+    for file in [
+        TRANSLATIONS.parent / "strings.json",
+        *(TRANSLATIONS / f"{lang}.json" for lang in ["en", "ja", "zh-Hans"]),
+    ]:
+        data = json.loads(file.read_text())
+        states = data["entity"]["select"]["dsiot_horizontal"]["state"]
+        assert len({states[f"position_{i}"] for i in range(1, 8)}) == 7
+        assert (
+            "DSIOT"
+            in data["config"]["step"]["reconfigure"]["data_description"][
+                "daikin_extended"
+            ]
+        )

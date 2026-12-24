@@ -207,7 +207,7 @@
         "error": {
             "cannot_connect": "Home Assistant could not start the multicast listener. Verify that UDP multicast traffic (224.0.23.0:3610) is allowed on the host network.",
             "unknown": "Unexpected error while validating the configuration",
-            "daikin_unsupported": "Unable to verify this model or its local humidity controls. No changes saved."
+            "daikin_unsupported": "Could not verify a compatible local feature on each selected unit. No changes saved."
         },
         "step": {
             "reconfigure": {
@@ -219,7 +219,7 @@
                 "data_description": {
                     "interface": "Select the network interface to use for ECHONET Lite communication. Select Auto to let Home Assistant automatically detect the appropriate interface.",
                     "daikin_quiet": "Only select compatible single-unit Daikin DSIOT adapters. Quiet uses local HTTP. Other fan settings use ECHONET Lite. Leave empty for standard control.",
-                    "daikin_extended": "Select compatible units on a trusted LAN. This replaces the legacy humidifier switch and 8 levels with mode-specific settings. Review automations. Presets do not start operation."
+                    "daikin_extended": "Select single-unit Daikin DSIOT adapters on a trusted LAN. Only detected features are added. Heat and auto humidity together replace both legacy controls. Check automations; presets do not start the unit."
                 },
                 "description": "Change the network interface for ECHONET Lite communication.",
                 "title": "Reconfigure ECHONET Lite"
@@ -2516,7 +2516,9 @@
                     "position_2": "Fixed 2",
                     "position_3": "Fixed 3",
                     "position_4": "Fixed 4",
-                    "position_5": "Fixed 5"
+                    "position_5": "Fixed 5",
+                    "position_6": "Fixed 6",
+                    "position_7": "Fixed 7"
                 }
             }
         },

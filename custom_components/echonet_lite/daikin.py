@@ -10,15 +10,31 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from pyhems import EOJ, EPC, ESV, ClientStoppedError, GetAbortedError, NodeState
 
 from .const import DOMAIN, EPC_FAN_SPEED
+from .daikin_profile import TARGET as _TARGET
+from .daikin_profile import parse, quiet_fields
 from .discovery import DiscoveryError
 
 CONF_QUIET = "daikin_quiet"
 CONF_EXTENDED = "daikin_extended"
+CONF_PROFILES = "daikin_profiles"
+LEGACY_MODELS = ("F223ATRS-W", "F563ATRP-W")
+
+
+def profile(data, key):
+    """An existing 0.9.9 selection already opted in to both replacements."""
+    return data.get(CONF_PROFILES, {}).get(key)
+
+
+def replaces_humidity(data, key):
+    selected = profile(data, key)
+    return key in data.get(CONF_EXTENDED, ()) and (
+        selected is None or selected["humidity"]
+    )
 
 
 def extended(coordinator, node):
     """Never extend unrelated nodes or infer consent from Quiet alone."""
-    return candidate(node) and node.device_key in coordinator.config_entry.data.get(
+    return room_ac(node) and node.device_key in coordinator.config_entry.data.get(
         CONF_EXTENDED, ()
     )
 
@@ -26,25 +42,29 @@ def extended(coordinator, node):
 def quiet_enabled(coordinator, node):
     """Either explicit selection permits indoor Quiet on a compatible unit."""
     data = coordinator.config_entry.data
+    selected = profile(data, node.device_key)
     return candidate(node) and (
         node.device_key in data.get(CONF_QUIET, ())
-        or node.device_key in data.get(CONF_EXTENDED, ())
+        or (
+            node.device_key in data.get(CONF_EXTENDED, ())
+            and (selected is None or selected["quiet"])
+        )
     )
 
 
-_TARGET = "/dsiot/edge/adr_0100.dgc_status"
 _LAN = tuple(
     IPv4Network(net) for net in ("192.168.0.0/16", "172.16.0.0/12", "10.0.0.0/8")
 )
-# Independent fan memories; never guess the dry or humidifier setting.
-_FAN = {"0100": "p_0A", "0200": "p_09", "0300": "p_26", "0000": "p_28"}
+
+
+def room_ac(node: NodeState) -> bool:
+    return node.manufacturer_code == 8 and node.eoj == EOJ(0x013001)
 
 
 def candidate(node: NodeState) -> bool:
     """Limit opt-in to room air conditioners with readable and writable airflow."""
     return (
-        node.manufacturer_code == 8
-        and node.eoj == EOJ(0x013001)
+        room_ac(node)
         and EPC_FAN_SPEED in node.get_epcs
         and EPC_FAN_SPEED in node.set_epcs
     )
@@ -54,11 +74,6 @@ def _error():
     return HomeAssistantError(
         translation_domain=DOMAIN, translation_key="daikin_unconfirmed"
     )
-
-
-def _child(parent, name):
-    (child,) = [v for v in parent["pch"] if v["pn"] == name]
-    return child
 
 
 async def _request(session, address, request):
@@ -79,15 +94,9 @@ async def _status(session, address):
     reply = await _request(
         session, address, {"op": 2, "to": _TARGET + "?filter=pv,pt,md"}
     )
-    tree = reply["pc"]
-    if tree["pn"] != "dgc_status":
-        raise _error()
-    ac = _child(_child(tree, "e_1002"), "e_3001")
-    field = _FAN[_child(ac, "p_01")["pv"]]
-    value = _child(ac, field)["pv"]
-    if value not in ("0A00", "0B00", "0300", "0400", "0500", "0600", "0700"):
-        raise _error()
-    return field, value
+    memory = parse(reply)
+    field, value = quiet_fields(memory)[memory.values["01"]]
+    return field, value, memory.model
 
 
 async def _confirm(manager, node, expected):
@@ -180,7 +189,17 @@ async def _apply_quiet(coordinator, node, runtime):
                 raise _error()
             address = await verified_address(client, node)
             session = async_get_clientsession(coordinator.hass)
-            field, value = await _status(session, address)
+            field, value, model = await _status(session, address)
+            data = coordinator.config_entry.data
+            selected = profile(data, node.device_key)
+            if selected is not None and selected["model"] != model:
+                raise _error()
+            if (
+                selected is None
+                and node.device_key in data.get(CONF_EXTENDED, ())
+                and model not in LEGACY_MODELS
+            ):
+                raise _error()
             if (
                 _quiet_runtime(coordinator, node) is not runtime
                 or client.address(node.node_id) != address
@@ -193,8 +212,12 @@ async def _apply_quiet(coordinator, node, runtime):
                 await _request(session, address, {"op": 3, "to": _TARGET, "pc": tree})
             for delay in (0.25, 0.6, 1.2):
                 await asyncio.sleep(delay)
-                current, actual = await _status(session, address)
-                if current != field or client.address(node.node_id) != address:
+                current, actual, actual_model = await _status(session, address)
+                if (
+                    actual_model != model
+                    or current != field
+                    or client.address(node.node_id) != address
+                ):
                     raise _error()
                 if actual == "0B00":
                     await _confirm(coordinator.device_manager, node, b"\x31")
@@ -205,6 +228,7 @@ async def _apply_quiet(coordinator, node, runtime):
         ClientError,
         OSError,
         ValueError,
+        AttributeError,
         KeyError,
         TypeError,
         DiscoveryError,

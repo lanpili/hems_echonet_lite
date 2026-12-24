@@ -474,7 +474,13 @@ def setup_common_platform[DescriptionT: EchonetLiteEntityDescription](
     ) -> list[Entity]:
         entities: list[Entity] = []
         for description in descriptions_by_class_code.get(node.eoj.class_code, []):
-            if description.epc in (0xC1, 0xC4) and daikin.extended(coordinator, node):
+            if (
+                description.epc in (0xC1, 0xC4)
+                and daikin.extended(coordinator, node)
+                and daikin.replaces_humidity(
+                    coordinator.config_entry.data, node.device_key
+                )
+            ):
                 # Replaced by mode-specific presets, not an unconditional power switch.
                 continue
             if not description.should_create(node):

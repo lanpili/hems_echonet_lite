@@ -207,7 +207,7 @@
     "error": {
       "cannot_connect": "Home Assistant 无法启动组播监听。请确认主机网络允许 UDP 组播流量（224.0.23.0:3610）。",
       "unknown": "验证配置时发生意外错误。",
-      "daikin_unsupported": "无法确认机型或本地湿度设置，未保存更改。"
+      "daikin_unsupported": "部分设备未能确认可用的本地功能，未保存更改。"
     },
     "step": {
       "reconfigure": {
@@ -219,7 +219,7 @@
         "data_description": {
           "interface": "选择用于 ECHONET Lite 通信的网络接口。选择「自动」可由 Home Assistant 检测合适的接口。",
           "daikin_quiet": "只选择支持 DSIOT 的单台大金空调。「安静」使用本地 HTTP，其他风量使用 ECHONET Lite。不选择则保留原有控制方式。",
-          "daikin_extended": "仅选择可信局域网内的兼容机型。用分模式湿度设置替代旧加湿开关和 8 档选择，请检查原有自动化。修改预设不会开机。"
+          "daikin_extended": "请选择可信局域网内的单台大金 DSIOT 空调。按实际能力添加功能，仅在同时识别制热和自动湿度时替换旧加湿控制。请检查相关自动化。修改预设不会开机。"
         },
         "description": "更改用于 ECHONET Lite 通信的网络接口。",
         "title": "重新配置 ECHONET Lite"
@@ -2516,7 +2516,9 @@
           "position_2": "固定 2 档",
           "position_3": "固定 3 档",
           "position_4": "固定 4 档",
-          "position_5": "固定 5 档"
+          "position_5": "固定 5 档",
+          "position_6": "固定 6 档",
+          "position_7": "固定 7 档"
         }
       }
     },

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0 — Daikin capability detection
+
+- Daikin combined controls now detect individual capabilities instead of requiring one of two model names. Either vane axis, ventilation, humidity and read-only compressor diagnostics work independently. Standard ECHONET Lite behavior for other brands is unchanged.
+- Requires a single-unit local DSIOT adapter, a readable model identifier, data model 26 and recognized field encodings. Depending on the active memory, vertical positions number five or six and horizontal positions five or seven. Humidity targets are limited to supported 5% steps within 40–50%. Quiet requires matching fan metadata and ECHONET readback. Unknown mappings are not guessed.
+- Back up, keep the existing entry, update and restart Home Assistant. On a trusted LAN choose HEMS → Reconfigure → Daikin combined controls. Existing selections and climate IDs are retained. New selections replace the old humidifier controls only when both heating and automatic humidity are detected. Review related automations. Deselect to restore the original controls.
+- Additional encodings were checked with samples and simulation, not physical writes on additional models. Older adapters missing required metadata may no longer support Quiet. Check the official app before retrying an unconfirmed change.
+
 ## 0.9.9 — Daikin combined controls
 
 - Keep power, temperature and normal fan control on ECHONET Lite. Use local DSIOT for indoor Quiet, heating humidity, automatic-mode humidity, the humidify-only preset, ventilation and vertical/horizontal airflow on the existing device. Only recognized settings are shown. Compressor status and frequency are read-only.

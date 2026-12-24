@@ -24,6 +24,7 @@ from pyhems import ClientStoppedError, GetAbortedError
 
 from . import daikin
 from .const import DOMAIN
+from .daikin_profile import VANES, Memory, child, parse, quiet_fields
 from .discovery import DiscoveryError
 
 _LOGGER = logging.getLogger(__name__)
@@ -62,18 +63,13 @@ class Setting:
         return {k: v for k, v in self.options[option].items() if self.fields[k] != v}
 
 
-_VANES = {
-    "0300": ("20", "21"),
-    "0100": ("07", "08"),
-    "0200": ("05", "06"),
-    "0500": ("22", "23"),
-    "0000": ("24", "25"),
-    "0800": ("29", "2A"),
-}
-
-
 def settings(fields):
     """Return only known settings. Preserve memory when turning a feature off."""
+    bounds = {}
+    masks = {}
+    if isinstance(fields, Memory):
+        bounds = fields.bounds
+        masks, fields = fields.masks, fields.values
     found = {}
 
     def add(key, options):
@@ -105,7 +101,7 @@ def settings(fields):
             continue
         options = {
             f"rh_{index * 5}": {level: f"{index:02X}", flag: "01"}
-            for index in range(8, 11)
+            for index in bounds.get(level, range(8, 11))
         }
         options["continuous"] = {flag: "06"}
         if key == "heat_humidity":
@@ -120,11 +116,15 @@ def settings(fields):
                 "strong": {"36": "01", "1C": "01"},
             },
         )
-    if pair := _VANES.get(fields.get("01")):
+    if pair := VANES.get(fields.get("01")):
         for key, leaf, width, start, count in [
             ("vertical", pair[0], 8, 1, 6),
             ("horizontal", pair[1], 6, 10, 5),
         ]:
+            if masks.get(leaf) in ("3F808100", "3F800000"):
+                count = 5
+            elif masks.get(leaf) == "FD8101":
+                start, count = 2, 7
             codes = {f"position_{i + 1}": start + i for i in range(count)}
             codes["swing"] = 15
             if key != "vertical" or fields["01"] != "0000":
@@ -145,65 +145,6 @@ def _failure():
     )
 
 
-def parse(reply):
-    """Whitelist the two verified Japanese models and their value encodings."""
-    tree = reply["pc"]
-    if (
-        reply["fr"] != daikin._TARGET
-        or tree["pn"] != "dgc_status"
-        or daikin._child(tree, "data_model_code")["pv"] != 26
-    ):
-        raise _failure()
-    indoor = daikin._child(tree, "e_1002")
-    raw = daikin._child(daikin._child(indoor, "e_A001"), "p_01")["pv"]
-    model = bytes.fromhex(raw)[::-1].rstrip(b"\x00")
-    if model not in (b"F223ATRS-W", b"F563ATRP-W"):
-        raise _failure()
-    group = daikin._child(indoor, "e_3001")["pch"]
-    fields = {}
-    metadata = {}
-    for leaf in group:
-        name = leaf["pn"]
-        if not name.startswith("p_") or len(name) != 4 or name[2:] in metadata:
-            raise _failure()
-        value = leaf.get("pv")
-        metadata[name[2:]] = leaf.get("md") or {}
-        if isinstance(value, str) and leaf.get("pt") == 2:
-            fields[name[2:]] = value
-    for k, mx in {
-        "2F": "1D",
-        "2D": "63",
-        "33": "42",
-        "1C": "06",
-        "36": "01",
-        "2C": "0A",
-        "32": "0A",
-    }.items():
-        md = metadata.get(k, {})
-        if (
-            not isinstance(md, dict)
-            or md.get("mx") != mx
-            or (k in ("2C", "32") and (md.get("mi") != "08" or md.get("st") != 5))
-        ):
-            fields.pop(k, None)
-    if fields.get("01") not in _VANES:
-        raise _failure()
-    vertical, horizontal = _VANES[fields["01"]]
-    masks = {
-        "05": "7F805900",
-        "07": "7F805500",
-        "20": "7F805100",
-        "22": "7F805900",
-        "24": "7F805800",
-        "29": "7F805100",
-    }
-    for code in (vertical, horizontal):
-        md = metadata.get(code, {})
-        if not isinstance(md, dict) or md.get("mx") != masks.get(code, "7FFF01"):
-            fields.pop(code, None)
-    return fields
-
-
 async def read(runtime, node, address):
     if runtime.client.address(node.node_id) != address:
         raise _failure()
@@ -214,30 +155,77 @@ async def read(runtime, node, address):
     )
     if runtime.client.address(node.node_id) != address:
         raise _failure()
-    return parse(result)
+    memory = parse(result)
+    data = runtime.coordinator.config_entry.data
+    if node.device_key in data.get(daikin.CONF_EXTENDED, ()):
+        selected = daikin.profile(data, node.device_key)
+        if selected is None:
+            if memory.model not in daikin.LEGACY_MODELS:
+                raise _failure()
+        elif selected["model"] != memory.model:
+            raise _failure()
+    return memory
+
+
+async def _diagnostics(runtime, node, address):
+    response = await daikin._request(
+        async_get_clientsession(runtime.coordinator.hass),
+        address,
+        {"op": 2, "to": _OUTDOOR + "?filter=pv,pt,md"},
+    )
+    if runtime.client.address(node.node_id) != address:
+        raise _failure()
+    return compressor(response)
 
 
 async def validate_selection(entry, user_input):
-    """Probe newly selected units before suppressing any legacy control."""
-    selected = set(user_input.get(daikin.CONF_EXTENDED, ())) - set(
-        entry.data.get(daikin.CONF_EXTENDED, ())
-    )
-    if not selected:
-        return True
+    """Probe new devices only. Never require humidity to enable other features."""
+    previous = set(entry.data.get(daikin.CONF_EXTENDED, ()))
+    selected = set(user_input.get(daikin.CONF_EXTENDED, previous))
+    added = selected - previous
+    saved = set(entry.data.get(daikin.CONF_QUIET, ()))
+    quiet_selection = set(user_input.get(daikin.CONF_QUIET, saved))
+    profiles = {
+        key: value
+        for key, value in entry.data.get(daikin.CONF_PROFILES, {}).items()
+        if key in selected | quiet_selection
+    }
     try:
-        runtime = entry.runtime_data
-        for key in selected:
+        for key in added | (quiet_selection - saved):
+            runtime = entry.runtime_data
             node = runtime.coordinator.data[key]
-            if not daikin.candidate(node):
-                return False
+            if not daikin.room_ac(node):
+                return None
             async with asyncio.timeout(8), runtime.coordinator.control_locks[key]:
                 address = await daikin.verified_address(runtime.client, node)
-                supported = settings(await read(runtime, node, address))
-                if not {"heat_humidity", "auto_humidity"}.issubset(supported):
-                    return False
+                memory = await read(runtime, node, address)
+                supported = settings(memory)
+                if key in profiles and profiles[key]["model"] != memory.model:
+                    return None
+                quiet = daikin.candidate(node) and bool(quiet_fields(memory))
+                if key in quiet_selection and not quiet:
+                    return None
+                if (
+                    not supported
+                    and not quiet
+                    and not await _diagnostics(runtime, node, address)
+                ):
+                    return None
+                if key in added:
+                    humidity = {"auto_humidity", "heat_humidity"}.issubset(supported)
+                else:
+                    # A Quiet probe must not change an existing humidity decision.
+                    humidity = key in selected and daikin.replaces_humidity(
+                        entry.data, key
+                    )
+                profiles[key] = {
+                    "model": memory.model,
+                    "quiet": quiet,
+                    "humidity": humidity,
+                }
     except _ERRORS:
-        return False
-    return True
+        return None
+    return profiles
 
 
 _OUTDOOR = "/dsiot/edge/adr_0200.dgc_status"
@@ -249,10 +237,10 @@ def compressor(reply):
     if (
         reply["fr"] != _OUTDOOR
         or reply["pc"]["pn"] != "dgc_status"
-        or daikin._child(reply["pc"], "data_model_code")["pv"] != 26
+        or child(reply["pc"], "data_model_code")["pv"] != 26
     ):
         return {}
-    group = daikin._child(daikin._child(reply["pc"], "e_1003"), "e_2006")
+    group = child(child(reply["pc"], "e_1003"), "e_2006")
     values = {}
     for k, field, mx in [
         ("compressor_status", "p_01", "01"),
@@ -335,14 +323,7 @@ class MemoryCoordinator(DataUpdateCoordinator):
             async with self.lock, asyncio.timeout(8):
                 address = await daikin.verified_address(self.runtime.client, self.node)
                 if self.outdoor:
-                    response = await daikin._request(
-                        async_get_clientsession(self.hass),
-                        address,
-                        {"op": 2, "to": _OUTDOOR + "?filter=pv,pt,md"},
-                    )
-                    if self.runtime.client.address(self.node.node_id) != address:
-                        raise _failure()
-                    return compressor(response)
+                    return await _diagnostics(self.runtime, self.node, address)
                 return await read(self.runtime, self.node, address)
         except _ERRORS as exc:
             raise UpdateFailed("Daikin settings could not be verified") from exc
@@ -389,7 +370,11 @@ class MemoryCoordinator(DataUpdateCoordinator):
         client = self.runtime.client
         address = await daikin.verified_address(client, self.node)
         before = await read(self.runtime, self.node, address)
-        if key in ("vertical", "horizontal") and self.data.get("01") != before["01"]:
+        if (
+            self.data.model != before.model
+            # Vane option payloads include their mode-specific leaf IDs.
+            or settings(self.data)[key].options != settings(before)[key].options
+        ):
             raise _failure()
         delta = settings(before)[key].changes(option)
         if not delta:
@@ -413,10 +398,14 @@ class MemoryCoordinator(DataUpdateCoordinator):
         for delay in (0.35, 0.8, 1.1):
             await asyncio.sleep(delay)
             after = await read(self.runtime, self.node, address)
-            if after["01"] != before["01"]:
+            if (
+                after.model != before.model
+                or after.values["01"] != before.values["01"]
+                or settings(after)[key].options != settings(before)[key].options
+            ):
                 raise _failure()
             if (
-                all(after.get(k) == v for k, v in delta.items())
+                all(after.values.get(k) == v for k, v in delta.items())
                 and settings(after)[key].current == option
             ):
                 matches += 1
@@ -480,7 +469,9 @@ def setup(entry, add_entities, *, outdoor=False):
             "class_0130_epc_c1",
             "class_0130_epc_c4",
         ):
-            hide = item.unique_id.rsplit("-", 1)[0] in selected
+            hide = daikin.replaces_humidity(
+                entry.data, item.unique_id.rsplit("-", 1)[0]
+            )
         else:
             continue
         if hide != (item.hidden_by == er.RegistryEntryHider.INTEGRATION):
