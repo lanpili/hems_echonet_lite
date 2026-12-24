@@ -12,7 +12,7 @@ dev = [
     "prek",
     "pytest-cov",
     "pyhems==0.9.2",
-    "pytest-homeassistant==2026.12.0",
+    "pytest-homeassistant==2026.12.2",
     "PyYAML",
     "ruff",
 ]
