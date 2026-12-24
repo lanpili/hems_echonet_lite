@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.9.8 — Daikin indoor Quiet
 
-- Build the test environment with the upstream Pillow ImageMath fix. No integration changes.
+- Add per-device indoor Quiet for compatible Daikin adapters with verified fan readback.
+- Build the test environment with the upstream Pillow ImageMath fix.
 
 ## 0.9.7 — HEMS Echonet Lite Enhanced
 

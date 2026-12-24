@@ -211,10 +211,12 @@
         "step": {
             "reconfigure": {
                 "data": {
-                    "interface": "Network interface"
+                    "interface": "Network interface",
+                    "daikin_quiet": "Daikin indoor Quiet"
                 },
                 "data_description": {
-                    "interface": "Select the network interface to use for ECHONET Lite communication. Select Auto to let Home Assistant automatically detect the appropriate interface."
+                    "interface": "Select the network interface to use for ECHONET Lite communication. Select Auto to let Home Assistant automatically detect the appropriate interface.",
+                    "daikin_quiet": "Only select compatible single-unit Daikin DSIOT adapters. Quiet uses local HTTP. Other fan settings use ECHONET Lite. Leave empty for standard control."
                 },
                 "description": "Change the network interface for ECHONET Lite communication.",
                 "title": "Reconfigure ECHONET Lite"
@@ -881,6 +883,23 @@
                             "level_6": "Level 6",
                             "level_7": "Level 7",
                             "level_8": "Level 8"
+                        }
+                    }
+                }
+            },
+            "daikin_climate": {
+                "state_attributes": {
+                    "fan_mode": {
+                        "state": {
+                            "auto": "Auto",
+                            "level_1": "Quiet",
+                            "level_3": "Speed 1",
+                            "level_4": "Speed 2",
+                            "level_5": "Speed 3",
+                            "level_6": "Speed 4",
+                            "level_7": "Speed 5",
+                            "level_2": "Speed 1 (legacy)",
+                            "level_8": "Speed 5 (legacy)"
                         }
                     }
                 }
@@ -4504,6 +4523,9 @@
         },
         "unsupported_value": {
             "message": "Unsupported value: {value}"
+        },
+        "daikin_unconfirmed": {
+            "message": "Could not confirm the fan setting. Check the device, operating mode and local connection before retrying."
         }
     },
     "issues": {

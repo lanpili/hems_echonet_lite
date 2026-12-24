@@ -1,24 +1,34 @@
 # HEMS Echonet Lite Enhanced
 
-**[v0.9.7](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.7)** · An unofficial edition maintained by [@lanpili](https://github.com/lanpili), based on [Sayurin’s HEMS Echonet Lite v0.9.3](https://github.com/sayurin/hems_echonet_lite/tree/v0.9.3). Original code © 2026 Sayurin, [MIT license](LICENSE).
+**[v0.9.8](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.8)** · An unofficial edition maintained by [@lanpili](https://github.com/lanpili), based on [Sayurin’s HEMS Echonet Lite v0.9.3](https://github.com/sayurin/hems_echonet_lite/tree/v0.9.3). Original code © 2026 Sayurin, [MIT license](LICENSE).
 
 This edition adds verified IPv4 discovery, per-device reconnection, fallback IP binding and Simplified Chinese support. The integration uses the original `echonet_lite` domain. **Do not install both editions on the same Home Assistant instance.**
 
 1. Back up Home Assistant before switching editions. Keep your existing configuration entry. Test upgrades on an isolated instance first.
-2. Add `https://github.com/lanpili/hems_echonet_lite` as a custom **Integration** repository in Marketplace or HACS. Select **HEMS Echonet Lite Enhanced → v0.9.7**, not `main`. For manual installation, stop Home Assistant and replace the entire `/config/custom_components/echonet_lite/` directory with the contents of `echonet_lite.zip`. Do not overlay old files.
+2. Add `https://github.com/lanpili/hems_echonet_lite` as a custom **Integration** repository in Marketplace or HACS. Select **HEMS Echonet Lite Enhanced → v0.9.8**, not `main`. For manual installation, stop Home Assistant and replace the entire `/config/custom_components/echonet_lite/` directory with the contents of `echonet_lite.zip`. Do not overlay old files.
 3. Restart Home Assistant. Use **Settings → Devices & services → HEMS Echonet Lite Enhanced → Configure** to add an IPv4 address. **Reconnect** on the device page retries discovery without disabling automatic discovery.
 4. On a device page, **Device IP** shows the most recently verified address. Use **Bind current IP** to save it as a fallback or **Clear IP binding** to remove it. Automatic discovery still tracks address changes. This setting applies to ECHONET Lite recovery in Home Assistant.
 5. To roll back, restore the pre-upgrade backup.
+
+### Daikin indoor Quiet (optional)
+
+Under **Reconfigure** select only compatible, single-unit Daikin DSIOT air conditioners. Leave the selection empty for standard ECHONET Lite. The integration keeps the same entities and IDs. It checks the device identity and changes only the indoor fan memory for the selected operating mode over local HTTP. It does not turn the unit on, change the setpoint, or use a cloud account. Use only on a trusted LAN. Quiet requires confirmation from both interfaces. If verification fails, check the app before retrying; a timeout does not mean nothing changed.
+
+`level_1` is Quiet, `level_3`–`level_7` are fixed speeds 1–5, and `auto` is automatic. Existing calls to `level_2` and `level_8` select the lowest and highest fixed speed. Normal speeds use ECHONET Lite with readback. Review any automation using these inputs before opting in. The heating setting was verified on one physical unit; cooling, automatic and fan-only paths were tested in simulation. Dry and standalone humidification are not supported by this option. Deselect the unit to revert to standard control.
 
 ### 简体中文
 
 本项目是由 `@lanpili` 独立维护的非官方增强版，基于 [Sayurin 原版 v0.9.3](https://github.com/sayurin/hems_echonet_lite/tree/v0.9.3)，保留原作者的 MIT 许可证。两个版本共用 `echonet_lite`，不能同时安装。升级前请备份，保留现有配置条目。
 
-在 Marketplace 或 HACS 中添加自定义仓库 `https://github.com/lanpili/hems_echonet_lite`，类别选择「集成」。选择 **HEMS Echonet Lite Enhanced → v0.9.7**，安装后重启 Home Assistant。若之前安装的是 `main`，请改选正式版标签。手动安装时，先停止 HA，解压 [正式版](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.7) 的 `echonet_lite.zip`，用解压后的文件整体替换 `/config/custom_components/echonet_lite/` 目录中的内容，避免残留旧文件。在「设置 → 设备与服务 → HEMS Echonet Lite Enhanced → 配置」中添加 IPv4 地址，也可在设备页面点击「重新连接」。
+在 Marketplace 或 HACS 中添加自定义仓库 `https://github.com/lanpili/hems_echonet_lite`，类别选择「集成」。选择 **HEMS Echonet Lite Enhanced → v0.9.8**，安装后重启 Home Assistant。若之前安装的是 `main`，请改选正式版标签。手动安装时，先停止 HA，解压 [正式版](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.8) 的 `echonet_lite.zip`，用解压后的文件整体替换 `/config/custom_components/echonet_lite/` 目录中的内容，避免残留旧文件。在「设置 → 设备与服务 → HEMS Echonet Lite Enhanced → 配置」中添加 IPv4 地址，也可在设备页面点击「重新连接」。
 
 设备的「诊断」区显示最近确认的「设备 IP」和「已绑定 IP」。按「绑定当前 IP」保存恢复备用地址，按「解除 IP 绑定」清除。自动发现仍会跟踪换址。绑定仅在本集成中生效。
 
 Home Assistant 的系统语言设为简体中文后，设备页会使用中文设备名、实体名及设置选项。更新文件后请重启Home Assistant。已有设备和实体会继续使用原有 ID，手动改过的名称会保留。
+
+**大金室内机「安静」**（默认关闭）：在集成的「重新配置」中勾选支持本地 DSIOT、单机接入的大金空调。只在可信局域网内启用。选择安静时，仅通过本地 HTTP 修改对应运行模式的风量，不开机、不改温度，使用 DSIOT 和 HEMS 双重回读。若无法确认，请先查看官方 App，不要反复发送。取消勾选即可恢复原控制方式。
+
+启用后，`level_1` 是安静，`level_3` 至 `level_7` 是固定 1 至 5 档，`auto` 是自动。为兼容已有自动化，`level_2` 和 `level_8` 分别对应固定 1 档和 5 档。普通风量仍由 HEMS 控制并回读。启用前请检查使用这些档位的自动化。已在一台设备上实测制热风量设置；制冷、自动和送风只做过模拟测试。不支持在除湿或独立加湿模式下设置安静。
 
 如需回滚，请恢复升级前的备份。
 
@@ -228,7 +238,7 @@ The integration uses both polling and event-driven updates:
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=lanpili&repository=hems_echonet_lite&category=integration)
 
 1. Open the repository with the button above, or add `https://github.com/lanpili/hems_echonet_lite` under **HACS → Custom repositories** in the **Integration** category.
-2. Select the stable `v0.9.7` release.
+2. Select the stable `v0.9.8` release.
 3. Restart Home Assistant.
 
 ### Manual

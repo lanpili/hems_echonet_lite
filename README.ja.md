@@ -2,7 +2,7 @@
 
 [@lanpili](https://github.com/lanpili) が独自に保守する非公式の拡張版です。[Sayurin 氏のオリジナル版 v0.9.3](https://github.com/sayurin/hems_echonet_lite/tree/v0.9.3) をベースに、IPv4 アドレスの指定、機器ごとの再接続、復旧用 IP アドレスの登録、簡体字中国語の表示に対応しました。原著作権は © 2026 Sayurin、ライセンスは [MIT](LICENSE) です。
 
-**オリジナル版と同じ `echonet_lite` を使用するため、併用できません。** 切り替える前に必ずバックアップを取り、既存の設定エントリーは残してください。手動で導入する場合は、Home Assistant を停止してから [正式版 v0.9.7](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.7) の `echonet_lite.zip` を展開し、`/config/custom_components/echonet_lite/` の中身を丸ごと入れ替えてから再起動してください。古いファイルへの上書きは避けてください。
+**オリジナル版と同じ `echonet_lite` を使用するため、併用できません。** 切り替える前に必ずバックアップを取り、既存の設定エントリーは残してください。手動で導入する場合は、Home Assistant を停止してから [正式版 v0.9.8](https://github.com/lanpili/hems_echonet_lite/releases/tag/v0.9.8) の `echonet_lite.zip` を展開し、`/config/custom_components/echonet_lite/` の中身を丸ごと入れ替えてから再起動してください。古いファイルへの上書きは避けてください。
 
 [![HACS](https://img.shields.io/badge/HACS-Custom-blue)](https://hacs.xyz/)
 [![Quality Scale](https://img.shields.io/github/manifest-json/quality_scale/lanpili/hems_echonet_lite?filename=custom_components/echonet_lite/manifest.json&label=quality+scale&color=mediumpurple)](https://www.home-assistant.io/docs/quality_scale/)
@@ -15,6 +15,12 @@
 [English](README.md)
 
 [pyhems](https://github.com/sayurin/pyhems) を使用した Home Assistant 向け ECHONET Lite インテグレーションです。UDP マルチキャストを介してローカルネットワーク上の ECHONET Lite 対応機器と通信します。クラウド不要、アカウント不要、API キー不要です。
+
+## ダイキンの室内機「しずか」（任意）
+
+「再構成」で、ローカル DSIOT に対応する単体のエアコンだけを選択します。初期状態では無効です。信頼できる LAN でのみご利用ください。「しずか」を選ぶと、ローカル HTTP で現在の運転モードの風量だけを変更し、DSIOT と ECHONET Lite の両方で結果を確認します。電源や設定温度は変更しません。確認に失敗した場合は、再操作の前に公式アプリで設定をご確認ください。選択を外すと従来の制御に戻ります。
+
+`level_1` は「しずか」、`level_3` ～ `level_7` は固定風量 1 ～ 5、`auto` は自動です。互換性のため `level_2` と `level_8` はそれぞれ固定風量 1 と 5 に対応します。有効にする前に自動化の設定をご確認ください。通常の風量は ECHONET Lite で設定し、結果を読み取ります。暖房の風量設定は実機 1 台で確認済みです。冷房・自動・送風はシミュレーションのみで、除湿・単独加湿の「しずか」設定には対応していません。
 
 ## ユースケース
 
@@ -205,7 +211,7 @@ ECHONET Lite 仕様の範囲を超えて、特定のメーカー向けにプロ�
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=lanpili&repository=hems_echonet_lite&category=integration)
 
 1. 上のボタンを選択するか、HACS のカスタムリポジトリに `https://github.com/lanpili/hems_echonet_lite` を「インテグレーション」として追加します。
-2. **HEMS Echonet Lite Enhanced** の正式版 `v0.9.7` を選んでインストールします。
+2. **HEMS Echonet Lite Enhanced** の正式版 `v0.9.8` を選んでインストールします。
 3. Home Assistant を再起動します。
 
 ### 手動インストール

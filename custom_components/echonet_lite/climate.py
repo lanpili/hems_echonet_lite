@@ -1,10 +1,9 @@
 """Climate platform for the HEMS Echonet Lite integration."""
 
-from dataclasses import dataclass
+import asyncio
 import logging
+from dataclasses import dataclass
 from typing import Any, override
-
-from pyhems import DeviceClass, NodeState
 
 from homeassistant.components.climate import (
     ATTR_TEMPERATURE,
@@ -22,7 +21,9 @@ from homeassistant.const import Platform, UnitOfTemperature
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+from pyhems import DeviceClass, NodeState
 
+from . import daikin
 from .const import (
     DEDICATED_PLATFORM_REQUIRED_EPCS,
     DOMAIN,
@@ -218,6 +219,15 @@ class EchonetLiteClimate(EchonetLiteEntity, ClimateEntity):
         """Initialize an ECHONET Lite climate entity."""
         super().__init__(coordinator, node)
         self.entity_description = description
+        # Quiet reads and writes a mode-specific fan memory.
+        self._fan_lock = asyncio.Lock()
+        self._daikin = daikin.candidate(
+            node
+        ) and node.device_key in coordinator.config_entry.data.get(
+            daikin.CONF_QUIET, ()
+        )
+        if self._daikin:
+            self._attr_translation_key = "daikin_climate"
         self._attr_unique_id = f"{node.device_key}-{description.key}"
         self._subscribed_epcs = DEDICATED_PLATFORM_REQUIRED_EPCS.get(
             node.eoj.class_code, frozenset()
@@ -331,22 +341,25 @@ class EchonetLiteClimate(EchonetLiteEntity, ClimateEntity):
                 translation_key="unsupported_value",
                 translation_placeholders={"value": str(hvac_mode)},
             )
-        await self._send_properties(
-            [
-                self.entity_description.op_mode_prop.make_property(pyhems_mode),
-                self.entity_description.op_status.make_property(True),
-            ]
-        )
+        async with self._fan_lock:
+            await self._send_properties(
+                [
+                    self.entity_description.op_mode_prop.make_property(pyhems_mode),
+                    self.entity_description.op_status.make_property(True),
+                ]
+            )
 
     @override
     async def async_turn_on(self) -> None:
         """Turn on the climate device."""
-        await self._send_prop(self.entity_description.op_status, True)
+        async with self._fan_lock:
+            await self._send_prop(self.entity_description.op_status, True)
 
     @override
     async def async_turn_off(self) -> None:
         """Turn off the climate device."""
-        await self._send_prop(self.entity_description.op_status, False)
+        async with self._fan_lock:
+            await self._send_prop(self.entity_description.op_status, False)
 
     @override
     async def async_set_temperature(self, **kwargs: Any) -> None:
@@ -369,7 +382,20 @@ class EchonetLiteClimate(EchonetLiteEntity, ClimateEntity):
                 translation_key="unsupported_value",
                 translation_placeholders={"value": fan_mode},
             )
-        await self._send_prop(self.entity_description.fan_mode_prop, fan_mode)
+        async with self._fan_lock:
+            prop = self.entity_description.fan_mode_prop
+            if not self._daikin:
+                await self._send_prop(prop, fan_mode)
+            elif fan_mode == "level_1":
+                await daikin.set_quiet(self.coordinator, self._node)
+            else:
+                # Preserve legacy HA/HomeKit inputs for the gaps in Daikin's range.
+                value = {"level_2": "level_3", "level_8": "level_7"}.get(
+                    fan_mode, fan_mode
+                )
+                await daikin.set_standard(
+                    self.coordinator, self._node, prop.make_property(value)
+                )
 
     @override
     async def async_set_swing_mode(self, swing_mode: str) -> None:

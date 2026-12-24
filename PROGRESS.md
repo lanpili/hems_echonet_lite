@@ -1,5 +1,9 @@
 # Progress
 
+## Daikin indoor Quiet (candidate)
+
+- Reconfigure the existing entry to select compatible single-unit Daikin adapters. No extra entities, background HTTP polling or automatic enablement.
+
 ## 2026-12-22
 
 - Reproduced the scheduled audit failure in [Validate #34](https://github.com/lanpili/hems_echonet_lite/actions/runs/50983687342) and verified the upstream Pillow fix in the isolated test environment.

@@ -32,3 +32,17 @@ def test_simplified_chinese_has_all_keys_and_preserves_placeholders():
         assert sorted(
             field for _, field, _, _ in formatter.parse(chinese[path]) if field
         ) == sorted(field for _, field, _, _ in formatter.parse(source) if field), path
+
+
+def test_daikin_quiet_only_relabels_opted_in_ac():
+    for name, quiet in (("en", "Quiet"), ("ja", "しずか"), ("zh-Hans", "安静")):
+        data = json.loads((TRANSLATIONS / f"{name}.json").read_text())
+        climate = data["entity"]["climate"]
+        labels = climate["daikin_climate"]["state_attributes"]["fan_mode"]["state"]
+        assert labels["level_1"] == quiet
+        assert (
+            climate["climate"]["state_attributes"]["fan_mode"]["state"]["level_1"]
+            != quiet
+        )
+        assert data["config"]["step"]["reconfigure"]["data"]["daikin_quiet"]
+        assert data["exceptions"]["daikin_unconfirmed"]["message"]

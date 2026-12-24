@@ -13,10 +13,12 @@
     "step": {
       "reconfigure": {
         "data": {
-          "interface": "ネットワークインターフェース"
+          "interface": "ネットワークインターフェース",
+          "daikin_quiet": "ダイキンの「しずか」風量"
         },
         "data_description": {
-          "interface": "ECHONET Lite通信に使用するネットワークインターフェースを選択してください。自動を選択すると、Home Assistantが自動的に適切なインターフェースを検出します。"
+          "interface": "ECHONET Lite通信に使用するネットワークインターフェースを選択してください。自動を選択すると、Home Assistantが自動的に適切なインターフェースを検出します。",
+          "daikin_quiet": "DSIOT 対応の単体エアコンだけを選択してください。「しずか」はローカル HTTP、それ以外は ECHONET Lite を使用します。未選択なら従来の動作を維持します。"
         },
         "description": "ECHONET Lite通信のネットワークインターフェースを変更します。",
         "title": "ECHONET Liteの再設定"
@@ -683,6 +685,23 @@
               "level_6": "レベル6",
               "level_7": "レベル7",
               "level_8": "レベル8"
+            }
+          }
+        }
+      },
+      "daikin_climate": {
+        "state_attributes": {
+          "fan_mode": {
+            "state": {
+              "auto": "自動",
+              "level_1": "しずか",
+              "level_3": "風量1",
+              "level_4": "風量2",
+              "level_5": "風量3",
+              "level_6": "風量4",
+              "level_7": "風量5",
+              "level_2": "風量1（互換）",
+              "level_8": "風量5（互換）"
             }
           }
         }
@@ -4306,6 +4325,9 @@
     },
     "unsupported_value": {
       "message": "サポートされていない値: {value}"
+    },
+    "daikin_unconfirmed": {
+      "message": "風量の設定を確認できません。機器、運転モード、通信状態を確認してください。"
     }
   },
   "issues": {

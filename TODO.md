@@ -1,5 +1,7 @@
 # Remaining work
 
+- Validate the integrated Daikin option on a consenting test device before delivery. Check each operating mode and legacy controller mappings. Do not infer dry-mode or multi-unit support.
+
 - Remove the Pillow source override and CI build prerequisites when the HA test harness pins a patched Pillow release. Check `uv pip check` against the documented JSON exceptions.
 
 - Revisit the test-only JSON replacement when HA and webrtc-models no longer require orjson, before the temporary fork's planned end of maintenance (2027-05-31).

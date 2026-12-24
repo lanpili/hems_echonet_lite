@@ -1,5 +1,10 @@
 # Decisions
 
+## Daikin fan control
+
+- The observed adapter accepted A0=31 but read back 33. Its local DSIOT fan memory accepted 0B00 and both A0 and the official app confirmed Quiet. Do not infer that all Daikin models behave alike.
+- Store opt-in by device key, never IP. Keep level_1 for Quiet, level_3 through level_7 for fixed 1–5, and level_2 / level_8 as input aliases for the endpoints. Only Quiet uses DSIOT. No fallback write on ambiguity.
+
 ## 2026-12-22
 
 - The HA 2026.12.0 test harness imports Pillow and pins 13.0.0. No patched wheel is available for GHSA-rr9w-vmjp-9cg9. Override only the test dependency with [Pillow’s merged fix](https://github.com/python-pillow/Pillow/pull/10641), pinned by commit and archive digest. Keep `uv audit --locked` unchanged. Local source builds need a C/C++ toolchain, JPEG and zlib headers. Do not override Pillow on a running HA instance.

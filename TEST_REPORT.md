@@ -1,5 +1,10 @@
 # Test report
 
+## Daikin indoor Quiet (local candidate)
+
+- HA 2026.12.0 harness: opt-in reload, legacy calls, single-leaf writes, rejected/ambiguous responses, address reuse, readback and translations. No appliance writes in tests.
+- Separate, user-authorized manual heating test confirmed a local protocol write with the app and ECHONET. Candidate status parser checked read-only against three units. End-to-end control from installed HA and other modes remain unverified.
+
 ## Dependency audit — 2026-12-22
 
 - Python 3.14.10, uv 0.13.1, HA 2026.12.0: 31 tests passed before and after the Pillow change. The locked audit went from one advisory on 13.0.0 to none across 150 packages. Verified JPEG, zlib and an ImageMath smoke test on 13.1.0.dev0.

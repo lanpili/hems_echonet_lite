@@ -73,13 +73,18 @@ class DiscoveryClient(HemsClient):
         assert task is not None
         self._profile_reads.add(task)
         try:
-            values = await self._async_read_profile_epcs(address, _PROFILE_EPCS)
+            # Keep the original EDTs, including repeated properties, for callers
+            # that require an unambiguous single-instance profile.
+            properties = await self._async_read_profile_epcs(address, _PROFILE_EPCS)
             # Some nodes accept only one EPC per request. A timeout on the
             # combined request also merits a single-EPC attempt.
             for epc in _PROFILE_EPCS:
-                if not values.get(epc):
-                    values.update(await self._async_read_profile_epcs(address, [epc]))
-                if epc == EPC.IDENTIFICATION_NUMBER and not values.get(epc):
+                if any(p.epc == epc for p in properties):
+                    continue
+                properties.extend(await self._async_read_profile_epcs(address, [epc]))
+                if epc == EPC.IDENTIFICATION_NUMBER and not any(
+                    p.epc == epc for p in properties
+                ):
                     raise DiscoveryError("no_identification")
         except ClientStoppedError as err:
             raise DiscoveryError("runtime_unavailable") from err
@@ -90,7 +95,7 @@ class DiscoveryClient(HemsClient):
             seoj=NODE_PROFILE_INSTANCE,
             deoj=CONTROLLER_INSTANCE,
             esv=ESV.GET_RES,
-            properties=[Property(epc, edt) for epc, edt in values.items()],
+            properties=properties,
         )
         node_id, instances = _extract_discovery_info(frame)
         if not node_id or not instances:
@@ -99,7 +104,7 @@ class DiscoveryClient(HemsClient):
 
     async def _async_read_profile_epcs(
         self, address: str, epcs: list[int]
-    ) -> dict[int, bytes]:
+    ) -> list[Property]:
         sent, response = await self._attempt_get_request(
             address,
             NODE_PROFILE_INSTANCE,
@@ -112,11 +117,7 @@ class DiscoveryClient(HemsClient):
             raise DiscoveryError("request_not_sent")
         if response is None and len(epcs) == 1:
             raise DiscoveryError("no_response")
-        return (
-            {prop.epc: prop.edt for prop in response.properties if prop.edt}
-            if response
-            else {}
-        )
+        return [p for p in response.properties if p.edt] if response else []
 
     def invalidate_route(self, node_id: str, address: str) -> bool:
         """Stop using a route after its current owner returns another identity."""

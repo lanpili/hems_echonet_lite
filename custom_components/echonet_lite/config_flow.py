@@ -9,6 +9,7 @@ from homeassistant import config_entries
 from homeassistant.components import network
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.selector import (
     SelectOptionDict,
     SelectSelector,
@@ -18,6 +19,7 @@ from homeassistant.helpers.selector import (
 from probatio import Optional, Required, Schema
 from pyhems import check_interface
 
+from . import daikin
 from .const import CONF_INTERFACE, DEFAULT_INTERFACE, DOMAIN
 from .discovery import DiscoveryError
 from .runtime import EchonetLiteConfigEntry
@@ -88,26 +90,50 @@ class EchonetLiteConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             if error := await self._async_test_multicast(interface):
                 errors["base"] = error
             else:
-                return self._async_finish_interface_step(entry, interface)
+                return self._async_finish_interface_step(entry, interface, user_input)
 
-        schema = Schema(
-            {
-                Optional(CONF_INTERFACE, default=current_interface): (
-                    SelectSelector(
-                        SelectSelectorConfig(
-                            options=interface_options,
-                            mode=SelectSelectorMode.DROPDOWN,
-                        )
+        fields = {
+            Optional(CONF_INTERFACE, default=current_interface): (
+                SelectSelector(
+                    SelectSelectorConfig(
+                        options=interface_options,
+                        mode=SelectSelectorMode.DROPDOWN,
                     )
-                ),
-            }
+                )
+            ),
+        }
+        if entry and entry.state is ConfigEntryState.LOADED:
+            saved = entry.data.get(daikin.CONF_QUIET, [])
+            choices = dict.fromkeys(saved, None)
+            registry = dr.async_get(self.hass)
+            for key, node in entry.runtime_data.coordinator.data.items():
+                if not daikin.candidate(node):
+                    continue
+                device = registry.async_get_device_by_identifier(
+                    (DOMAIN, key), entry.entry_id
+                )
+                address = entry.runtime_data.client.address(node.node_id) or key
+                name = (device.name_by_user or device.name) if device else None
+                choices[key] = f"{name} ({address})" if name else address
+            if choices:
+                fields[Optional(daikin.CONF_QUIET, default=saved)] = SelectSelector(
+                    SelectSelectorConfig(
+                        multiple=True,
+                        options=[
+                            SelectOptionDict(value=key, label=label or key)
+                            for key, label in choices.items()
+                        ],
+                    )
+                )
+        return self.async_show_form(
+            step_id=step_id, data_schema=Schema(fields), errors=errors
         )
-        return self.async_show_form(step_id=step_id, data_schema=schema, errors=errors)
 
     def _async_finish_interface_step(
         self,
         entry: config_entries.ConfigEntry | None,
         interface: str,
+        user_input: Mapping[str, Any],
     ) -> config_entries.ConfigFlowResult:
         """Finish interface step with create or update."""
         if entry is None:
@@ -115,9 +141,10 @@ class EchonetLiteConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 title="HEMS", data={CONF_INTERFACE: interface}
             )
         # Update interface in data; preserve existing options
-        return self.async_update_reload_and_abort(
-            entry, data={CONF_INTERFACE: interface}
-        )
+        data = {**entry.data, CONF_INTERFACE: interface}
+        if daikin.CONF_QUIET in user_input:
+            data[daikin.CONF_QUIET] = user_input[daikin.CONF_QUIET]
+        return self.async_update_reload_and_abort(entry, data=data)
 
     async def _async_test_multicast(self, interface: str) -> str | None:
         """Test multicast socket can be created. Returns error key or None."""

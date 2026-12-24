@@ -211,10 +211,12 @@
     "step": {
       "reconfigure": {
         "data": {
-          "interface": "网络接口"
+          "interface": "网络接口",
+          "daikin_quiet": "大金室内机安静风量"
         },
         "data_description": {
-          "interface": "选择用于 ECHONET Lite 通信的网络接口。选择「自动」可由 Home Assistant 检测合适的接口。"
+          "interface": "选择用于 ECHONET Lite 通信的网络接口。选择「自动」可由 Home Assistant 检测合适的接口。",
+          "daikin_quiet": "只选择支持 DSIOT 的单台大金空调。「安静」使用本地 HTTP，其他风量使用 ECHONET Lite。不选择则保留原有控制方式。"
         },
         "description": "更改用于 ECHONET Lite 通信的网络接口。",
         "title": "重新配置 ECHONET Lite"
@@ -881,6 +883,23 @@
               "level_6": "6 档",
               "level_7": "7 档",
               "level_8": "8 档"
+            }
+          }
+        }
+      },
+      "daikin_climate": {
+        "state_attributes": {
+          "fan_mode": {
+            "state": {
+              "auto": "自动",
+              "level_1": "安静",
+              "level_3": "固定 1 档",
+              "level_4": "固定 2 档",
+              "level_5": "固定 3 档",
+              "level_6": "固定 4 档",
+              "level_7": "固定 5 档",
+              "level_2": "固定 1 档（兼容）",
+              "level_8": "固定 5 档（兼容）"
             }
           }
         }
@@ -4504,6 +4523,9 @@
     },
     "unsupported_value": {
       "message": "不支持此值：{value}"
+    },
+    "daikin_unconfirmed": {
+      "message": "无法确认风量已生效，请检查设备、运行模式和局域网连接。"
     }
   },
   "issues": {

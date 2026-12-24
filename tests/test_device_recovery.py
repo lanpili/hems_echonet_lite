@@ -174,11 +174,13 @@ async def until(predicate):
     return value
 
 
-async def start(hass, *, minor=1, interface="0.0.0.0", entry_id=None):
+async def start(hass, *, minor=1, interface="0.0.0.0", entry_id=None, quiet=None):
     entry = MockConfigEntry(
         domain=DOMAIN,
         title="HEMS",
-        data={"interface": interface} if minor else {},
+        data={"interface": interface, **({"daikin_quiet": quiet} if quiet else {})}
+        if minor
+        else {},
         options={} if minor else {"interface": interface},
         **({"entry_id": entry_id} if entry_id is not None else {}),
         version=1,
@@ -613,5 +615,324 @@ async def test_automatically_discovered_device_uses_chinese_labels(hass, lan):
         entries = er.async_entries_for_device(registry, registered.id)
         names = {item.original_name for item in entries}
         assert {"室内温度", "设备 IP", "重新连接", "绑定当前 IP"} <= names
+    finally:
+        await finish(hass, entry)
+
+
+def daikin_unit():
+    ac = device("192.168.250.36", 42)
+    ac.objects[AC].update(
+        {0x8A: bytes.fromhex("000008"), 0x80: b"1", 0xA0: b"3", 0xB0: b"C"}
+    )
+    return ac
+
+
+@pytest.mark.parametrize(
+    "scenario",
+    [
+        "heating",
+        "cooling",
+        "auto",
+        "fan_only",
+        "dry",
+        "redirect",
+        "mismatch",
+        "no_change",
+        "already_quiet",
+        "ip_reused",
+        "truncated_d6",
+        "trailing_d6",
+        "repeated_d6",
+        "conflicting_id",
+        "duplicate_instance",
+        "bad_response",
+    ],
+)
+async def test_daikin_quiet_local_write_and_hems_readback(
+    hass, lan, monkeypatch, scenario
+):
+    from homeassistant.exceptions import HomeAssistantError
+    from homeassistant.helpers.aiohttp_client import async_get_clientsession
+
+    ac = daikin_unit()
+    lan.devices.append(ac)
+    calls = []
+    mode_value, field = {
+        "cooling": ("0200", "p_09"),
+        "auto": ("0300", "p_26"),
+        "fan_only": ("0000", "p_28"),
+        "dry": ("0500", "p_0A"),
+    }.get(scenario, ("0100", "p_0A"))
+    d6 = EPC.SELF_NODE_INSTANCE_LIST
+    single = b"\x01" + AC.to_bytes()
+    truncated = b"\x02" + AC.to_bytes()
+    invalid_profiles = {
+        "truncated_d6": [Property(d6, truncated)],
+        "trailing_d6": [Property(d6, single + b"\x00")],
+        "repeated_d6": [Property(d6, truncated), Property(d6, single)],
+        "conflicting_id": [
+            Property(EPC.IDENTIFICATION_NUMBER, b"\xfe" + b"z" * 16),
+            Property(d6, single),
+        ],
+        "duplicate_instance": [Property(d6, truncated + AC.to_bytes())],
+    }
+    if scenario == "already_quiet":
+        ac.objects[AC][0xA0] = b"1"
+
+    class Response:
+        status = 302 if scenario == "redirect" else 200
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            pass
+
+        async def json(self, **kwargs):
+            if calls[-1]["op"] == 3:
+                if scenario not in ("mismatch", "no_change"):
+                    ac.objects[AC][0xA0] = b"1"
+                return {"responses": [{"rsc": 2004}]}
+            if scenario == "bad_response":
+                return {"responses": []}
+            mode = {"pn": "p_01", "pv": mode_value}
+            fan = {
+                "pn": field,
+                "pv": "0B00"
+                if ac.objects[AC][0xA0] == b"1"
+                or (scenario == "mismatch" and len(calls) > 1)
+                else "0300",
+            }
+            tree = {
+                "pn": "dgc_status",
+                "pch": [
+                    {"pn": "e_1002", "pch": [{"pn": "e_3001", "pch": [mode, fan]}]}
+                ],
+            }
+            return {"responses": [{"rsc": 2000, "pc": tree}]}
+
+    def post(url, *, json, allow_redirects, **kwargs):
+        assert url == f"http://{ac.ip}/dsiot/multireq" and not allow_redirects
+        (request,) = json["requests"]
+        calls.append(request)
+        return Response()
+
+    monkeypatch.setattr(
+        type(async_get_clientsession(hass)),
+        "post",
+        lambda self, *args, **kw: post(*args, **kw),
+    )
+    entry = await start(hass, quiet=[ac.key(AC)])
+    try:
+        eid = await until(lambda: entity(hass, "climate", f"{ac.key(AC)}-climate"))
+        await hass.async_block_till_done()
+        if scenario == "ip_reused":
+            ac.uid = b"\xfe" + b"z" * 16
+        if scenario in invalid_profiles:
+            original = ac.reply
+
+            def malformed_profile(frame):
+                reply = original(frame)
+                if frame.deoj == NODE_PROFILE_INSTANCE:
+                    reply.properties = [
+                        *invalid_profiles[scenario],
+                        Property(EPC.IDENTIFICATION_NUMBER, ac.uid),
+                    ]
+                return reply
+
+            monkeypatch.setattr(ac, "reply", malformed_profile)
+        action = hass.services.async_call(
+            "climate",
+            "set_fan_mode",
+            {"entity_id": eid, "fan_mode": "level_1"},
+            blocking=True,
+        )
+        if scenario not in ("heating", "cooling", "auto", "fan_only", "already_quiet"):
+            with pytest.raises(HomeAssistantError):
+                await action
+            if scenario in invalid_profiles or scenario == "ip_reused":
+                assert not calls
+            assert sum(c["op"] == 3 for c in calls) == int(
+                scenario in ("mismatch", "no_change")
+            )
+            assert not ac.writes
+            assert hass.states.get(eid).attributes["fan_mode"] == "level_3"
+            return
+        await action
+        assert not ac.writes
+        writes = [c for c in calls if c["op"] == 3]
+        if scenario == "already_quiet":
+            assert not writes
+            return
+        leaf = {"pn": field, "pv": "0B00"}
+        for name in ("e_3001", "e_1002", "dgc_status"):
+            leaf = {"pn": name, "pch": [leaf]}
+        assert writes == [
+            {"op": 3, "to": "/dsiot/edge/adr_0100.dgc_status", "pc": leaf}
+        ]
+        assert calls[-1]["op"] == 2
+        await until(
+            lambda: hass.states.get(eid).attributes.get("fan_mode") == "level_1"
+        )
+        assert hass.states.get(eid).state == "off"
+        assert er.async_get(hass).async_get(eid).translation_key == "daikin_climate"
+    finally:
+        await finish(hass, entry)
+
+
+@pytest.mark.parametrize(
+    ("service", "data", "expected"),
+    [
+        ("set_hvac_mode", {"hvac_mode": "cool"}, (AC, 0xB0, b"B")),
+        ("set_hvac_mode", {"hvac_mode": "off"}, (AC, 0x80, b"1")),
+        ("turn_on", {}, (AC, 0x80, b"0")),
+        ("turn_off", {}, (AC, 0x80, b"1")),
+    ],
+)
+async def test_daikin_mode_waits_for_quiet_readback(
+    hass, lan, monkeypatch, service, data, expected
+):
+    from custom_components.echonet_lite import daikin
+
+    ac = daikin_unit()
+    lan.devices.append(ac)
+    writing = asyncio.Event()
+
+    async def status(session, address):
+        return "p_0A", "0B00" if writing.is_set() else "0300"
+
+    async def write(session, address, request):
+        writing.set()
+        ac.objects[AC][0xA0] = b"1"
+
+    monkeypatch.setattr(daikin, "_status", status)
+    monkeypatch.setattr(daikin, "_request", write)
+    entry = await start(hass, quiet=[ac.key(AC)])
+    try:
+        eid = await until(lambda: entity(hass, "climate", f"{ac.key(AC)}-climate"))
+        await hass.async_block_till_done()
+        lan.sent.clear()
+
+        async def change_mode():
+            await writing.wait()
+            await hass.services.async_call(
+                "climate", service, {"entity_id": eid, **data}, blocking=True
+            )
+
+        async with asyncio.timeout(5), asyncio.TaskGroup() as tasks:
+            tasks.create_task(change_mode())
+            await hass.services.async_call(
+                "climate",
+                "set_fan_mode",
+                {"entity_id": eid, "fan_mode": "level_1"},
+                blocking=True,
+            )
+        assert expected in ac.writes
+        commands = [f for _, f in lan.sent if f.deoj == AC]
+        assert commands[0].esv == ESV.GET
+        assert commands[0].properties == [Property(0xA0)]
+    finally:
+        await finish(hass, entry)
+
+
+async def test_daikin_reconfigure_is_opt_in(hass, lan, monkeypatch):
+    from unittest.mock import AsyncMock
+
+    from custom_components.echonet_lite import config_flow
+
+    monkeypatch.setattr(config_flow, "check_interface", AsyncMock())
+    ac = daikin_unit()
+    lan.devices.append(ac)
+    entry = await start(hass)
+    try:
+        eid = await until(lambda: entity(hass, "climate", f"{ac.key(AC)}-climate"))
+        await hass.async_block_till_done()
+        await hass.services.async_call(
+            "climate",
+            "set_fan_mode",
+            {"entity_id": eid, "fan_mode": "level_1"},
+            blocking=True,
+        )
+        assert ac.writes == [(AC, 0xA0, b"1")]
+        form = await entry.start_reconfigure_flow(hass)
+        assert "daikin_quiet" in form["data_schema"].schema
+        result = await hass.config_entries.flow.async_configure(
+            form["flow_id"], {"interface": "0.0.0.0", "daikin_quiet": [ac.key(AC)]}
+        )
+        assert (
+            result["type"] == FlowResultType.ABORT
+            and result["reason"] == "reconfigure_successful"
+        )
+        await hass.async_block_till_done()
+        assert entry.data["daikin_quiet"] == [ac.key(AC)]
+        await until(
+            lambda: hass.states.get(eid) and hass.states.get(eid).state == "off"
+        )
+        assert er.async_get(hass).async_get(eid).translation_key == "daikin_climate"
+    finally:
+        await finish(hass, entry)
+
+
+@pytest.mark.parametrize(
+    ("requested", "expected"),
+    [("level_3", b"3"), ("level_8", b"7"), ("level_2", b"3"), ("auto", b"A")],
+)
+async def test_daikin_standard_fan_uses_hems_get(hass, lan, requested, expected):
+    ac = daikin_unit()
+    lan.devices.append(ac)
+    entry = await start(hass, quiet=[ac.key(AC)])
+    try:
+        eid = await until(lambda: entity(hass, "climate", f"{ac.key(AC)}-climate"))
+        await hass.async_block_till_done()
+        lan.sent.clear()
+        await hass.services.async_call(
+            "climate",
+            "set_fan_mode",
+            {"entity_id": eid, "fan_mode": requested},
+            blocking=True,
+        )
+        assert ac.writes == [(AC, 0xA0, expected)]
+        assert any(
+            f.esv == ESV.GET and [p.epc for p in f.properties] == [0xA0]
+            for _, f in lan.sent
+        )
+    finally:
+        await finish(hass, entry)
+
+
+@pytest.mark.parametrize("scenario", ["unchanged", "duplicate", "sna"])
+async def test_daikin_ack_requires_valid_readback(hass, lan, monkeypatch, scenario):
+    from homeassistant.exceptions import HomeAssistantError
+
+    ac = daikin_unit()
+    lan.devices.append(ac)
+    entry = await start(hass, quiet=[ac.key(AC)])
+    try:
+        eid = await until(lambda: entity(hass, "climate", f"{ac.key(AC)}-climate"))
+        await hass.async_block_till_done()
+        original = ac.reply
+
+        def invalid_readback(frame):
+            result = original(frame)
+            if scenario == "unchanged":
+                ac.objects[AC][0xA0] = b"3"
+            elif frame.esv == ESV.GET and frame.properties == [Property(0xA0)]:
+                if scenario == "duplicate":
+                    result.properties.append(Property(0xA0, b"3"))
+                else:
+                    result.esv = ESV.GET_SNA
+            return result
+
+        monkeypatch.setattr(ac, "reply", invalid_readback)
+        with pytest.raises(HomeAssistantError):
+            await hass.services.async_call(
+                "climate",
+                "set_fan_mode",
+                {"entity_id": eid, "fan_mode": "level_5"},
+                blocking=True,
+            )
+        if scenario == "unchanged":
+            assert hass.states.get(eid).attributes["fan_mode"] == "level_3"
+        assert len(ac.writes) == 1
     finally:
         await finish(hass, entry)
