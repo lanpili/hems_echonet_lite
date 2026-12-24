@@ -28,6 +28,7 @@ from pyhems import (
     get_collection_binding,
 )
 
+from . import daikin_controls
 from .const import COLLECTION_SENSOR_PROJECTIONS, infer_device_classes, infer_ha_unit
 from .coordinator import EchonetLiteCoordinator
 from .entity import (
@@ -147,6 +148,7 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up ECHONET Lite sensors from a config entry."""
+    daikin_controls.setup(entry, async_add_entities, outdoor=True)
     setup_common_platform(
         entry,
         async_add_entities,

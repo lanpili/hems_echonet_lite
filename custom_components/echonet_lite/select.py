@@ -4,6 +4,12 @@ import asyncio
 from dataclasses import dataclass
 from typing import override
 
+from homeassistant.components.select import SelectEntity, SelectEntityDescription
+from homeassistant.const import EntityCategory, Platform
+from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers.entity import Entity
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from pyhems import (
     INSTALLATION_LOCATIONS,
     EntityDefinition,
@@ -13,13 +19,7 @@ from pyhems import (
     decode_installation_location,
 )
 
-from homeassistant.components.select import SelectEntity, SelectEntityDescription
-from homeassistant.const import EntityCategory, Platform
-from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import ServiceValidationError
-from homeassistant.helpers.entity import Entity
-from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
-
+from . import daikin_controls
 from .const import (
     DOMAIN,
     EPC_INSTALLATION_LOCATION,
@@ -80,6 +80,7 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up ECHONET Lite select entities from a config entry."""
+    daikin_controls.setup(entry, async_add_entities)
     setup_common_platform(
         entry,
         async_add_entities,

@@ -16,6 +16,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from pyhems import EntityDefinition, NodeState, Property
 
+from . import daikin
 from .catalog import CATALOG
 from .const import DOMAIN, get_entity_category
 from .coordinator import EchonetLiteCoordinator
@@ -473,6 +474,9 @@ def setup_common_platform[DescriptionT: EchonetLiteEntityDescription](
     ) -> list[Entity]:
         entities: list[Entity] = []
         for description in descriptions_by_class_code.get(node.eoj.class_code, []):
+            if description.epc in (0xC1, 0xC4) and daikin.extended(coordinator, node):
+                # Replaced by mode-specific presets, not an unconditional power switch.
+                continue
             if not description.should_create(node):
                 _LOGGER.debug(
                     "Skipping %s for %s: EPC 0x%02X not meeting criteria",

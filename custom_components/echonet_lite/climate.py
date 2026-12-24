@@ -1,6 +1,5 @@
 """Climate platform for the HEMS Echonet Lite integration."""
 
-import asyncio
 import logging
 from dataclasses import dataclass
 from typing import Any, override
@@ -220,12 +219,8 @@ class EchonetLiteClimate(EchonetLiteEntity, ClimateEntity):
         super().__init__(coordinator, node)
         self.entity_description = description
         # Quiet reads and writes a mode-specific fan memory.
-        self._fan_lock = asyncio.Lock()
-        self._daikin = daikin.candidate(
-            node
-        ) and node.device_key in coordinator.config_entry.data.get(
-            daikin.CONF_QUIET, ()
-        )
+        self._fan_lock = coordinator.control_locks[node.device_key]
+        self._daikin = daikin.quiet_enabled(coordinator, node)
         if self._daikin:
             self._attr_translation_key = "daikin_climate"
         self._attr_unique_id = f"{node.device_key}-{description.key}"
@@ -382,12 +377,13 @@ class EchonetLiteClimate(EchonetLiteEntity, ClimateEntity):
                 translation_key="unsupported_value",
                 translation_placeholders={"value": fan_mode},
             )
+        if self._daikin and fan_mode == "level_1":
+            await daikin.set_quiet(self.coordinator, self._node)
+            return
         async with self._fan_lock:
             prop = self.entity_description.fan_mode_prop
             if not self._daikin:
                 await self._send_prop(prop, fan_mode)
-            elif fan_mode == "level_1":
-                await daikin.set_quiet(self.coordinator, self._node)
             else:
                 # Preserve legacy HA/HomeKit inputs for the gaps in Daikin's range.
                 value = {"level_2": "level_3", "level_8": "level_7"}.get(
@@ -407,7 +403,8 @@ class EchonetLiteClimate(EchonetLiteEntity, ClimateEntity):
                 translation_key="unsupported_value",
                 translation_placeholders={"value": swing_mode},
             )
-        await self._send_prop(self.entity_description.swing_mode_prop, pyhems_key)
+        async with self._fan_lock:
+            await self._send_prop(self.entity_description.swing_mode_prop, pyhems_key)
 
     def _infer_auto_action(self) -> HVACAction:
         """Infer HVAC action for AUTO mode from temperatures.

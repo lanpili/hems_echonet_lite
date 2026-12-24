@@ -174,11 +174,17 @@ async def until(predicate):
     return value
 
 
-async def start(hass, *, minor=1, interface="0.0.0.0", entry_id=None, quiet=None):
+async def start(
+    hass, *, minor=1, interface="0.0.0.0", entry_id=None, quiet=None, extended=None
+):
     entry = MockConfigEntry(
         domain=DOMAIN,
         title="HEMS",
-        data={"interface": interface, **({"daikin_quiet": quiet} if quiet else {})}
+        data={
+            "interface": interface,
+            **({"daikin_quiet": quiet} if quiet else {}),
+            **({"daikin_extended": extended} if extended else {}),
+        }
         if minor
         else {},
         options={} if minor else {"interface": interface},
@@ -780,6 +786,74 @@ async def test_daikin_quiet_local_write_and_hems_readback(
         await finish(hass, entry)
 
 
+@pytest.mark.parametrize("consent", ["quiet", "extended"])
+@pytest.mark.parametrize("event", ["opt_out", "unloading", "unload", "unchanged"])
+async def test_daikin_quiet_lifecycle(hass, lan, monkeypatch, consent, event):
+    from homeassistant.exceptions import HomeAssistantError
+
+    from custom_components.echonet_lite import daikin
+
+    ac = daikin_unit()
+    lan.devices.append(ac)
+    started = asyncio.Event()
+    release = asyncio.Event()
+    finished = asyncio.Event()
+    writes = []
+
+    async def status(session, address):
+        started.set()
+        try:
+            await release.wait()
+        finally:
+            finished.set()
+        return "p_0A", "0B00" if writes else "0300"
+
+    async def request(session, address, request):
+        if request["op"] == 3:
+            writes.append(request)
+            ac.objects[AC][0xA0] = b"1"
+        return {}
+
+    monkeypatch.setattr(daikin, "_status", status)
+    monkeypatch.setattr(daikin, "_request", request)
+    entry = await start(hass, **{consent: [ac.key(AC)]})
+    try:
+        eid = await until(lambda: entity(hass, "climate", f"{ac.key(AC)}-climate"))
+        await hass.async_block_till_done()
+        caller = asyncio.create_task(
+            hass.services.async_call(
+                "climate",
+                "set_fan_mode",
+                {"entity_id": eid, "fan_mode": "level_1"},
+                blocking=True,
+            )
+        )
+        try:
+            async with asyncio.timeout(3):
+                await started.wait()
+                if event == "opt_out":
+                    hass.config_entries.async_update_entry(
+                        entry, data={**entry.data, f"daikin_{consent}": []}
+                    )
+                    await entry.runtime_data.client.stop()
+                elif event in ("unloading", "unload"):
+                    if event == "unloading":
+                        entry.async_on_unload(entry.async_on_state_change(release.set))
+                    assert await hass.config_entries.async_unload(entry.entry_id)
+                    assert finished.is_set()
+        finally:
+            release.set()
+            (outcome,) = await asyncio.gather(caller, return_exceptions=True)
+        assert not ac.writes
+        if event == "unchanged":
+            assert outcome is None and len(writes) == 1
+        else:
+            assert not writes
+            assert isinstance(outcome, HomeAssistantError)
+    finally:
+        await finish(hass, entry)
+
+
 @pytest.mark.parametrize(
     ("service", "data", "expected"),
     [
@@ -934,5 +1008,337 @@ async def test_daikin_ack_requires_valid_readback(hass, lan, monkeypatch, scenar
         if scenario == "unchanged":
             assert hass.states.get(eid).attributes["fan_mode"] == "level_3"
         assert len(ac.writes) == 1
+    finally:
+        await finish(hass, entry)
+
+
+@pytest.mark.parametrize(
+    "scenario",
+    [
+        "normal",
+        "ack_only",
+        "ip_reused",
+        "unsupported",
+        "mode_changed",
+        "reverted",
+        "vane_missing",
+        "no_ventilation",
+        "bad_mask",
+        "unload_during_read",
+        "unload_blocked_read",
+        "opt_out_during_read",
+        "empty_outdoor",
+    ],
+)
+async def test_combined_daikin(hass, lan, monkeypatch, scenario):
+    from unittest.mock import AsyncMock
+
+    from homeassistant.exceptions import HomeAssistantError
+    from homeassistant.helpers.aiohttp_client import async_get_clientsession
+
+    from custom_components.echonet_lite import config_flow
+
+    monkeypatch.setattr(config_flow, "check_interface", AsyncMock())
+    ac = daikin_unit()
+    props = ac.objects[AC]
+    props.update({0xC1: b"B", 0xC4: b"5", 0xB0: b"A"})
+    for epc in (0x9E, 0x9F):
+        props[epc] = bytes([props[epc][0] + 2]) + props[epc][1:] + bytes([0xC1, 0xC4])
+    lan.devices.append(ac)
+    fields = {
+        "01": "0300",
+        "2F": "02",
+        "2D": "00",
+        "2C": "0A",
+        "32": "0A",
+        "33": "06",
+        "1C": "02",
+        "36": "01",
+        "20": "10000000",
+        "21": "0B0000",
+        "07": "04000000",
+        "08": "010000",
+    }
+    masks = {
+        "2F": "1D",
+        "2D": "63",
+        "33": "42",
+        "1C": "06",
+        "36": "01",
+        "20": "7F805100",
+        "21": "7FFF01",
+        "07": "7F805500",
+        "08": "7FFF01",
+    }
+    calls = []
+    writes = []
+    outdoor_result = "valid" if scenario in ("normal", "empty_outdoor") else "error"
+
+    class Response:
+        status = 200
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            pass
+
+        async def json(self, **kwargs):
+            req = calls[-1]
+            path = "/dsiot/edge/adr_0100.dgc_status"
+            if req["op"] == 3:
+                assert req["to"] == path
+                tree = req["pc"]
+                for name in ["dgc_status", "e_1002"]:
+                    assert tree["pn"] == name
+                    (tree,) = tree["pch"]
+                assert tree["pn"] == "e_3001"
+                diff = {n["pn"][2:]: n["pv"] for n in tree["pch"]}
+                assert not {"01", "02", "03", "1F"} & diff.keys()
+                writes.append(diff)
+                if scenario != "ack_only":
+                    fields.update(diff)
+                return {"responses": [{"fr": path, "rsc": 2004}]}
+            outdoor = path.replace("0100", "0200")
+            if req == {"op": 2, "to": outdoor + "?filter=pv,pt,md"}:
+                if outdoor_result == "error":
+                    return {"responses": [{"fr": outdoor, "rsc": 4041}]}
+                leaves = [
+                    {"pn": "p_01", "pt": 3, "pv": "01", "md": {"st": 1, "mx": "01"}},
+                    {
+                        "pn": "p_04",
+                        "pt": 3,
+                        "pv": "2A00",
+                        "md": {"st": 1, "mx": "FF00"},
+                    },
+                ]
+                if outdoor_result == "empty":
+                    leaves = []
+                root = {
+                    "pn": "dgc_status",
+                    "pch": [
+                        {"pn": "data_model_code", "pv": 26},
+                        {"pn": "e_1003", "pch": [{"pn": "e_2006", "pch": leaves}]},
+                    ],
+                }
+                return {"responses": [{"fr": outdoor, "rsc": 2000, "pc": root}]}
+            assert req == {"op": 2, "to": path + "?filter=pv,pt,md"}
+            mode = [
+                {"pn": "p_" + k, "pv": v, "pt": 2, "md": {"mx": masks.get(k)}}
+                for k, v in fields.items()
+            ]
+            if scenario == "no_ventilation":
+                mode = [leaf for leaf in mode if leaf["pn"] != "p_1C"]
+            if scenario == "reverted" and writes:
+                fields["20"] = "10000000"
+            for leaf in mode:
+                if leaf["pn"] in ("p_2C", "p_32"):
+                    leaf["md"] = {"mi": "08", "mx": "0A", "st": 5}
+            model = "F563ATRP-W" if scenario != "unsupported" else "OTHER"
+            info = {
+                "pn": "e_A001",
+                "pch": [{"pn": "p_01", "pv": model.encode()[::-1].hex()}],
+            }
+            indoor = {"pn": "e_1002", "pch": [info, {"pn": "e_3001", "pch": mode}]}
+            pc = {
+                "pn": "dgc_status",
+                "pch": [indoor, {"pn": "data_model_code", "pv": 26}],
+            }
+            return {"responses": [{"fr": path, "rsc": 2000, "pc": pc}]}
+
+    def post(self, url, *, json, allow_redirects):
+        assert url == f"http://{ac.ip}/dsiot/multireq" and not allow_redirects
+        (q,) = json["requests"]
+        calls.append(q)
+        return Response()
+
+    monkeypatch.setattr(type(async_get_clientsession(hass)), "post", post)
+    key = ac.key(AC)
+    entry = await start(hass)
+    try:
+        climate = await until(lambda: entity(hass, "climate", key + "-climate"))
+        await hass.async_block_till_done()
+        legacy = [
+            entity(hass, "switch", key + "-c1"),
+            entity(hass, "select", key + "-c4"),
+        ]
+        assert all(legacy) and not calls
+
+        async def configure(keys):
+            form = await entry.start_reconfigure_flow(hass)
+            assert "daikin_extended" in form["data_schema"].schema
+            result = await hass.config_entries.flow.async_configure(
+                form["flow_id"], {"interface": "0.0.0.0", "daikin_extended": keys}
+            )
+            await hass.async_block_till_done()
+            return result
+
+        result = await configure([key])
+        if scenario == "unsupported":
+            assert (
+                result["errors"]["base"] == "daikin_unsupported"
+                and not writes
+                and not entry.data.get("daikin_extended")
+            )
+            return
+        assert result["reason"] == "reconfigure_successful"
+        assert entity(hass, "climate", key + "-climate") == climate
+        registry = er.async_get(hass)
+        assert all(
+            registry.async_get(x).hidden_by == er.RegistryEntryHider.INTEGRATION
+            for x in legacy
+        )
+
+        def picker(name):
+            return entity(hass, "select", key + "-dsiot-" + name)
+
+        async def choose(name, value):
+            await hass.services.async_call(
+                "select",
+                "select_option",
+                {"entity_id": picker(name), "option": value},
+                blocking=True,
+            )
+
+        await until(
+            lambda: picker("auto_humidity") and hass.states.get(picker("auto_humidity"))
+        )
+        assert hass.states.get(picker("auto_humidity")).state == "normal"
+        assert hass.states.get(picker("heat_humidity")).state == "off"
+        if scenario in (
+            "unload_during_read",
+            "unload_blocked_read",
+            "opt_out_during_read",
+        ):
+            started = asyncio.Event()
+            release = asyncio.Event()
+            cancelled = asyncio.Event()
+            original_json = Response.json
+
+            async def delayed_read(self, **kwargs):
+                if calls[-1]["op"] == 2 and "adr_0100" in calls[-1]["to"]:
+                    started.set()
+                    try:
+                        await release.wait()
+                    except asyncio.CancelledError:
+                        cancelled.set()
+                        raise
+                return await original_json(self, **kwargs)
+
+            monkeypatch.setattr(Response, "json", delayed_read)
+            caller = asyncio.create_task(choose("auto_humidity", "higher"))
+            try:
+                async with asyncio.timeout(3):
+                    await started.wait()
+                    if scenario == "opt_out_during_read":
+                        hass.config_entries.async_update_entry(
+                            entry, data={**entry.data, "daikin_extended": []}
+                        )
+                    else:
+                        if scenario == "unload_during_read":
+                            # Resume at UNLOAD_IN_PROGRESS, before the client stops.
+                            entry.async_on_unload(
+                                entry.async_on_state_change(release.set)
+                            )
+                        assert await hass.config_entries.async_unload(entry.entry_id)
+                        if scenario == "unload_blocked_read":
+                            assert cancelled.is_set()
+            finally:
+                release.set()
+                (outcome,) = await asyncio.gather(caller, return_exceptions=True)
+            assert not any(call["op"] == 3 for call in calls)
+            assert isinstance(outcome, HomeAssistantError)
+            return
+        if scenario in ("normal", "empty_outdoor"):
+            freq = await until(
+                lambda: entity(hass, "sensor", key + "-dsiot-compressor_frequency")
+            )
+            await hass.async_block_till_done()
+            running = entity(hass, "sensor", key + "-dsiot-compressor_status")
+            assert freq and running
+            assert hass.states.get(freq).state == "42"
+            assert hass.states.get(freq).attributes["unit_of_measurement"] == "Hz"
+            assert hass.states.get(running).state == "running"
+            assert (
+                registry.async_get(freq).device_id
+                == registry.async_get(climate).device_id
+            )
+            if scenario == "empty_outdoor":
+                registry.async_update_entity(
+                    running, hidden_by=er.RegistryEntryHider.USER
+                )
+                for outdoor_result in ("empty", "error", "valid"):
+                    calls.clear()
+                    assert await hass.config_entries.async_reload(entry.entry_id)
+                    await until(lambda: any("adr_0200" in q["to"] for q in calls))
+                    await hass.async_block_till_done()
+                    assert (
+                        registry.async_get(running).hidden_by
+                        == er.RegistryEntryHider.USER
+                    )
+                    if outdoor_result == "valid":
+                        assert registry.async_get(freq).hidden_by is None
+                        assert hass.states.get(freq).state == "42"
+                    else:
+                        assert (
+                            registry.async_get(freq).hidden_by
+                            == er.RegistryEntryHider.INTEGRATION
+                        )
+                return
+        else:
+            assert not entity(hass, "sensor", key + "-dsiot-compressor_frequency")
+        if scenario == "no_ventilation":
+            assert not picker("ventilation")
+            await choose("auto_humidity", "higher")
+            assert writes == [{"2F": "03"}]
+            return
+        if scenario == "vane_missing":
+            fields["01"] = "0100"
+            await choose("auto_humidity", "higher")
+            await hass.async_block_till_done()
+            assert (
+                registry.async_get(picker("horizontal")).hidden_by
+                == er.RegistryEntryHider.INTEGRATION
+            )
+            fields["01"] = "0300"
+            await choose("auto_humidity", "normal")
+            await hass.async_block_till_done()
+            assert registry.async_get(picker("horizontal")).hidden_by is None
+            return
+        if scenario != "normal":
+            if scenario == "bad_mask":
+                masks["20"] = "00000100"
+            if scenario == "ip_reused":
+                ac.uid = b"\xfe" + b"q" * 16
+            if scenario == "mode_changed":
+                fields["01"] = "0100"
+            with pytest.raises(HomeAssistantError):
+                await choose("vertical", "position_3")
+            assert writes == (
+                [{"20": "03000000"}] if scenario in ("ack_only", "reverted") else []
+            )
+            assert hass.states.get(picker("vertical")).state != "position_3"
+            return
+        for name, option, expected in [
+            ("auto_humidity", "higher", {"2F": "03"}),
+            ("heat_humidity", "rh_45", {"2C": "09", "2D": "01"}),
+            ("humidify_target", "rh_50", {"33": "01"}),
+            ("ventilation", "strong", {"1C": "01"}),
+            ("vertical", "position_4", {"20": "04000000"}),
+            ("horizontal", "position_3", {"21": "0C0000"}),
+        ]:
+            await choose(name, option)
+            assert writes[-1] == expected
+            assert hass.states.get(picker(name)).state == option
+        assert not ac.writes
+        assert (await configure([]))["reason"] == "reconfigure_successful"
+        assert all(registry.async_get(x).hidden_by is None for x in legacy)
+        await until(
+            lambda: all(
+                hass.states.get(x) is not None
+                and hass.states.get(x).state != STATE_UNAVAILABLE
+                for x in legacy
+            )
+        )
     finally:
         await finish(hass, entry)

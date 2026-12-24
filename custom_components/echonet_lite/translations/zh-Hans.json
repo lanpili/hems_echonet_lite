@@ -206,17 +206,20 @@
     },
     "error": {
       "cannot_connect": "Home Assistant 无法启动组播监听。请确认主机网络允许 UDP 组播流量（224.0.23.0:3610）。",
-      "unknown": "验证配置时发生意外错误。"
+      "unknown": "验证配置时发生意外错误。",
+      "daikin_unsupported": "无法确认机型或本地湿度设置，未保存更改。"
     },
     "step": {
       "reconfigure": {
         "data": {
           "interface": "网络接口",
-          "daikin_quiet": "大金室内机安静风量"
+          "daikin_quiet": "大金室内机安静风量",
+          "daikin_extended": "大金综合控制（含安静风量）"
         },
         "data_description": {
           "interface": "选择用于 ECHONET Lite 通信的网络接口。选择「自动」可由 Home Assistant 检测合适的接口。",
-          "daikin_quiet": "只选择支持 DSIOT 的单台大金空调。「安静」使用本地 HTTP，其他风量使用 ECHONET Lite。不选择则保留原有控制方式。"
+          "daikin_quiet": "只选择支持 DSIOT 的单台大金空调。「安静」使用本地 HTTP，其他风量使用 ECHONET Lite。不选择则保留原有控制方式。",
+          "daikin_extended": "仅选择可信局域网内的兼容机型。用分模式湿度设置替代旧加湿开关和 8 档选择，请检查原有自动化。修改预设不会开机。"
         },
         "description": "更改用于 ECHONET Lite 通信的网络接口。",
         "title": "重新配置 ECHONET Lite"
@@ -2454,6 +2457,67 @@
           "6": "6",
           "7": "7"
         }
+      },
+      "dsiot_heat_humidity": {
+        "name": "制热加湿",
+        "state": {
+          "off": "关闭",
+          "rh_40": "40%",
+          "rh_45": "45%",
+          "rh_50": "50%",
+          "continuous": "连续"
+        }
+      },
+      "dsiot_auto_humidity": {
+        "name": "自动模式湿度",
+        "state": {
+          "off": "关闭",
+          "lower": "偏低",
+          "normal": "标准",
+          "higher": "偏高"
+        }
+      },
+      "dsiot_humidify_target": {
+        "name": "独立加湿预设",
+        "state": {
+          "rh_40": "40%",
+          "rh_45": "45%",
+          "rh_50": "50%",
+          "continuous": "连续"
+        }
+      },
+      "dsiot_ventilation": {
+        "name": "换气设置",
+        "state": {
+          "off": "关闭",
+          "auto": "自动",
+          "strong": "强"
+        }
+      },
+      "dsiot_vertical": {
+        "name": "上下风向",
+        "state": {
+          "auto": "自动",
+          "swing": "摆动",
+          "position_1": "固定 1 档",
+          "position_2": "固定 2 档",
+          "position_3": "固定 3 档",
+          "position_4": "固定 4 档",
+          "position_5": "固定 5 档",
+          "position_6": "固定 6 档"
+        }
+      },
+      "dsiot_horizontal": {
+        "name": "左右风向",
+        "state": {
+          "auto": "自动",
+          "swing": "摆动",
+          "position_1": "固定 1 档",
+          "position_2": "固定 2 档",
+          "position_3": "固定 3 档",
+          "position_4": "固定 4 档",
+          "position_5": "固定 5 档"
+        }
       }
     },
     "sensor": {
@@ -3871,6 +3935,16 @@
       },
       "simplex_instantaneous_power": {
         "name": "通道 {channel} 瞬时功率"
+      },
+      "dsiot_compressor_frequency": {
+        "name": "压缩机频率"
+      },
+      "dsiot_compressor_status": {
+        "name": "压缩机状态",
+        "state": {
+          "running": "运行中",
+          "stopped": "已停止"
+        }
       }
     },
     "switch": {
@@ -4526,6 +4600,9 @@
     },
     "daikin_unconfirmed": {
       "message": "无法确认风量已生效，请检查设备、运行模式和局域网连接。"
+    },
+    "daikin_setting_unconfirmed": {
+      "message": "未能确认大金设置，请先核对 App 与运行模式再重试。"
     }
   },
   "issues": {

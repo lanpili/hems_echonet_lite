@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.9 — Daikin combined controls
+
+- Keep power, temperature and normal fan control on ECHONET Lite. Use local DSIOT for indoor Quiet, heating humidity, automatic-mode humidity, the humidify-only preset, ventilation and vertical/horizontal airflow on the existing device. Only recognized settings are shown. Compressor status and frequency are read-only.
+- Heating humidity supports off, 40%, 45%, 50% and continuous. Presets do not start operation or switch modes. New settings require two consecutive matching reads after a write. Check the app before retrying an unconfirmed change.
+- Back up first, keep the configuration entry, update and restart Home Assistant. In HEMS → Reconfigure → Daikin combined controls, select compatible units (F223ATRS-W, F563ATRP-W). Disabled by default. Use on a trusted LAN only. Includes Quiet.
+- Opting in hides and retires the old humidifier switch and eight-level selector. Update any automations using them. Deselect to restore the legacy controls. Climate IDs stay unchanged.
+- Nine individual settings were written, read back and restored on one powered-off unit. Not all models, options or combined writes were tested on hardware. Running humidification and airflow were not physically verified.
+
 ## 0.9.8 — Daikin indoor Quiet
 
 - Add per-device indoor Quiet for compatible Daikin adapters with verified fan readback.

@@ -1,9 +1,14 @@
 """Data coordinator for the HEMS Echonet Lite integration."""
 
-from collections.abc import Callable
+import asyncio
 import logging
+from collections import defaultdict
+from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
+from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
+from homeassistant.helpers.device_registry import DeviceInfo
+from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from pyhems import (
     AvailabilityChanged,
     CollectionPage,
@@ -13,10 +18,6 @@ from pyhems import (
     NodeState,
     PropertiesChanged,
 )
-
-from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
-from homeassistant.helpers.device_registry import DeviceInfo
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
 from .const import DOMAIN
 
@@ -59,6 +60,7 @@ class EchonetLiteCoordinator(DataUpdateCoordinator[dict[str, NodeState]]):
         # for callers (and tests) that inspect it before the first update.
         self.data: dict[str, NodeState] = {}
         self.device_manager = device_manager
+        self.control_locks = defaultdict(asyncio.Lock)
         # Per-node ``DeviceInfo`` cache keyed by ``node.device_key``, shared by
         # every entity platform bound to that node.
         self.device_info_cache: dict[str, DeviceInfo] = {}

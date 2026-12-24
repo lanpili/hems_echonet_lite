@@ -8,17 +8,20 @@
     },
     "error": {
       "cannot_connect": "マルチキャストリスナーを開始できませんでした。ホストネットワークでUDPマルチキャスト通信（224.0.23.0:3610）が許可されていることを確認してください。",
-      "unknown": "設定の検証中に予期しないエラーが発生しました"
+      "unknown": "設定の検証中に予期しないエラーが発生しました",
+      "daikin_unsupported": "機種または湿度設定を確認できないため、変更を保存しませんでした。"
     },
     "step": {
       "reconfigure": {
         "data": {
           "interface": "ネットワークインターフェース",
-          "daikin_quiet": "ダイキンの「しずか」風量"
+          "daikin_quiet": "ダイキンの「しずか」風量",
+          "daikin_extended": "ダイキン拡張制御（しずかを含む）"
         },
         "data_description": {
           "interface": "ECHONET Lite通信に使用するネットワークインターフェースを選択してください。自動を選択すると、Home Assistantが自動的に適切なインターフェースを検出します。",
-          "daikin_quiet": "DSIOT 対応の単体エアコンだけを選択してください。「しずか」はローカル HTTP、それ以外は ECHONET Lite を使用します。未選択なら従来の動作を維持します。"
+          "daikin_quiet": "DSIOT 対応の単体エアコンだけを選択してください。「しずか」はローカル HTTP、それ以外は ECHONET Lite を使用します。未選択なら従来の動作を維持します。",
+          "daikin_extended": "信頼できる LAN 上の対応機種のみ選択してください。従来の加湿スイッチと8段階の設定をモード別の設定に置き換えます。自動化をご確認ください。設定だけでは運転は始まりません。"
         },
         "description": "ECHONET Lite通信のネットワークインターフェースを変更します。",
         "title": "ECHONET Liteの再設定"
@@ -2256,6 +2259,67 @@
           "6": "6",
           "7": "7"
         }
+      },
+      "dsiot_heat_humidity": {
+        "name": "暖房時の加湿",
+        "state": {
+          "off": "切",
+          "rh_40": "40%",
+          "rh_45": "45%",
+          "rh_50": "50%",
+          "continuous": "連続"
+        }
+      },
+      "dsiot_auto_humidity": {
+        "name": "自動運転時の湿度",
+        "state": {
+          "off": "切",
+          "lower": "低め",
+          "normal": "標準",
+          "higher": "高め"
+        }
+      },
+      "dsiot_humidify_target": {
+        "name": "加湿単独運転の湿度設定",
+        "state": {
+          "rh_40": "40%",
+          "rh_45": "45%",
+          "rh_50": "50%",
+          "continuous": "連続"
+        }
+      },
+      "dsiot_ventilation": {
+        "name": "換気設定",
+        "state": {
+          "off": "切",
+          "auto": "自動",
+          "strong": "強"
+        }
+      },
+      "dsiot_vertical": {
+        "name": "風向上下",
+        "state": {
+          "auto": "自動",
+          "swing": "スイング",
+          "position_1": "固定 1",
+          "position_2": "固定 2",
+          "position_3": "固定 3",
+          "position_4": "固定 4",
+          "position_5": "固定 5",
+          "position_6": "固定 6"
+        }
+      },
+      "dsiot_horizontal": {
+        "name": "風向左右",
+        "state": {
+          "auto": "自動",
+          "swing": "スイング",
+          "position_1": "固定 1",
+          "position_2": "固定 2",
+          "position_3": "固定 3",
+          "position_4": "固定 4",
+          "position_5": "固定 5"
+        }
       }
     },
     "sensor": {
@@ -3673,6 +3737,16 @@
       },
       "simplex_instantaneous_power": {
         "name": "チャンネル {channel} 瞬時電力"
+      },
+      "dsiot_compressor_frequency": {
+        "name": "圧縮機の運転周波数"
+      },
+      "dsiot_compressor_status": {
+        "name": "圧縮機の運転状態",
+        "state": {
+          "running": "運転中",
+          "stopped": "停止中"
+        }
       }
     },
     "switch": {
@@ -4328,6 +4402,9 @@
     },
     "daikin_unconfirmed": {
       "message": "風量の設定を確認できません。機器、運転モード、通信状態を確認してください。"
+    },
+    "daikin_setting_unconfirmed": {
+      "message": "ダイキンの設定を確認できません。アプリと運転モードを確認してください。"
     }
   },
   "issues": {

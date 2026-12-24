@@ -46,3 +46,31 @@ def test_daikin_quiet_only_relabels_opted_in_ac():
         )
         assert data["config"]["step"]["reconfigure"]["data"]["daikin_quiet"]
         assert data["exceptions"]["daikin_unconfirmed"]["message"]
+
+
+def test_daikin_combined_localization():
+    for file in [
+        TRANSLATIONS.parent / "strings.json",
+        *(TRANSLATIONS / f"{lang}.json" for lang in ["en", "ja", "zh-Hans"]),
+    ]:
+        data = json.loads(file.read_text())
+        step = data["config"]["step"]["reconfigure"]
+        assert (
+            step["data"]["daikin_extended"]
+            and step["data_description"]["daikin_extended"]
+        )
+        assert data["config"]["error"]["daikin_unsupported"]
+        assert data["exceptions"]["daikin_setting_unconfirmed"]["message"]
+        for key in (
+            "auto_humidity",
+            "heat_humidity",
+            "humidify_target",
+            "ventilation",
+            "vertical",
+            "horizontal",
+        ):
+            detail = data["entity"]["select"]["dsiot_" + key]
+            assert detail["name"] and all(detail["state"].values())
+        assert "off" not in data["entity"]["select"]["dsiot_humidify_target"]["state"]
+        assert data["entity"]["sensor"]["dsiot_compressor_status"]["state"]["running"]
+        assert data["entity"]["sensor"]["dsiot_compressor_frequency"]["name"]

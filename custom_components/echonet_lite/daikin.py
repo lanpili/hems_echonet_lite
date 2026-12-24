@@ -4,6 +4,7 @@ import asyncio
 from ipaddress import IPv4Address, IPv4Network
 
 from aiohttp import ClientError
+from homeassistant.config_entries import ConfigEntryState
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from pyhems import EOJ, EPC, ESV, ClientStoppedError, GetAbortedError, NodeState
@@ -12,6 +13,25 @@ from .const import DOMAIN, EPC_FAN_SPEED
 from .discovery import DiscoveryError
 
 CONF_QUIET = "daikin_quiet"
+CONF_EXTENDED = "daikin_extended"
+
+
+def extended(coordinator, node):
+    """Never extend unrelated nodes or infer consent from Quiet alone."""
+    return candidate(node) and node.device_key in coordinator.config_entry.data.get(
+        CONF_EXTENDED, ()
+    )
+
+
+def quiet_enabled(coordinator, node):
+    """Either explicit selection permits indoor Quiet on a compatible unit."""
+    data = coordinator.config_entry.data
+    return candidate(node) and (
+        node.device_key in data.get(CONF_QUIET, ())
+        or node.device_key in data.get(CONF_EXTENDED, ())
+    )
+
+
 _TARGET = "/dsiot/edge/adr_0100.dgc_status"
 _LAN = tuple(
     IPv4Network(net) for net in ("192.168.0.0/16", "172.16.0.0/12", "10.0.0.0/8")
@@ -100,36 +120,71 @@ async def set_standard(coordinator, node, prop):
         raise _error() from exc
 
 
+async def verified_address(client, node):
+    """Resolve a single matched Daikin unit before contacting an HTTP endpoint."""
+    address = client.address(node.node_id)
+    if not address or not any(IPv4Address(address) in net for net in _LAN):
+        raise _error()
+    profile = await client.async_read_profile(address)
+    # Discovery tolerates truncated counts and deduplicates instances.
+    (identity,) = [
+        p.edt for p in profile.frame.properties if p.epc == EPC.IDENTIFICATION_NUMBER
+    ]
+    (instances,) = [
+        p.edt for p in profile.frame.properties if p.epc == EPC.SELF_NODE_INSTANCE_LIST
+    ]
+    if (
+        profile.device_keys != {node.device_key}
+        or identity.hex() != node.node_id
+        or instances != b"\x01\x01\x30\x01"
+    ):
+        raise _error()
+    if address != client.address(node.node_id):
+        raise _error()
+    return address
+
+
+def _quiet_runtime(coordinator, node):
+    entry = coordinator.config_entry
+    if (
+        coordinator._shutdown_requested
+        or coordinator.hass.is_stopping
+        or entry.state is not ConfigEntryState.LOADED
+        or entry.runtime_data.coordinator is not coordinator
+        or not quiet_enabled(coordinator, node)
+    ):
+        raise _error()
+    return entry.runtime_data
+
+
 async def set_quiet(coordinator, node):
+    """Let HA cancel the entire transaction on unload, including any lock wait."""
+    runtime = _quiet_runtime(coordinator, node)
+    task = coordinator.config_entry.async_create_background_task(
+        coordinator.hass, _apply_quiet(coordinator, node, runtime), "Apply Daikin Quiet"
+    )
+    try:
+        await task
+    except asyncio.CancelledError as exc:
+        if asyncio.current_task().cancelling():
+            raise
+        raise _error() from exc
+
+
+async def _apply_quiet(coordinator, node, runtime):
     """Write only the active mode's fan memory, without an optimistic cache update."""
-    runtime = coordinator.config_entry.runtime_data
     client = runtime.client
     try:
-        async with asyncio.timeout(12):
-            address = client.address(node.node_id)
-            if not address or not any(IPv4Address(address) in net for net in _LAN):
+        async with coordinator.control_locks[node.device_key], asyncio.timeout(12):
+            if _quiet_runtime(coordinator, node) is not runtime:
                 raise _error()
-            profile = await client.async_read_profile(address)
-            # Discovery tolerates truncated counts and deduplicates instances.
-            (identity,) = [
-                p.edt
-                for p in profile.frame.properties
-                if p.epc == EPC.IDENTIFICATION_NUMBER
-            ]
-            (instances,) = [
-                p.edt
-                for p in profile.frame.properties
-                if p.epc == EPC.SELF_NODE_INSTANCE_LIST
-            ]
-            if (
-                profile.device_keys != {node.device_key}
-                or identity.hex() != node.node_id
-                or instances != b"\x01\x01\x30\x01"
-            ):
-                raise _error()
+            address = await verified_address(client, node)
             session = async_get_clientsession(coordinator.hass)
             field, value = await _status(session, address)
-            if client.address(node.node_id) != address:
+            if (
+                _quiet_runtime(coordinator, node) is not runtime
+                or client.address(node.node_id) != address
+            ):
                 raise _error()
             if value != "0B00":
                 tree = {"pn": field, "pv": "0B00"}

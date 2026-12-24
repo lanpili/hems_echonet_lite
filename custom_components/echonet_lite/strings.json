@@ -206,17 +206,20 @@
     },
     "error": {
       "cannot_connect": "[%key:component::echonet_lite::config::abort::cannot_connect%]",
-      "unknown": "[%key:component::echonet_lite::config::abort::unknown%]"
+      "unknown": "[%key:component::echonet_lite::config::abort::unknown%]",
+      "daikin_unsupported": "Unable to verify this model or its local humidity controls. No changes saved."
     },
     "step": {
       "reconfigure": {
         "data": {
           "interface": "Network interface",
-          "daikin_quiet": "Daikin indoor Quiet"
+          "daikin_quiet": "Daikin indoor Quiet",
+          "daikin_extended": "Daikin combined controls (includes Quiet)"
         },
         "data_description": {
           "interface": "Select the network interface to use for ECHONET Lite communication. Select Auto to let Home Assistant automatically detect the appropriate interface.",
-          "daikin_quiet": "Only select compatible single-unit Daikin DSIOT adapters. Quiet uses local HTTP. Other fan settings use ECHONET Lite. Leave empty for standard control."
+          "daikin_quiet": "Only select compatible single-unit Daikin DSIOT adapters. Quiet uses local HTTP. Other fan settings use ECHONET Lite. Leave empty for standard control.",
+          "daikin_extended": "Select compatible units on a trusted LAN. This replaces the legacy humidifier switch and 8 levels with mode-specific settings. Review automations. Presets do not start operation."
         },
         "description": "Change the network interface for ECHONET Lite communication.",
         "title": "Reconfigure ECHONET Lite"
@@ -2454,6 +2457,67 @@
           "6": "6",
           "7": "7"
         }
+      },
+      "dsiot_heat_humidity": {
+        "name": "Heating humidity",
+        "state": {
+          "off": "Off",
+          "rh_40": "40%",
+          "rh_45": "45%",
+          "rh_50": "50%",
+          "continuous": "Continuous"
+        }
+      },
+      "dsiot_auto_humidity": {
+        "name": "Auto mode humidity",
+        "state": {
+          "off": "Off",
+          "lower": "Lower",
+          "normal": "Normal",
+          "higher": "Higher"
+        }
+      },
+      "dsiot_humidify_target": {
+        "name": "Humidify-only preset",
+        "state": {
+          "rh_40": "40%",
+          "rh_45": "45%",
+          "rh_50": "50%",
+          "continuous": "Continuous"
+        }
+      },
+      "dsiot_ventilation": {
+        "name": "Ventilation setting",
+        "state": {
+          "off": "Off",
+          "auto": "Auto",
+          "strong": "High"
+        }
+      },
+      "dsiot_vertical": {
+        "name": "Vertical airflow setting",
+        "state": {
+          "auto": "Auto",
+          "swing": "Swing",
+          "position_1": "Fixed 1",
+          "position_2": "Fixed 2",
+          "position_3": "Fixed 3",
+          "position_4": "Fixed 4",
+          "position_5": "Fixed 5",
+          "position_6": "Fixed 6"
+        }
+      },
+      "dsiot_horizontal": {
+        "name": "Horizontal airflow setting",
+        "state": {
+          "auto": "Auto",
+          "swing": "Swing",
+          "position_1": "Fixed 1",
+          "position_2": "Fixed 2",
+          "position_3": "Fixed 3",
+          "position_4": "Fixed 4",
+          "position_5": "Fixed 5"
+        }
       }
     },
     "sensor": {
@@ -3871,6 +3935,16 @@
       },
       "simplex_instantaneous_power": {
         "name": "[%key:component::echonet_lite::common::channel_channel_instantaneous_power%]"
+      },
+      "dsiot_compressor_frequency": {
+        "name": "Compressor frequency"
+      },
+      "dsiot_compressor_status": {
+        "name": "Compressor status",
+        "state": {
+          "running": "Running",
+          "stopped": "Stopped"
+        }
       }
     },
     "switch": {
@@ -4519,6 +4593,9 @@
     },
     "daikin_unconfirmed": {
       "message": "Could not confirm the fan setting. Check the device, operating mode and local connection before retrying."
+    },
+    "daikin_setting_unconfirmed": {
+      "message": "Could not confirm the Daikin setting. Check the app and operating mode before retrying."
     }
   },
   "issues": {
